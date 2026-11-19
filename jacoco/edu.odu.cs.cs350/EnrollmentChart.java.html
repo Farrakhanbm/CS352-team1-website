@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>EnrollmentChart.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">project</a> &gt; <a href="index.source.html" class="el_package">edu.odu.cs.cs350</a> &gt; <span class="el_source">EnrollmentChart.java</span></div><h1>EnrollmentChart.java</h1><pre class="source lang-java linenums">package edu.odu.cs.cs350;
+
+import java.util.List;
+
+import org.apache.poi.xddf.usermodel.XDDFLineProperties;
+import org.apache.poi.xddf.usermodel.XDDFNoFillProperties;
+import org.apache.poi.xddf.usermodel.XDDFShapeProperties;
+import org.apache.poi.xddf.usermodel.chart.AxisCrosses;
+import org.apache.poi.xddf.usermodel.chart.AxisPosition;
+import org.apache.poi.xddf.usermodel.chart.ChartTypes;
+import org.apache.poi.xddf.usermodel.chart.LegendPosition;
+import org.apache.poi.xddf.usermodel.chart.MarkerStyle;
+import org.apache.poi.xddf.usermodel.chart.XDDFChartLegend;
+import org.apache.poi.xddf.usermodel.chart.XDDFDataSourcesFactory;
+import org.apache.poi.xddf.usermodel.chart.XDDFNumericalDataSource;
+import org.apache.poi.xddf.usermodel.chart.XDDFScatterChartData;
+import org.apache.poi.xddf.usermodel.chart.XDDFValueAxis;
+import org.apache.poi.xssf.usermodel.XSSFChart;
+import org.apache.poi.xssf.usermodel.XSSFClientAnchor;
+import org.apache.poi.xssf.usermodel.XSSFDrawing;
+import org.apache.poi.xssf.usermodel.XSSFSheet;
+
+/**
+ * Builds the scatter plot shown on each course's sheet of the
+ * detailed (Excel) report.
+ *
+ * &lt;p&gt;The chart has three series:
+ * &lt;ul&gt;
+ *   &lt;li&gt;historical enrollment points (markers only),&lt;/li&gt;
+ *   &lt;li&gt;current-semester enrollment points (markers only), and&lt;/li&gt;
+ *   &lt;li&gt;a projection line from the latest current point to the
+ *       projected enrollment at the add deadline (x = 1.0).&lt;/li&gt;
+ * &lt;/ul&gt;
+ */
+public final class EnrollmentChart {
+
+    /** Legend label for the historical series. */
+    public static final String HISTORICAL_TITLE = &quot;Historical&quot;;
+
+    /** Legend label for the current-semester series. */
+    public static final String CURRENT_TITLE = &quot;Current&quot;;
+
+    /** Legend label for the projection line. */
+    public static final String PROJECTION_TITLE = &quot;Projection&quot;;
+
+    /** Normalized date of the add deadline (end of the period). */
+    private static final double DEADLINE = 1.0;
+
+    /** Chart placement on the sheet: first column, row, last column, row. */
+    private static final int FIRST_COL = 4;
+    private static final int FIRST_ROW = 1;
+    private static final int LAST_COL = 14;
+    private static final int LAST_ROW = 22;
+
+    /** Size of the point markers. */
+    private static final short MARKER_SIZE = 6;
+
+    /** Utility class - do not instantiate. */
+    private EnrollmentChart() {
+    }
+
+    /**
+     * Add an enrollment scatter plot to a course's sheet.
+     *
+     * @param sheet the course's worksheet that will hold the chart
+     * @param title the chart title, usually the course name, e.g., &quot;CS350&quot;
+     * @param historical enrollment points from past semesters
+     * @param current enrollment points from the current semester
+     * @param projectedEnrollment the projected enrollment at the add deadline
+     * @return the chart that was added to the sheet
+     */
+    public static XSSFChart addScatterChart(XSSFSheet sheet, String title,
+            List&lt;ChartPoint&gt; historical, List&lt;ChartPoint&gt; current,
+            double projectedEnrollment) {
+
+<span class="fc" id="L76">        XSSFChart chart = createChart(sheet, title);</span>
+
+<span class="fc" id="L78">        XDDFValueAxis xAxis = chart.createValueAxis(AxisPosition.BOTTOM);</span>
+<span class="fc" id="L79">        xAxis.setTitle(&quot;Fraction of enrollment period&quot;);</span>
+<span class="fc" id="L80">        XDDFValueAxis yAxis = chart.createValueAxis(AxisPosition.LEFT);</span>
+<span class="fc" id="L81">        yAxis.setTitle(&quot;Enrollment&quot;);</span>
+<span class="fc" id="L82">        yAxis.setCrosses(AxisCrosses.AUTO_ZERO);</span>
+
+<span class="fc" id="L84">        XDDFScatterChartData data = (XDDFScatterChartData) chart.createData(</span>
+                ChartTypes.SCATTER, xAxis, yAxis);
+<span class="fc" id="L86">        data.setVaryColors(false);</span>
+
+<span class="fc" id="L88">        addPointSeries(data, HISTORICAL_TITLE, historical);</span>
+<span class="fc" id="L89">        addPointSeries(data, CURRENT_TITLE, current);</span>
+<span class="fc" id="L90">        addLineSeries(data, PROJECTION_TITLE,</span>
+<span class="fc" id="L91">                projectionLine(current, projectedEnrollment));</span>
+
+<span class="fc" id="L93">        chart.plot(data);</span>
+<span class="fc" id="L94">        return chart;</span>
+    }
+
+    /**
+     * Compute the two endpoints of the projection line.
+     *
+     * &lt;p&gt;The line starts at the latest current-semester point and ends
+     * at the add deadline (x = 1.0) at the projected enrollment. If there
+     * are no current points, the line starts at (0, 0).
+     *
+     * @param current enrollment points from the current semester
+     * @param projectedEnrollment the projected enrollment at the add deadline
+     * @return the start and end points of the projection line
+     */
+    public static List&lt;ChartPoint&gt; projectionLine(List&lt;ChartPoint&gt; current,
+            double projectedEnrollment) {
+<span class="fc" id="L110">        ChartPoint start = new ChartPoint(0.0, 0.0);</span>
+<span class="fc bfc" id="L111" title="All 2 branches covered.">        for (ChartPoint point : current) {</span>
+<span class="pc bpc" id="L112" title="1 of 2 branches missed.">            if (point.x() &gt;= start.x()) {</span>
+<span class="fc" id="L113">                start = point;</span>
+            }
+<span class="fc" id="L115">        }</span>
+<span class="fc" id="L116">        return List.of(start, new ChartPoint(DEADLINE, projectedEnrollment));</span>
+    }
+
+    /**
+     * Create an empty, titled chart anchored to the right of the sheet's data.
+     *
+     * @param sheet the worksheet that will hold the chart
+     * @param title the chart title
+     * @return the new chart
+     */
+    private static XSSFChart createChart(XSSFSheet sheet, String title) {
+<span class="fc" id="L127">        XSSFDrawing drawing = sheet.createDrawingPatriarch();</span>
+<span class="fc" id="L128">        XSSFClientAnchor anchor = drawing.createAnchor(0, 0, 0, 0,</span>
+                FIRST_COL, FIRST_ROW, LAST_COL, LAST_ROW);
+<span class="fc" id="L130">        XSSFChart chart = drawing.createChart(anchor);</span>
+<span class="fc" id="L131">        chart.setTitleText(title);</span>
+<span class="fc" id="L132">        chart.setTitleOverlay(false);</span>
+<span class="fc" id="L133">        XDDFChartLegend legend = chart.getOrAddLegend();</span>
+<span class="fc" id="L134">        legend.setPosition(LegendPosition.BOTTOM);</span>
+<span class="fc" id="L135">        return chart;</span>
+    }
+
+    /**
+     * Add a series drawn as unconnected markers.
+     *
+     * @param data the chart data to add to
+     * @param title the legend label
+     * @param points the points to plot
+     */
+    private static void addPointSeries(XDDFScatterChartData data,
+            String title, List&lt;ChartPoint&gt; points) {
+<span class="fc" id="L147">        XDDFScatterChartData.Series series = addSeries(data, title, points);</span>
+<span class="fc" id="L148">        series.setMarkerStyle(MarkerStyle.CIRCLE);</span>
+<span class="fc" id="L149">        series.setMarkerSize(MARKER_SIZE);</span>
+<span class="fc" id="L150">        hideLine(series);</span>
+<span class="fc" id="L151">    }</span>
+
+    /**
+     * Add a series drawn as a connected line with no markers.
+     *
+     * @param data the chart data to add to
+     * @param title the legend label
+     * @param points the points to connect
+     */
+    private static void addLineSeries(XDDFScatterChartData data,
+            String title, List&lt;ChartPoint&gt; points) {
+<span class="fc" id="L162">        XDDFScatterChartData.Series series = addSeries(data, title, points);</span>
+<span class="fc" id="L163">        series.setMarkerStyle(MarkerStyle.NONE);</span>
+<span class="fc" id="L164">    }</span>
+
+    /**
+     * Add one titled series of points to the chart data.
+     *
+     * @param data the chart data to add to
+     * @param title the legend label
+     * @param points the points in the series
+     * @return the new series
+     */
+    private static XDDFScatterChartData.Series addSeries(
+            XDDFScatterChartData data, String title, List&lt;ChartPoint&gt; points) {
+<span class="fc" id="L176">        Double[] xCoordinates = points.stream().map(ChartPoint::x).toArray(Double[]::new);</span>
+<span class="fc" id="L177">        Double[] yCoordinates = points.stream().map(ChartPoint::y).toArray(Double[]::new);</span>
+<span class="fc" id="L178">        XDDFNumericalDataSource&lt;Double&gt; xSource =</span>
+<span class="fc" id="L179">                XDDFDataSourcesFactory.fromArray(xCoordinates);</span>
+<span class="fc" id="L180">        XDDFNumericalDataSource&lt;Double&gt; ySource =</span>
+<span class="fc" id="L181">                XDDFDataSourcesFactory.fromArray(yCoordinates);</span>
+
+<span class="fc" id="L183">        XDDFScatterChartData.Series series =</span>
+<span class="fc" id="L184">                (XDDFScatterChartData.Series) data.addSeries(xSource, ySource);</span>
+<span class="fc" id="L185">        series.setTitle(title, null);</span>
+<span class="fc" id="L186">        series.setSmooth(false);</span>
+<span class="fc" id="L187">        return series;</span>
+    }
+
+    /**
+     * Remove the connecting line so a series shows only its markers.
+     *
+     * @param series the series to modify
+     */
+    private static void hideLine(XDDFScatterChartData.Series series) {
+<span class="fc" id="L196">        XDDFShapeProperties properties = series.getShapeProperties();</span>
+<span class="pc bpc" id="L197" title="1 of 2 branches missed.">        if (properties == null) {</span>
+<span class="fc" id="L198">            properties = new XDDFShapeProperties();</span>
+        }
+<span class="fc" id="L200">        XDDFLineProperties line = new XDDFLineProperties();</span>
+<span class="fc" id="L201">        line.setFillProperties(new XDDFNoFillProperties());</span>
+<span class="fc" id="L202">        properties.setLineProperties(line);</span>
+<span class="fc" id="L203">        series.setShapeProperties(properties);</span>
+<span class="fc" id="L204">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

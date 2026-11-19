@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Enrollment Projection - CS352 Team 1 project at Old Dominion University.">
+  <title>Enrollment Projection | CS352 Team 1</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html"><span class="brand-mark"><span></span><span></span><span></span></span>Enrollment Projection</a>
+      <ul class="nav">
+        <li><a href="#resources">Resources</a></li>
+        <li><a href="#project">Project</a></li>
+        <li><a href="#team">Team</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="container">
+        <span class="eyebrow">CS 352 · Team 1 · Old Dominion University</span>
+        <h1>Know which courses will fill before the add deadline.</h1>
+        <p>Enrollment Projection reads past semesters' enrollment snapshots, compares them to the current semester, and projects each course's final enrollment so the department can add sections before classes start.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#resources">Project Resources</a>
+          <a class="btn btn-ghost" href="https://github.com/ODU-CS351-F26/CS352--project--team1">View on GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <section id="resources">
+      <div class="container">
+        <h2>Project Resources</h2>
+        <p class="lead">Source code, task board, API documentation, and test results. The reports are regenerated from the latest build each time the site is published.</p>
+
+        <div class="grid grid-3">
+          <a class="card link-card" href="https://github.com/ODU-CS351-F26/CS352--project--team1">
+            <div class="icon">GH</div>
+            <h3>GitHub Repository</h3>
+            <p>Source code, build files, and commit history for the project.</p>
+            <span class="go">Open repository &rarr;</span>
+          </a>
+          <a class="card link-card" href="https://trello.com/b/ecDazXIY/cs352-group-project">
+            <div class="icon">TB</div>
+            <h3>Trello Board</h3>
+            <p>User stories, sprint backlog, and what each team member is working on.</p>
+            <span class="go">Open board &rarr;</span>
+          </a>
+          <a class="card link-card" href="javadoc/index.html">
+            <div class="icon">{ }</div>
+            <h3>Javadocs</h3>
+            <p>API documentation for every public class and method.</p>
+            <span class="go">Read the docs &rarr;</span>
+          </a>
+          <a class="card link-card" href="tests/index.html">
+            <div class="icon">&#10003;</div>
+            <h3>JUnit Test Reports</h3>
+            <p>Results of the unit test suite from the latest build.</p>
+            <span class="go">View test results &rarr;</span>
+          </a>
+          <a class="card link-card" href="jacoco/index.html">
+            <div class="icon">%</div>
+            <h3>Jacoco Coverage Report</h3>
+            <p>How much of the production code the unit tests exercise.</p>
+            <span class="go">View coverage &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="project">
+      <div class="container">
+        <h2>How It Works</h2>
+        <p class="lead">Run it with one command: <code>java -jar EnrollmentProjection.jar</code> followed by the historical semester folders, the current semester folder, and the report path. It runs on Windows, macOS, and Linux with Java 17.</p>
+
+        <div class="grid grid-3">
+          <div class="card">
+            <div class="num">01 · READ</div>
+            <h3>Load enrollment snapshots</h3>
+            <p>Reads dated CSV snapshots of course sections from past semesters and the current one, keeping only lecture sections.</p>
+          </div>
+          <div class="card">
+            <div class="num">02 · PROJECT</div>
+            <h3>Project final enrollment</h3>
+            <p>Lines up each semester on the same 0&ndash;1 timeline and uses past enrollment curves to project where each course will end up.</p>
+          </div>
+          <div class="card">
+            <div class="num">03 · REPORT</div>
+            <h3>Summary and Excel report</h3>
+            <p>Prints a summary that flags courses projected to go over capacity, plus an Excel workbook with a chart for every course.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="team">
+      <div class="container">
+        <h2>Meet the Team</h2>
+        <p class="lead">Computer Science students at Old Dominion University.</p>
+
+        <div class="grid grid-3">
+          <div class="card member">
+            <div class="avatar">DR</div>
+            <h3>David Rush</h3>
+            <div class="role">Input &amp; Command Line</div>
+            <p>Command-line arguments, semester dates, and loading enrollment snapshots.</p>
+          </div>
+          <div class="card member">
+            <div class="avatar">BD</div>
+            <h3>Brandon Davis</h3>
+            <div class="role">Parsing &amp; Performance</div>
+            <p>Parsing section records, lecture filtering, cutoff dates, and performance limits.</p>
+          </div>
+          <div class="card member">
+            <div class="avatar">JC</div>
+            <h3>Jennifer Cano-Lopez</h3>
+            <div class="role">Data Preparation</div>
+            <p>Grouping sections into courses, normalizing dates, and interpolating historical enrollment.</p>
+          </div>
+          <div class="card member">
+            <div class="avatar">RD</div>
+            <h3>Rami Daamash</h3>
+            <div class="role">Projection</div>
+            <p>The projection formula, curve smoothing, and the enrollment-period header.</p>
+          </div>
+          <div class="card member">
+            <div class="avatar">KS</div>
+            <h3>Kyle Selvy</h3>
+            <div class="role">Reports</div>
+            <p>The summary report, over-capacity flags, and the Excel workbook.</p>
+          </div>
+          <div class="card member">
+            <div class="avatar">FM</div>
+            <h3>Farrakhan Muhammad</h3>
+            <div class="role">Charts &amp; Delivery</div>
+            <p>Enrollment scatter plot charts, the executable JAR, and cross-platform support.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>&copy; 2026 CS352 Team 1 · Old Dominion University</span>
+      <span><a href="https://github.com/ODU-CS351-F26/CS352--project--team1">GitHub</a> · <a href="https://trello.com/b/ecDazXIY/cs352-group-project">Trello</a></span>
+    </div>
+  </footer>
+
+</body>
+</html>

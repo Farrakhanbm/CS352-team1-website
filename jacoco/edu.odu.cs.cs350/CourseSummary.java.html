@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CourseSummary.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">project</a> &gt; <a href="index.source.html" class="el_package">edu.odu.cs.cs350</a> &gt; <span class="el_source">CourseSummary.java</span></div><h1>CourseSummary.java</h1><pre class="source lang-java linenums">package edu.odu.cs.cs350;
+
+/**
+ * Enrollment totals for one course, combined across all of the
+ * course's offerings in the current semester.
+ *
+ * &lt;p&gt;Instances are created by {@link SummaryReport#getCourse} and
+ * mutated by calling {@link #addOffering} once per section and
+ * {@link #setProjectedEnrollment} once after projection is complete.
+ */
+public class CourseSummary {
+
+    private final String courseName;
+    private int currentEnrollment;
+    private int totalCapacity;
+    private int projectedEnrollment;
+
+    /**
+     * Create a summary for a course with no offerings accumulated yet.
+     *
+     * @param courseName the course identifier, e.g., {@code &quot;CS350&quot;}
+     */
+<span class="fc" id="L23">    public CourseSummary(String courseName) {</span>
+<span class="fc" id="L24">        this.courseName = courseName;</span>
+<span class="fc" id="L25">        this.currentEnrollment = 0;</span>
+<span class="fc" id="L26">        this.totalCapacity = 0;</span>
+<span class="fc" id="L27">        this.projectedEnrollment = 0;</span>
+<span class="fc" id="L28">    }</span>
+
+    /**
+     * Accumulate one section's enrollment and capacity into this summary.
+     *
+     * @param enrollment the section's current enrollment count
+     * @param overallCap the section's OVERALL CAP value from the registrar
+     */
+    public void addOffering(int enrollment, int overallCap) {
+<span class="fc" id="L37">        currentEnrollment += enrollment;</span>
+<span class="fc" id="L38">        totalCapacity += overallCap;</span>
+<span class="fc" id="L39">    }</span>
+
+    /**
+     * Record the projected enrollment at the add deadline.
+     *
+     * @param projected the projected enrollment count
+     */
+    public void setProjectedEnrollment(int projected) {
+<span class="fc" id="L47">        this.projectedEnrollment = projected;</span>
+<span class="fc" id="L48">    }</span>
+
+    /**
+     * @return the course identifier, e.g., {@code &quot;CS350&quot;}
+     */
+    public String getCourseName() {
+<span class="fc" id="L54">        return courseName;</span>
+    }
+
+    /**
+     * @return current enrollment summed across all sections
+     */
+    public int getCurrentEnrollment() {
+<span class="fc" id="L61">        return currentEnrollment;</span>
+    }
+
+    /**
+     * @return OVERALL CAP summed across all sections
+     */
+    public int getTotalCapacity() {
+<span class="fc" id="L68">        return totalCapacity;</span>
+    }
+
+    /**
+     * @return projected enrollment at the add deadline
+     */
+    public int getProjectedEnrollment() {
+<span class="fc" id="L75">        return projectedEnrollment;</span>
+    }
+
+    /**
+     * @return {@code true} if projected enrollment exceeds total capacity
+     */
+    public boolean isOverCapacity() {
+<span class="fc bfc" id="L82" title="All 2 branches covered.">        return projectedEnrollment &gt; totalCapacity;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

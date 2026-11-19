@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>EnrollmentInterpolator.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">project</a> &gt; <a href="index.source.html" class="el_package">edu.odu.cs.cs350</a> &gt; <span class="el_source">EnrollmentInterpolator.java</span></div><h1>EnrollmentInterpolator.java</h1><pre class="source lang-java linenums">package edu.odu.cs.cs350;
+
+/**
+ * Interpolates historical enrollment between two known snapshots
+ * to estimate missing data points on projection charts.
+ */
+public class EnrollmentInterpolator {
+
+    /**
+     * Default constructor for EnrollmentInterpolator.
+     */
+<span class="nc" id="L12">    public EnrollmentInterpolator() {</span>
+<span class="nc" id="L13">    }</span>
+
+    /**
+     * Interpolates historical enrollment between two known snapshotsgit. 
+     * 
+     * @param targetDate   The target date/time value
+     * @param date1        The earlier snapshot date/time
+     * @param earlierEnrollment         The earlier snapshot enrollment count
+     * @param date2        The later snapshot date/time
+     * @param laterEnrollment         The later snapshot enrollment count
+     * @return             The interpolated enrollment value
+     */
+    public static double interpolate(double targetDate, double date1, double earlierEnrollment, double date2, double laterEnrollment) {
+<span class="fc bfc" id="L26" title="All 2 branches covered.">        if (date1 == date2) {</span>
+<span class="fc" id="L27">            return earlierEnrollment;</span>
+        }
+<span class="fc" id="L29">        return earlierEnrollment + (targetDate - date1) * (laterEnrollment - earlierEnrollment) / (date2 - date1);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
