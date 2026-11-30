@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>EnrollmentPipeline.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">project</a> &gt; <a href="index.source.html" class="el_package">edu.odu.cs.cs350</a> &gt; <span class="el_source">EnrollmentPipeline.java</span></div><h1>EnrollmentPipeline.java</h1><pre class="source lang-java linenums">package edu.odu.cs.cs350;
+
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+
+/** Reads the selected snapshot files for the projection calculation. */
+public record EnrollmentPipeline(List&lt;ParsedSemester&gt; historical, ParsedSemester current) {
+<span class="fc" id="L9">    public EnrollmentPipeline {</span>
+<span class="fc" id="L10">        historical = List.copyOf(historical);</span>
+<span class="fc" id="L11">    }</span>
+
+    /** Registration dates and the parsed snapshots belonging to that semester. */
+    public record ParsedSemester(EnrollmentInput.Semester semester, List&lt;ParsedSnapshot&gt; snapshots) {
+<span class="fc" id="L15">        public ParsedSemester {</span>
+<span class="fc" id="L16">            snapshots = List.copyOf(snapshots);</span>
+<span class="fc" id="L17">        }</span>
+    }
+
+    /** The date and source path of the rows returned by the CSV parser. */
+<span class="fc" id="L21">    public record ParsedSnapshot(EnrollmentInput.Snapshot snapshot, EnrollmentCsvParser.ParseResult result) {}</span>
+
+    /** Reads historical and current files in the order selected by EnrollmentInput. */
+    public static EnrollmentPipeline parse(EnrollmentInput.PreparedInput input) throws IOException {
+<span class="fc" id="L25">        EnrollmentCsvParser parser = new EnrollmentCsvParser();</span>
+<span class="fc" id="L26">        List&lt;ParsedSemester&gt; history = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L27" title="All 2 branches covered.">        for (EnrollmentInput.Semester semester : input.historical()) {</span>
+<span class="fc" id="L28">            history.add(parseSemester(semester, parser));</span>
+<span class="fc" id="L29">        }</span>
+<span class="fc" id="L30">        return new EnrollmentPipeline(history, parseSemester(input.current(), parser));</span>
+    }
+
+    private static ParsedSemester parseSemester(EnrollmentInput.Semester semester,
+                                               EnrollmentCsvParser parser) throws IOException {
+<span class="fc" id="L35">        List&lt;ParsedSnapshot&gt; snapshots = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L36" title="All 2 branches covered.">        for (EnrollmentInput.Snapshot snapshot : semester.snapshots()) {</span>
+<span class="fc" id="L37">            snapshots.add(new ParsedSnapshot(snapshot, parser.parse(snapshot.path())));</span>
+<span class="fc" id="L38">        }</span>
+<span class="fc" id="L39">        return new ParsedSemester(semester, snapshots);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ProjectionCalculator.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">project</a> &gt; <a href="index.source.html" class="el_package">edu.odu.cs.cs350</a> &gt; <span class="el_source">ProjectionCalculator.java</span></div><h1>ProjectionCalculator.java</h1><pre class="source lang-java linenums">package edu.odu.cs.cs350;
+
+import java.util.Comparator;
+import java.util.List;
+import java.util.Objects;
+
+/**
+ * Rami Daamash - Team 1 - Stories 10 and 11.
+ *
+ * Calculates a course's expected LECTURE enrollment at the add deadline.
+ * All values must already be totals for the course's lecture offerings.
+ * Jennifer's date normalization/interpolation supplies h(d') and h(1);
+ * Brandon's CSV parser supplies the current course totals.
+ *
+ * Calculations retain decimals until the final report value is rounded.
+ */
+public final class ProjectionCalculator {
+
+    private static final int SMOOTHING_SEMESTERS = 4;
+
+    private ProjectionCalculator() { }
+
+    /**
+     * Values for a single historical semester at the current normalized date d'
+     * and at its add deadline (normalized date 1.0).
+     * Semester codes are six digits, for example 202510 (Fall 2025).
+     */
+    public record HistoricalSemester(
+            String semesterCode,
+            double enrollmentAtCurrentDate,
+            double enrollmentAtDeadline) {
+<span class="fc" id="L32">        public HistoricalSemester {</span>
+<span class="fc" id="L33">            Objects.requireNonNull(semesterCode, &quot;semesterCode&quot;);</span>
+<span class="pc bpc" id="L34" title="1 of 2 branches missed.">            if (!semesterCode.matches(&quot;\\d{4}(10|20|30)&quot;)) {</span>
+<span class="nc" id="L35">                throw new IllegalArgumentException(&quot;Invalid semester code: &quot; + semesterCode);</span>
+            }
+<span class="fc" id="L37">            checkEnrollment(enrollmentAtCurrentDate, &quot;historical h(d')&quot;);</span>
+<span class="fc" id="L38">            checkEnrollment(enrollmentAtDeadline, &quot;historical h(1)&quot;);</span>
+<span class="fc" id="L39">        }</span>
+    }
+
+    /**
+     * Story 10, SRS 3.2.2.3.9-11 and 3.2.2.3.14.
+     *
+     * c(1) / h(1) = c(d') / h(d')
+     * c(1) = c(d') * h(1) / h(d')
+     *
+     * @param currentEnrollment current lecture enrollment c(d')
+     * @param historicalAtCurrent historical lecture enrollment h(d')
+     * @param historicalAtDeadline historical lecture enrollment h(1)
+     * @return projected enrollment before rounding
+     */
+    public static double projectSingle(
+            double currentEnrollment,
+            double historicalAtCurrent,
+            double historicalAtDeadline) {
+<span class="fc" id="L57">        checkEnrollment(currentEnrollment, &quot;currentEnrollment&quot;);</span>
+<span class="fc" id="L58">        checkPositive(historicalAtCurrent, &quot;historicalAtCurrent&quot;);</span>
+<span class="fc" id="L59">        checkEnrollment(historicalAtDeadline, &quot;historicalAtDeadline&quot;);</span>
+<span class="fc" id="L60">        return checkedProjection(currentEnrollment</span>
+                * (historicalAtDeadline / historicalAtCurrent));
+    }
+
+    /**
+     * Story 11, SRS 3.2.2.3.15-18.
+     *
+     * For up to FOUR most recent historical semesters, compute
+     * r = average(c(d') / h_i(d')).
+     * The historical deadline baseline h(1) is the average historical
+     * enrollment at deadline across those same semesters. Then c(1) = r*h(1).
+     * This matches the averaged historical enrollment curve used by the chart.
+     *
+     * @param currentEnrollment c(d')
+     * @param histories historical semester data, in ANY order
+     * @return smoothed enrollment projection before rounding
+     */
+    public static double projectSmoothed(
+            double currentEnrollment,
+            List&lt;HistoricalSemester&gt; histories) {
+<span class="fc" id="L80">        checkEnrollment(currentEnrollment, &quot;currentEnrollment&quot;);</span>
+<span class="fc" id="L81">        List&lt;HistoricalSemester&gt; recent = latestFour(histories);</span>
+
+<span class="fc" id="L83">        double sumRatios = 0.0;</span>
+<span class="fc" id="L84">        double sumFinal = 0.0;</span>
+<span class="fc bfc" id="L85" title="All 2 branches covered.">        for (HistoricalSemester history : recent) {</span>
+            // h(d')=0 gives an undefined ratio: never divide by zero silently.
+<span class="fc" id="L87">            checkPositive(history.enrollmentAtCurrentDate(),</span>
+<span class="fc" id="L88">                    &quot;historical h(d') in &quot; + history.semesterCode());</span>
+<span class="fc" id="L89">            sumRatios += currentEnrollment / history.enrollmentAtCurrentDate();</span>
+<span class="fc" id="L90">            sumFinal += history.enrollmentAtDeadline();</span>
+<span class="fc" id="L91">        }</span>
+<span class="fc" id="L92">        double meanRatio = sumRatios / recent.size();</span>
+<span class="fc" id="L93">        double meanFinal = sumFinal / recent.size();</span>
+<span class="fc" id="L94">        return checkedProjection(meanRatio * meanFinal);</span>
+    }
+
+    /**
+     * Project from one historical semester or apply four-semester smoothing
+     * when at least two historical semesters have been supplied.
+     */
+    public static double project(
+            double currentEnrollment,
+            List&lt;HistoricalSemester&gt; histories) {
+<span class="fc" id="L104">        List&lt;HistoricalSemester&gt; recent = latestFour(histories);</span>
+<span class="pc bpc" id="L105" title="1 of 2 branches missed.">        if (recent.size() == 1) {</span>
+<span class="nc" id="L106">            HistoricalSemester one = recent.get(0);</span>
+<span class="nc" id="L107">            return projectSingle(currentEnrollment,</span>
+<span class="nc" id="L108">                    one.enrollmentAtCurrentDate(), one.enrollmentAtDeadline());</span>
+        }
+<span class="fc" id="L110">        return projectSmoothed(currentEnrollment, recent);</span>
+    }
+
+    /**
+     * Integrate with the team's existing CourseSummary model.
+     * Stores an integer projected enrollment for Kyle's summary report.
+     */
+    public static int updateCourseProjection(
+            CourseSummary course,
+            List&lt;HistoricalSemester&gt; histories) {
+<span class="fc" id="L120">        Objects.requireNonNull(course, &quot;course&quot;);</span>
+<span class="fc" id="L121">        int rounded = roundForReport(project(course.getCurrentEnrollment(), histories));</span>
+<span class="fc" id="L122">        course.setProjectedEnrollment(rounded);</span>
+<span class="fc" id="L123">        return rounded;</span>
+    }
+
+    /** Report counts are whole students; round only after projection. */
+    public static int roundForReport(double projectedEnrollment) {
+<span class="fc" id="L128">        checkEnrollment(projectedEnrollment, &quot;projectedEnrollment&quot;);</span>
+<span class="pc bpc" id="L129" title="1 of 2 branches missed.">        if (projectedEnrollment &gt; Integer.MAX_VALUE - 0.5) {</span>
+<span class="nc" id="L130">            throw new IllegalArgumentException(&quot;Projected enrollment exceeds int range&quot;);</span>
+        }
+<span class="fc" id="L132">        return (int) Math.round(projectedEnrollment);</span>
+    }
+
+    /**
+     * Select the most recent four distinct historical semester codes.
+     * Numeric YYYYTT codes sort chronologically as strings.
+     */
+    private static List&lt;HistoricalSemester&gt; latestFour(
+            List&lt;HistoricalSemester&gt; histories) {
+<span class="fc" id="L141">        Objects.requireNonNull(histories, &quot;histories&quot;);</span>
+<span class="pc bpc" id="L142" title="1 of 2 branches missed.">        if (histories.isEmpty()) {</span>
+<span class="nc" id="L143">            throw new IllegalArgumentException(&quot;At least one historical semester required&quot;);</span>
+        }
+<span class="pc bpc" id="L145" title="1 of 2 branches missed.">        if (histories.stream().anyMatch(Objects::isNull)) {</span>
+<span class="nc" id="L146">            throw new IllegalArgumentException(&quot;Historical semester cannot be null&quot;);</span>
+        }
+<span class="fc" id="L148">        List&lt;HistoricalSemester&gt; recent = histories.stream()</span>
+<span class="fc" id="L149">                .sorted(Comparator.comparing(HistoricalSemester::semesterCode).reversed())</span>
+<span class="fc" id="L150">                .limit(SMOOTHING_SEMESTERS)</span>
+<span class="fc" id="L151">                .toList();</span>
+<span class="fc" id="L152">        long distinct = recent.stream().map(HistoricalSemester::semesterCode).distinct().count();</span>
+<span class="pc bpc" id="L153" title="1 of 2 branches missed.">        if (distinct != recent.size()) {</span>
+<span class="nc" id="L154">            throw new IllegalArgumentException(&quot;Duplicate historical semester codes&quot;);</span>
+        }
+<span class="fc" id="L156">        return recent;</span>
+    }
+
+    private static double checkedProjection(double value) {
+<span class="fc" id="L160">        checkEnrollment(value, &quot;calculated projection&quot;);</span>
+<span class="fc" id="L161">        return value;</span>
+    }
+
+    private static void checkPositive(double value, String label) {
+<span class="fc" id="L165">        checkEnrollment(value, label);</span>
+<span class="pc bpc" id="L166" title="1 of 2 branches missed.">        if (value == 0.0) {</span>
+<span class="nc" id="L167">            throw new IllegalArgumentException(label + &quot; must be greater than zero&quot;);</span>
+        }
+<span class="fc" id="L169">    }</span>
+
+    private static void checkEnrollment(double value, String label) {
+<span class="pc bpc" id="L172" title="2 of 4 branches missed.">        if (!Double.isFinite(value) || value &lt; 0.0) {</span>
+<span class="nc" id="L173">            throw new IllegalArgumentException(label + &quot; must be finite and nonnegative&quot;);</span>
+        }
+<span class="fc" id="L175">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>EnrollmentInput.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">project</a> &gt; <a href="index.source.html" class="el_package">edu.odu.cs.cs350</a> &gt; <span class="el_source">EnrollmentInput.java</span></div><h1>EnrollmentInput.java</h1><pre class="source lang-java linenums">package edu.odu.cs.cs350;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Objects;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import java.util.stream.Stream;
+
+/**
+ * Enrollment Projection System: command-line input, semester dates,
+ * and snapshot selection. Requires only the Java 17 standard library.
+ *
+ * This class DOES NOT parse the contents of a CSV or generate reports.
+ * Pass each selected Snapshot.path() to the team's CSV parser.
+ *
+ * Proposed CLI syntax (must be agreed on by the team):
+ * java -jar EnrollmentProjection.jar
+ *     --historical /data/202510 --historical /data/202520
+ *     --current /data/202610 --output /reports/projection.xlsx
+ *     [--cutoff 2026-10-01]
+ */
+public final class EnrollmentInput {
+<span class="fc" id="L31">    private static final Pattern SEMESTER_CODE = Pattern.compile(&quot;(\\d{4})(10|20|30)&quot;);</span>
+<span class="fc" id="L32">    private static final Pattern SNAPSHOT_NAME = Pattern.compile(&quot;(\\d{4}-\\d{2}-\\d{2})\\.csv&quot;);</span>
+<span class="fc" id="L33">    private static final Pattern DATE_TEXT = Pattern.compile(&quot;\\d{4}-\\d{2}-\\d{2}&quot;);</span>
+
+    private EnrollmentInput() {}
+
+    /** Available academic terms. */
+<span class="fc" id="L38">    public enum Term {</span>
+        /** Fall semester. */
+<span class="fc" id="L40">        FALL,</span>
+        /** Spring semester. */
+<span class="fc" id="L42">        SPRING,</span>
+        /** Summer semester. */
+<span class="fc" id="L44">        SUMMER</span>
+    }
+
+    /**
+     * Validated command-line paths and optional cutoff date.
+     * @param historicalDirectories directories for historical semesters
+     * @param currentDirectory directory for the current semester
+     * @param reportPath destination for the generated report
+     * @param cutoffDate inclusive current-semester cutoff, or null
+     */
+    public record Options(
+            List&lt;Path&gt; historicalDirectories,
+            Path currentDirectory,
+            Path reportPath,
+            LocalDate cutoffDate) {
+        /**
+         * Creates options and copies the historical directory list.
+         * @param historicalDirectories directories for historical semesters
+         * @param currentDirectory directory for the current semester
+         * @param reportPath destination for the generated report
+         * @param cutoffDate inclusive current-semester cutoff, or null
+         * @throws IllegalArgumentException if no historical directory is supplied
+         * @throws NullPointerException if a required path or list is null,
+         *         or the list contains null
+         */
+<span class="fc" id="L69">        public Options {</span>
+<span class="fc" id="L70">            historicalDirectories = List.copyOf(historicalDirectories);</span>
+<span class="fc" id="L71">            Objects.requireNonNull(currentDirectory, &quot;currentDirectory&quot;);</span>
+<span class="fc" id="L72">            Objects.requireNonNull(reportPath, &quot;reportPath&quot;);</span>
+<span class="pc bpc" id="L73" title="1 of 2 branches missed.">            if (historicalDirectories.isEmpty()) {</span>
+<span class="nc" id="L74">                throw new IllegalArgumentException(&quot;At least one historical semester directory is required&quot;);</span>
+            }
+<span class="fc" id="L76">        }</span>
+    }
+
+    /**
+     * A dated enrollment CSV snapshot.
+     * @param date date represented by the CSV filename
+     * @param path path to the CSV file
+     */
+<span class="fc" id="L84">    public record Snapshot(LocalDate date, Path path) {}</span>
+
+    /**
+     * Metadata and selected CSV snapshots for one semester.
+     * @param code six-digit semester code
+     * @param academicYear year portion of the semester code
+     * @param term academic term
+     * @param directory semester directory
+     * @param registrationStart first day of registration
+     * @param addDeadline last day to add courses
+     * @param snapshots selected snapshots in date order when read from disk
+     */
+    public record Semester(
+            String code,
+            int academicYear,
+            Term term,
+            Path directory,
+            LocalDate registrationStart,
+            LocalDate addDeadline,
+            List&lt;Snapshot&gt; snapshots) {
+        /**
+         * Creates semester metadata with an unmodifiable snapshot list.
+         * @param code six-digit semester code
+         * @param academicYear year portion of the semester code
+         * @param term academic term
+         * @param directory semester directory
+         * @param registrationStart first day of registration
+         * @param addDeadline last day to add courses
+         * @param snapshots selected enrollment snapshots
+         * @throws NullPointerException if the snapshot list or an element is null
+         */
+<span class="fc" id="L115">        public Semester {</span>
+<span class="fc" id="L116">            snapshots = List.copyOf(snapshots);</span>
+<span class="fc" id="L117">        }</span>
+    }
+
+    /**
+     * Validated historical and current input, ready for later processing.
+     * @param historical historical semester data
+     * @param current current semester data
+     * @param reportPath destination for the generated report
+     * @param cutoffDate inclusive current-semester cutoff, or null
+     */
+    public record PreparedInput(
+            List&lt;Semester&gt; historical,
+            Semester current,
+            Path reportPath,
+            LocalDate cutoffDate) {
+        /**
+         * Creates prepared input with an unmodifiable historical semester list.
+         * @param historical historical semester data
+         * @param current current semester data
+         * @param reportPath destination for the generated report
+         * @param cutoffDate inclusive current-semester cutoff, or null
+         * @throws NullPointerException if the historical list or an element is null
+         */
+<span class="fc" id="L140">        public PreparedInput {</span>
+<span class="fc" id="L141">            historical = List.copyOf(historical);</span>
+<span class="fc" id="L142">        }</span>
+    }
+
+    /**
+     * Loads historical and current semester input from command-line arguments.
+     * @param args command-line arguments
+     * @return prepared semester data and report options
+     * @throws IOException if semester files cannot be read or validated
+     * @throws IllegalArgumentException if arguments or semester codes are invalid
+     */
+    public static PreparedInput load(String[] args) throws IOException {
+<span class="fc" id="L153">        Options options = parseArguments(args);</span>
+<span class="fc" id="L154">        List&lt;Semester&gt; history = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L155" title="All 2 branches covered.">        for (Path dir : options.historicalDirectories()) {</span>
+            // Cutoff applies ONLY to the current semester.
+<span class="fc" id="L157">            history.add(readSemester(dir, null));</span>
+<span class="fc" id="L158">        }</span>
+<span class="fc" id="L159">        Semester current = readSemester(options.currentDirectory(), options.cutoffDate());</span>
+<span class="fc" id="L160">        return new PreparedInput(history, current, options.reportPath(), options.cutoffDate());</span>
+    }
+
+    /**
+     * Parses command-line options. Each --historical flag adds one directory.
+     * Other flags occur at most once.
+     * @param args command-line arguments
+     * @return parsed command-line options
+     * @throws IllegalArgumentException if arguments are missing or invalid
+     * @throws NullPointerException if args is null
+     */
+    public static Options parseArguments(String[] args) {
+<span class="fc" id="L172">        Objects.requireNonNull(args, &quot;args&quot;);</span>
+<span class="fc" id="L173">        List&lt;Path&gt; history = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L174">        Path current = null;</span>
+<span class="fc" id="L175">        Path output = null;</span>
+<span class="fc" id="L176">        LocalDate cutoff = null;</span>
+<span class="fc" id="L177">        boolean hasCutoff = false;</span>
+
+<span class="fc bfc" id="L179" title="All 2 branches covered.">        for (int i = 0; i &lt; args.length; i++) {</span>
+<span class="fc" id="L180">            String flag = args[i];</span>
+<span class="pc bpc" id="L181" title="2 of 4 branches missed.">            if (i + 1 &gt;= args.length || args[i + 1].startsWith(&quot;--&quot;)) {</span>
+<span class="nc" id="L182">                throw new IllegalArgumentException(&quot;Missing value for &quot; + flag + &quot;\n&quot; + usage());</span>
+            }
+<span class="fc" id="L184">            String value = args[++i];</span>
+<span class="fc bfc" id="L185" title="All 5 branches covered.">            switch (flag) {</span>
+<span class="fc" id="L186">                case &quot;--historical&quot; -&gt; history.add(Path.of(value));</span>
+                case &quot;--current&quot; -&gt; {
+<span class="pc bpc" id="L188" title="1 of 2 branches missed.">                    if (current != null) throw new IllegalArgumentException(&quot;--current specified more than once&quot;);</span>
+<span class="fc" id="L189">                    current = Path.of(value);</span>
+<span class="fc" id="L190">                }</span>
+                case &quot;--output&quot; -&gt; {
+<span class="pc bpc" id="L192" title="1 of 2 branches missed.">                    if (output != null) throw new IllegalArgumentException(&quot;--output specified more than once&quot;);</span>
+<span class="fc" id="L193">                    output = Path.of(value);</span>
+<span class="fc" id="L194">                }</span>
+                case &quot;--cutoff&quot; -&gt; {
+<span class="pc bpc" id="L196" title="1 of 2 branches missed.">                    if (hasCutoff) throw new IllegalArgumentException(&quot;--cutoff specified more than once&quot;);</span>
+<span class="fc" id="L197">                    cutoff = parseDate(value, &quot;cutoff date&quot;);</span>
+<span class="fc" id="L198">                    hasCutoff = true;</span>
+<span class="fc" id="L199">                }</span>
+<span class="fc" id="L200">                default -&gt; throw new IllegalArgumentException(&quot;Unknown argument: &quot; + flag + &quot;\n&quot; + usage());</span>
+            }
+        }
+<span class="pc bpc" id="L203" title="2 of 6 branches missed.">        if (history.isEmpty() || current == null || output == null) {</span>
+<span class="fc" id="L204">            throw new IllegalArgumentException(&quot;Missing required arguments\n&quot; + usage());</span>
+        }
+<span class="fc" id="L206">        return new Options(history, current, output, cutoff);</span>
+    }
+
+    /**
+     * Returns the supported command-line format.
+     * @return usage message listing required and optional arguments
+     */
+    public static String usage() {
+<span class="fc" id="L214">        return &quot;Usage: --historical &lt;semester-dir&gt; [--historical &lt;semester-dir&gt; ...] &quot;</span>
+                + &quot;--current &lt;semester-dir&gt; --output &lt;report.xlsx&gt; [--cutoff YYYY-MM-DD]&quot;;
+    }
+
+    /**
+     * Reads the semester's dates.txt, discovers snapshot files, and filters them.
+     * The cutoff date should be null for historical semesters.
+     * @param directory directory containing dates.txt and CSV snapshots
+     * @param cutoffDate inclusive cutoff date, or null for no cutoff
+     * @return semester metadata and selected snapshots in date order
+     * @throws IOException if input files are missing, invalid, unreadable,
+     *         or fewer than two snapshots are selected
+     * @throws IllegalArgumentException if the semester code is invalid
+     * @throws NullPointerException if directory is null
+     */
+    public static Semester readSemester(Path directory, LocalDate cutoffDate) throws IOException {
+<span class="fc" id="L230">        Objects.requireNonNull(directory, &quot;directory&quot;);</span>
+<span class="pc bpc" id="L231" title="1 of 2 branches missed.">        if (!Files.isDirectory(directory)) {</span>
+<span class="nc" id="L232">            throw new IOException(&quot;Not a semester directory: &quot; + directory);</span>
+        }
+<span class="fc" id="L234">        Path fileName = directory.normalize().getFileName();</span>
+<span class="pc bpc" id="L235" title="1 of 2 branches missed.">        if (fileName == null) {</span>
+<span class="nc" id="L236">            throw new IllegalArgumentException(&quot;Cannot determine semester code: &quot; + directory);</span>
+        }
+<span class="fc" id="L238">        String code = fileName.toString();</span>
+<span class="fc" id="L239">        Matcher semesterMatcher = SEMESTER_CODE.matcher(code);</span>
+<span class="pc bpc" id="L240" title="1 of 2 branches missed.">        if (!semesterMatcher.matches()) {</span>
+<span class="nc" id="L241">            throw new IllegalArgumentException(&quot;Invalid six-digit semester code: &quot; + code);</span>
+        }
+<span class="fc" id="L243">        int year = Integer.parseInt(semesterMatcher.group(1));</span>
+<span class="pc bpc" id="L244" title="1 of 4 branches missed.">        Term term = switch (semesterMatcher.group(2)) {</span>
+<span class="fc" id="L245">            case &quot;10&quot; -&gt; Term.FALL;</span>
+<span class="fc" id="L246">            case &quot;20&quot; -&gt; Term.SPRING;</span>
+<span class="fc" id="L247">            case &quot;30&quot; -&gt; Term.SUMMER;</span>
+<span class="nc" id="L248">            default -&gt; throw new IllegalStateException(&quot;Unexpected semester suffix&quot;);</span>
+        };
+
+<span class="fc" id="L251">        Path datesFile = directory.resolve(&quot;dates.txt&quot;);</span>
+<span class="fc bfc" id="L252" title="All 2 branches covered.">        if (!Files.exists(datesFile)) {</span>
+            // Exact required message from the SRS.
+<span class="fc" id="L254">            throw new IOException(&quot;Missing dates.txt in &quot; + code);</span>
+        }
+<span class="fc" id="L256">        List&lt;String&gt; lines = Files.readAllLines(datesFile, StandardCharsets.UTF_8);</span>
+<span class="pc bpc" id="L257" title="1 of 2 branches missed.">        if (lines.size() &lt; 2) {</span>
+<span class="nc" id="L258">            throw new IOException(&quot;dates.txt must contain registration start and add deadline: &quot; + datesFile);</span>
+        }
+        LocalDate registrationStart;
+        LocalDate addDeadline;
+        try {
+<span class="fc" id="L263">            registrationStart = parseDate(lines.get(0).trim(), &quot;registration start in &quot; + datesFile);</span>
+<span class="fc" id="L264">            addDeadline = parseDate(lines.get(1).trim(), &quot;add deadline in &quot; + datesFile);</span>
+<span class="nc" id="L265">        } catch (IllegalArgumentException e) {</span>
+<span class="nc" id="L266">            throw new IOException(e.getMessage(), e);</span>
+<span class="fc" id="L267">        }</span>
+<span class="pc bpc" id="L268" title="1 of 2 branches missed.">        if (!registrationStart.isBefore(addDeadline)) {</span>
+<span class="nc" id="L269">            throw new IOException(&quot;Registration start must precede add deadline: &quot; + datesFile);</span>
+        }
+
+<span class="fc" id="L272">        List&lt;Snapshot&gt; candidates = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L273">        try (Stream&lt;Path&gt; files = Files.list(directory)) {</span>
+            // No CSV file contents are loaded here. Only paths and dates are retained.
+<span class="fc bfc" id="L275" title="All 2 branches covered.">            for (Path file : files.filter(Files::isRegularFile).toList()) {</span>
+<span class="fc" id="L276">                Matcher snapshotMatcher = SNAPSHOT_NAME.matcher(file.getFileName().toString());</span>
+<span class="fc bfc" id="L277" title="All 2 branches covered.">                if (snapshotMatcher.matches()) {</span>
+                    LocalDate date;
+                    try {
+<span class="fc" id="L280">                        date = parseDate(snapshotMatcher.group(1), &quot;snapshot filename &quot; + file);</span>
+<span class="nc" id="L281">                    } catch (IllegalArgumentException e) {</span>
+<span class="nc" id="L282">                        throw new IOException(e.getMessage(), e);</span>
+<span class="fc" id="L283">                    }</span>
+<span class="fc" id="L284">                    candidates.add(new Snapshot(date, file));</span>
+                }
+<span class="fc" id="L286">            }</span>
+        }
+<span class="fc" id="L288">        candidates.sort(Comparator.comparing(Snapshot::date));</span>
+
+<span class="fc" id="L290">        List&lt;Snapshot&gt; selected = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L291">        boolean retainedFirstAfterDeadline = false;</span>
+<span class="fc bfc" id="L292" title="All 2 branches covered.">        for (Snapshot snapshot : candidates) {</span>
+<span class="fc" id="L293">            LocalDate date = snapshot.date();</span>
+<span class="fc bfc" id="L294" title="All 2 branches covered.">            if (date.isBefore(registrationStart)) continue;</span>
+            // A provided cutoff is inclusive and applies only to current data.
+<span class="fc bfc" id="L296" title="All 4 branches covered.">            if (cutoffDate != null &amp;&amp; date.isAfter(cutoffDate)) continue;</span>
+
+<span class="fc bfc" id="L298" title="All 2 branches covered.">            if (!date.isAfter(addDeadline)) {</span>
+<span class="fc" id="L299">                selected.add(snapshot);</span>
+<span class="fc bfc" id="L300" title="All 2 branches covered.">            } else if (!retainedFirstAfterDeadline) {</span>
+                // Keep ONLY the earliest snapshot after the add deadline.
+<span class="fc" id="L302">                selected.add(snapshot);</span>
+<span class="fc" id="L303">                retainedFirstAfterDeadline = true;</span>
+            }
+<span class="fc" id="L305">        }</span>
+<span class="fc bfc" id="L306" title="All 2 branches covered.">        if (selected.size() &lt; 2) {</span>
+            // Exact required message from the SRS.
+<span class="fc" id="L308">            throw new IOException(&quot;Insufficient snapshots in &quot; + code);</span>
+        }
+<span class="fc" id="L310">        return new Semester(code, year, term, directory, registrationStart,</span>
+                addDeadline, selected);
+    }
+
+    private static LocalDate parseDate(String value, String context) {
+<span class="fc bfc" id="L315" title="All 2 branches covered.">        if (!DATE_TEXT.matcher(value).matches()) {</span>
+<span class="fc" id="L316">            throw new IllegalArgumentException(&quot;Invalid YYYY-MM-DD date for &quot; + context + &quot;: &quot; + value);</span>
+        }
+        try {
+<span class="fc" id="L319">            return LocalDate.parse(value);  // strict ISO-8601 calendar validation</span>
+<span class="nc" id="L320">        } catch (DateTimeParseException e) {</span>
+<span class="nc" id="L321">            throw new IllegalArgumentException(&quot;Invalid date for &quot; + context + &quot;: &quot; + value, e);</span>
+        }
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

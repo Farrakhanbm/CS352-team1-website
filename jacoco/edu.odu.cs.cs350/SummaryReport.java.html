@@ -14,7 +14,7 @@ import java.util.TreeMap;
  * {@link CourseSummary}, then call {@link #write} to emit the finished
  * report to any {@link PrintStream}.
  */
-<span class="fc" id="L17">public class SummaryReport {</span>
+public class SummaryReport {
 
     /**
      * {@code printf} format shared by the heading line and every course line.
@@ -23,7 +23,14 @@ import java.util.TreeMap;
      */
     private static final String LINE_FORMAT = &quot;%-2s%-12s%-12s%-12s%s&quot;;
 
-<span class="fc" id="L26">    private final Map&lt;String, CourseSummary&gt; courses = new TreeMap&lt;&gt;();</span>
+    private final Map&lt;String, CourseSummary&gt; courses;
+
+    /**
+     * Create an empty report.
+     */
+<span class="fc" id="L31">    public SummaryReport() {</span>
+<span class="fc" id="L32">        courses = new TreeMap&lt;&gt;();</span>
+<span class="fc" id="L33">    }</span>
 
     /**
      * Return the {@link CourseSummary} for {@code courseName}, creating
@@ -33,21 +40,21 @@ import java.util.TreeMap;
      * @return the existing or newly created summary for that course
      */
     public CourseSummary getCourse(String courseName) {
-<span class="fc" id="L36">        return courses.computeIfAbsent(courseName, CourseSummary::new);</span>
+<span class="fc" id="L43">        return courses.computeIfAbsent(courseName, CourseSummary::new);</span>
     }
 
     /**
      * @return an ordered snapshot of course summaries, sorted by name
      */
     public List&lt;CourseSummary&gt; getCourses() {
-<span class="fc" id="L43">        return new ArrayList&lt;&gt;(courses.values());</span>
+<span class="fc" id="L50">        return new ArrayList&lt;&gt;(courses.values());</span>
     }
 
     /**
      * @return the formatted column-heading line
      */
     public String formatColumnHeadings() {
-<span class="fc" id="L50">        return String.format(LINE_FORMAT,</span>
+<span class="fc" id="L57">        return String.format(LINE_FORMAT,</span>
                 &quot;&quot;, &quot;Course&quot;, &quot;Enrollment&quot;, &quot;Projected&quot;, &quot;Cap&quot;);
     }
 
@@ -58,26 +65,26 @@ import java.util.TreeMap;
      * @return a left-justified, fixed-width report line
      */
     public String formatCourseLine(CourseSummary course) {
-<span class="fc" id="L61">        return String.format(LINE_FORMAT,</span>
-<span class="fc" id="L62">                marker(course),</span>
-<span class="fc" id="L63">                course.getCourseName(),</span>
-<span class="fc" id="L64">                course.getCurrentEnrollment(),</span>
-<span class="fc" id="L65">                course.getProjectedEnrollment(),</span>
-<span class="fc" id="L66">                course.getTotalCapacity());</span>
+<span class="fc" id="L68">        return String.format(LINE_FORMAT,</span>
+<span class="fc" id="L69">                marker(course),</span>
+<span class="fc" id="L70">                course.getCourseName(),</span>
+<span class="fc" id="L71">                course.getCurrentEnrollment(),</span>
+<span class="fc" id="L72">                course.getProjectedEnrollment(),</span>
+<span class="fc" id="L73">                course.getTotalCapacity());</span>
     }
 
     /**
      * Write the column headings followed by one line per course to
      * {@code out}, in ascending order by course name.
      *
-     * @param out the output stream â€” typically {@code System.out}
+     * @param out the output stream — typically {@code System.out}
      */
     public void write(PrintStream out) {
-<span class="fc" id="L76">        out.println(formatColumnHeadings());</span>
-<span class="fc bfc" id="L77" title="All 2 branches covered.">        for (CourseSummary course : getCourses()) {</span>
-<span class="fc" id="L78">            out.println(formatCourseLine(course));</span>
-<span class="fc" id="L79">        }</span>
-<span class="fc" id="L80">    }</span>
+<span class="fc" id="L83">        out.println(formatColumnHeadings());</span>
+<span class="fc bfc" id="L84" title="All 2 branches covered.">        for (CourseSummary course : getCourses()) {</span>
+<span class="fc" id="L85">            out.println(formatCourseLine(course));</span>
+<span class="fc" id="L86">        }</span>
+<span class="fc" id="L87">    }</span>
 
     /**
      * Return the marker character for the leftmost column.
@@ -86,7 +93,7 @@ import java.util.TreeMap;
      * @return {@code &quot;*&quot;} when over capacity, otherwise {@code &quot;&quot;}
      */
     private String marker(CourseSummary course) {
-<span class="fc bfc" id="L89" title="All 2 branches covered.">        return course.isOverCapacity() ? &quot;*&quot; : &quot;&quot;;</span>
+<span class="fc bfc" id="L96" title="All 2 branches covered.">        return course.isOverCapacity() ? &quot;*&quot; : &quot;&quot;;</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

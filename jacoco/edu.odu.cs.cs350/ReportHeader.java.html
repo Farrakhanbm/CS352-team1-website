@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ReportHeader.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">project</a> &gt; <a href="index.source.html" class="el_package">edu.odu.cs.cs350</a> &gt; <span class="el_source">ReportHeader.java</span></div><h1>ReportHeader.java</h1><pre class="source lang-java linenums">package edu.odu.cs.cs350;
+
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+import java.util.List;
+import java.util.Objects;
+
+/**
+ * Rami Daamash - Team 1 - Story 13 (SRS 3.2.3.3.3-5).
+ * Formats the FIRST line of the summary report, showing the percentage
+ * of the enrollment period elapsed at the latest current snapshot.
+ */
+public final class ReportHeader {
+
+    private ReportHeader() { }
+
+    /**
+     * Calculate an integer percentage of the registration period elapsed.
+     * Values below 0% become 0%; values above 100% become 100%.
+     */
+    public static int percentElapsed(
+            LocalDate preregistrationStart,
+            LocalDate addDeadline,
+            LocalDate latestSnapshotDate) {
+<span class="fc" id="L25">        Objects.requireNonNull(preregistrationStart, &quot;preregistrationStart&quot;);</span>
+<span class="fc" id="L26">        Objects.requireNonNull(addDeadline, &quot;addDeadline&quot;);</span>
+<span class="fc" id="L27">        Objects.requireNonNull(latestSnapshotDate, &quot;latestSnapshotDate&quot;);</span>
+<span class="fc" id="L28">        long total = ChronoUnit.DAYS.between(preregistrationStart, addDeadline);</span>
+<span class="pc bpc" id="L29" title="1 of 2 branches missed.">        if (total &lt;= 0) {</span>
+<span class="nc" id="L30">            throw new IllegalArgumentException(</span>
+                    &quot;Add deadline must be later than preregistration start&quot;);
+        }
+<span class="fc" id="L33">        long elapsed = ChronoUnit.DAYS.between(preregistrationStart, latestSnapshotDate);</span>
+<span class="pc bpc" id="L34" title="1 of 2 branches missed.">        if (elapsed &lt;= 0) return 0;</span>
+<span class="pc bpc" id="L35" title="1 of 2 branches missed.">        if (elapsed &gt;= total) return 100;</span>
+<span class="nc" id="L36">        return (int) Math.round(100.0 * elapsed / total);</span>
+    }
+
+    /** e.g. &quot;76% of enrollment period has elapsed.&quot; */
+    public static String firstLine(
+            LocalDate preregistrationStart,
+            LocalDate addDeadline,
+            LocalDate latestSnapshotDate) {
+<span class="fc" id="L44">        return percentElapsed(preregistrationStart, addDeadline, latestSnapshotDate)</span>
+                + &quot;% of enrollment period has elapsed.&quot;;
+    }
+
+    /**
+     * Adapter to David's existing EnrollmentInput.Semester data model.
+     * Uses the latest selected snapshot rather than today's date.
+     */
+    public static String firstLine(EnrollmentInput.Semester currentSemester) {
+<span class="fc" id="L53">        Objects.requireNonNull(currentSemester, &quot;currentSemester&quot;);</span>
+<span class="fc" id="L54">        List&lt;EnrollmentInput.Snapshot&gt; snapshots = currentSemester.snapshots();</span>
+<span class="pc bpc" id="L55" title="1 of 2 branches missed.">        if (snapshots.isEmpty()) {</span>
+<span class="nc" id="L56">            throw new IllegalArgumentException(&quot;Current semester has no snapshots&quot;);</span>
+        }
+<span class="fc" id="L58">        LocalDate latest = snapshots.stream()</span>
+<span class="fc" id="L59">                .map(EnrollmentInput.Snapshot::date)</span>
+<span class="fc" id="L60">                .max(LocalDate::compareTo)</span>
+<span class="fc" id="L61">                .orElseThrow();</span>
+<span class="fc" id="L62">        return firstLine(currentSemester.registrationStart(),</span>
+<span class="fc" id="L63">                currentSemester.addDeadline(), latest);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
