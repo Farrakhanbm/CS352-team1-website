@@ -74,6 +74,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns the value of the <code>blankLinksRetained</code> record component.</div>
 </dd>
+<dt><a href="edu/odu/cs/cs350/EnrollmentWorkbook.html#build(edu.odu.cs.cs350.SummaryReport)" class="member-name-link">build(SummaryReport)</a> - Static method in class edu.odu.cs.cs350.<a href="edu/odu/cs/cs350/EnrollmentWorkbook.html" title="class in edu.odu.cs.cs350">EnrollmentWorkbook</a></dt>
+<dd>
+<div class="block">Build a workbook containing one sheet per course in the report.</div>
+</dd>
 <dt><a href="edu/odu/cs/cs350/ProjectionCalculator.html#buildReport(edu.odu.cs.cs350.EnrollmentPipeline,boolean)" class="member-name-link">buildReport(EnrollmentPipeline, boolean)</a> - Static method in class edu.odu.cs.cs350.<a href="edu/odu/cs/cs350/ProjectionCalculator.html" title="class in edu.odu.cs.cs350">ProjectionCalculator</a></dt>
 <dd>
 <div class="block">Populate course projections from actual enrollment CSV snapshots.</div>
@@ -260,6 +264,11 @@ loadScripts(document, 'script');</script>
 <dt><a href="edu/odu/cs/cs350/EnrollmentProjection.html" class="type-name-link" title="class in edu.odu.cs.cs350">EnrollmentProjection</a> - Class in <a href="edu/odu/cs/cs350/package-summary.html">edu.odu.cs.cs350</a></dt>
 <dd>
 <div class="block">Entry point for the Enrollment Projection System.</div>
+</dd>
+<dt><a href="edu/odu/cs/cs350/EnrollmentWorkbook.html" class="type-name-link" title="class in edu.odu.cs.cs350">EnrollmentWorkbook</a> - Class in <a href="edu/odu/cs/cs350/package-summary.html">edu.odu.cs.cs350</a></dt>
+<dd>
+<div class="block">The detailed projection report: an Excel workbook with one worksheet
+ per course, named after the course and ordered by course name.</div>
 </dd>
 <dt><a href="edu/odu/cs/cs350/ChartPoint.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in record class edu.odu.cs.cs350.<a href="edu/odu/cs/cs350/ChartPoint.html" title="class in edu.odu.cs.cs350">ChartPoint</a></dt>
 <dd>
@@ -744,6 +753,11 @@ the order they are declared.</div>
 </dl>
 <h2 class="title" id="I:W">W</h2>
 <dl class="index">
+<dt><a href="edu/odu/cs/cs350/EnrollmentWorkbook.html#write(edu.odu.cs.cs350.SummaryReport,java.nio.file.Path)" class="member-name-link">write(SummaryReport, Path)</a> - Static method in class edu.odu.cs.cs350.<a href="edu/odu/cs/cs350/EnrollmentWorkbook.html" title="class in edu.odu.cs.cs350">EnrollmentWorkbook</a></dt>
+<dd>
+<div class="block">Build the workbook and save it to <code>destination</code>, creating any
+ missing parent folders.</div>
+</dd>
 <dt><a href="edu/odu/cs/cs350/SummaryReport.html#write(java.io.PrintStream)" class="member-name-link">write(PrintStream)</a> - Method in class edu.odu.cs.cs350.<a href="edu/odu/cs/cs350/SummaryReport.html" title="class in edu.odu.cs.cs350">SummaryReport</a></dt>
 <dd>
 <div class="block">Write the column headings followed by one line per course to
