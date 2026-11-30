@@ -116,35 +116,41 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static double</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#project(double,java.util.List)" class="member-name-link">project</a><wbr>(double&nbsp;currentEnrollment,
- <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="ProjectionCalculator.HistoricalSemester.html" title="class in edu.odu.cs.cs350">ProjectionCalculator.HistoricalSemester</a>&gt;&nbsp;histories)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="SummaryReport.html" title="class in edu.odu.cs.cs350">SummaryReport</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#buildReport(edu.odu.cs.cs350.EnrollmentPipeline,boolean)" class="member-name-link">buildReport</a><wbr>(<a href="EnrollmentPipeline.html" title="class in edu.odu.cs.cs350">EnrollmentPipeline</a>&nbsp;data,
+ boolean&nbsp;smoothing)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Populate course projections from actual enrollment CSV snapshots.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static double</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#project(double,java.util.List)" class="member-name-link">project</a><wbr>(double&nbsp;currentEnrollment,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="ProjectionCalculator.HistoricalSemester.html" title="class in edu.odu.cs.cs350">ProjectionCalculator.HistoricalSemester</a>&gt;&nbsp;histories)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Project from one historical semester or apply four-semester smoothing
  when at least two historical semesters have been supplied.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static double</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#projectSingle(double,double,double)" class="member-name-link">projectSingle</a><wbr>(double&nbsp;currentEnrollment,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static double</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#projectSingle(double,double,double)" class="member-name-link">projectSingle</a><wbr>(double&nbsp;currentEnrollment,
  double&nbsp;historicalAtCurrent,
  double&nbsp;historicalAtDeadline)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Story 10, SRS 3.2.2.3.9-11 and 3.2.2.3.14.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static double</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#projectSmoothed(double,java.util.List)" class="member-name-link">projectSmoothed</a><wbr>(double&nbsp;currentEnrollment,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static double</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#projectSmoothed(double,java.util.List)" class="member-name-link">projectSmoothed</a><wbr>(double&nbsp;currentEnrollment,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="ProjectionCalculator.HistoricalSemester.html" title="class in edu.odu.cs.cs350">ProjectionCalculator.HistoricalSemester</a>&gt;&nbsp;histories)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Story 11, SRS 3.2.2.3.15-18.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static int</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#roundForReport(double)" class="member-name-link">roundForReport</a><wbr>(double&nbsp;projectedEnrollment)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#roundForReport(double)" class="member-name-link">roundForReport</a><wbr>(double&nbsp;projectedEnrollment)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Report counts are whole students; round only after projection.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#updateCourseProjection(edu.odu.cs.cs350.CourseSummary,java.util.List)" class="member-name-link">updateCourseProjection</a><wbr>(<a href="CourseSummary.html" title="class in edu.odu.cs.cs350">CourseSummary</a>&nbsp;course,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#updateCourseProjection(edu.odu.cs.cs350.CourseSummary,java.util.List)" class="member-name-link">updateCourseProjection</a><wbr>(<a href="CourseSummary.html" title="class in edu.odu.cs.cs350">CourseSummary</a>&nbsp;course,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="ProjectionCalculator.HistoricalSemester.html" title="class in edu.odu.cs.cs350">ProjectionCalculator.HistoricalSemester</a>&gt;&nbsp;histories)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Integrate with the team's existing CourseSummary model.</div>
 </div>
 </div>
@@ -228,6 +234,23 @@ loadScripts(document, 'script');</script>
 <h3>roundForReport</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">roundForReport</span><wbr><span class="parameters">(double&nbsp;projectedEnrollment)</span></div>
 <div class="block">Report counts are whole students; round only after projection.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="buildReport(edu.odu.cs.cs350.EnrollmentPipeline,boolean)">
+<h3>buildReport</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="SummaryReport.html" title="class in edu.odu.cs.cs350">SummaryReport</a></span>&nbsp;<span class="element-name">buildReport</span><wbr><span class="parameters">(<a href="EnrollmentPipeline.html" title="class in edu.odu.cs.cs350">EnrollmentPipeline</a>&nbsp;data,
+ boolean&nbsp;smoothing)</span></div>
+<div class="block">Populate course projections from actual enrollment CSV snapshots.
+ Lab and recitation rows have already been removed by the CSV parser.
+ Enrollment and capacity are counted once per distinct offering.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>data</code> - historical and current snapshots produced by EnrollmentPipeline</dd>
+<dd><code>smoothing</code> - whether to average ratios from up to four historical terms</dd>
+<dt>Returns:</dt>
+<dd>the course summary ready for printing</dd>
+</dl>
 </section>
 </li>
 </ul>

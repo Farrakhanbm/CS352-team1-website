@@ -74,6 +74,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns the value of the <code>blankLinksRetained</code> record component.</div>
 </dd>
+<dt><a href="edu/odu/cs/cs350/ProjectionCalculator.html#buildReport(edu.odu.cs.cs350.EnrollmentPipeline,boolean)" class="member-name-link">buildReport(EnrollmentPipeline, boolean)</a> - Static method in class edu.odu.cs.cs350.<a href="edu/odu/cs/cs350/ProjectionCalculator.html" title="class in edu.odu.cs.cs350">ProjectionCalculator</a></dt>
+<dd>
+<div class="block">Populate course projections from actual enrollment CSV snapshots.</div>
+</dd>
 <dt><a href="edu/odu/cs/cs350/EnrollmentProjection.html#buildStubReport()" class="member-name-link">buildStubReport()</a> - Static method in class edu.odu.cs.cs350.<a href="edu/odu/cs/cs350/EnrollmentProjection.html" title="class in edu.odu.cs.cs350">EnrollmentProjection</a></dt>
 <dd>
 <div class="block">Builds a sample report for integration testing.</div>
@@ -310,11 +314,11 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="edu/odu/cs/cs350/ReportHeader.html#firstLine(edu.odu.cs.cs350.EnrollmentInput.Semester)" class="member-name-link">firstLine(EnrollmentInput.Semester)</a> - Static method in class edu.odu.cs.cs350.<a href="edu/odu/cs/cs350/ReportHeader.html" title="class in edu.odu.cs.cs350">ReportHeader</a></dt>
 <dd>
-<div class="block">Adapter to David's existing EnrollmentInput.Semester data model.</div>
+<div class="block">Format a header using the latest selected snapshot in the current term.</div>
 </dd>
 <dt><a href="edu/odu/cs/cs350/ReportHeader.html#firstLine(java.time.LocalDate,java.time.LocalDate,java.time.LocalDate)" class="member-name-link">firstLine(LocalDate, LocalDate, LocalDate)</a> - Static method in class edu.odu.cs.cs350.<a href="edu/odu/cs/cs350/ReportHeader.html" title="class in edu.odu.cs.cs350">ReportHeader</a></dt>
 <dd>
-<div class="block">e.g.</div>
+<div class="block">Format a summary header such as "76% of enrollment period has elapsed."</div>
 </dd>
 <dt><a href="edu/odu/cs/cs350/SummaryReport.html#formatColumnHeadings()" class="member-name-link">formatColumnHeadings()</a> - Method in class edu.odu.cs.cs350.<a href="edu/odu/cs/cs350/SummaryReport.html" title="class in edu.odu.cs.cs350">SummaryReport</a></dt>
 <dd>&nbsp;</dd>
@@ -515,7 +519,8 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="edu/odu/cs/cs350/ReportHeader.html#percentElapsed(java.time.LocalDate,java.time.LocalDate,java.time.LocalDate)" class="member-name-link">percentElapsed(LocalDate, LocalDate, LocalDate)</a> - Static method in class edu.odu.cs.cs350.<a href="edu/odu/cs/cs350/ReportHeader.html" title="class in edu.odu.cs.cs350">ReportHeader</a></dt>
 <dd>
-<div class="block">Calculate an integer percentage of the registration period elapsed.</div>
+<div class="block">Calculate the fraction of the registration period elapsed, expressed
+ as a whole percentage.</div>
 </dd>
 <dt><a href="edu/odu/cs/cs350/EnrollmentInput.PreparedInput.html#%3Cinit%3E(java.util.List,edu.odu.cs.cs350.EnrollmentInput.Semester,java.nio.file.Path,java.time.LocalDate)" class="member-name-link">PreparedInput(List&lt;EnrollmentInput.Semester&gt;, EnrollmentInput.Semester, Path, LocalDate)</a> - Constructor for record class edu.odu.cs.cs350.<a href="edu/odu/cs/cs350/EnrollmentInput.PreparedInput.html" title="class in edu.odu.cs.cs350">EnrollmentInput.PreparedInput</a></dt>
 <dd>

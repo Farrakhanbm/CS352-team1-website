@@ -15,52 +15,68 @@ public final class ReportHeader {
     private ReportHeader() { }
 
     /**
-     * Calculate an integer percentage of the registration period elapsed.
-     * Values below 0% become 0%; values above 100% become 100%.
+     * Calculate the fraction of the registration period elapsed, expressed
+     * as a whole percentage. Values are clamped to the range 0 to 100.
+     *
+     * @param preregistrationStart first day of preregistration
+     * @param addDeadline final add date
+     * @param latestSnapshotDate latest selected current snapshot date
+     * @return rounded integer percentage from 0 to 100
+     * @throws IllegalArgumentException if the registration interval is invalid
      */
     public static int percentElapsed(
             LocalDate preregistrationStart,
             LocalDate addDeadline,
             LocalDate latestSnapshotDate) {
-<span class="fc" id="L25">        Objects.requireNonNull(preregistrationStart, &quot;preregistrationStart&quot;);</span>
-<span class="fc" id="L26">        Objects.requireNonNull(addDeadline, &quot;addDeadline&quot;);</span>
-<span class="fc" id="L27">        Objects.requireNonNull(latestSnapshotDate, &quot;latestSnapshotDate&quot;);</span>
-<span class="fc" id="L28">        long total = ChronoUnit.DAYS.between(preregistrationStart, addDeadline);</span>
-<span class="pc bpc" id="L29" title="1 of 2 branches missed.">        if (total &lt;= 0) {</span>
-<span class="nc" id="L30">            throw new IllegalArgumentException(</span>
+<span class="fc" id="L31">        Objects.requireNonNull(preregistrationStart, &quot;preregistrationStart&quot;);</span>
+<span class="fc" id="L32">        Objects.requireNonNull(addDeadline, &quot;addDeadline&quot;);</span>
+<span class="fc" id="L33">        Objects.requireNonNull(latestSnapshotDate, &quot;latestSnapshotDate&quot;);</span>
+<span class="fc" id="L34">        long total = ChronoUnit.DAYS.between(preregistrationStart, addDeadline);</span>
+<span class="fc bfc" id="L35" title="All 2 branches covered.">        if (total &lt;= 0) {</span>
+<span class="fc" id="L36">            throw new IllegalArgumentException(</span>
                     &quot;Add deadline must be later than preregistration start&quot;);
         }
-<span class="fc" id="L33">        long elapsed = ChronoUnit.DAYS.between(preregistrationStart, latestSnapshotDate);</span>
-<span class="pc bpc" id="L34" title="1 of 2 branches missed.">        if (elapsed &lt;= 0) return 0;</span>
-<span class="pc bpc" id="L35" title="1 of 2 branches missed.">        if (elapsed &gt;= total) return 100;</span>
-<span class="nc" id="L36">        return (int) Math.round(100.0 * elapsed / total);</span>
+<span class="fc" id="L39">        long elapsed = ChronoUnit.DAYS.between(preregistrationStart, latestSnapshotDate);</span>
+<span class="fc bfc" id="L40" title="All 2 branches covered.">        if (elapsed &lt;= 0) return 0;</span>
+<span class="fc bfc" id="L41" title="All 2 branches covered.">        if (elapsed &gt;= total) return 100;</span>
+<span class="fc" id="L42">        return (int) Math.round(100.0 * elapsed / total);</span>
     }
 
-    /** e.g. &quot;76% of enrollment period has elapsed.&quot; */
+    /**
+     * Format a summary header such as &quot;76% of enrollment period has elapsed.&quot;
+     *
+     * @param preregistrationStart first registration date
+     * @param addDeadline final add date
+     * @param latestSnapshotDate latest selected current snapshot date
+     * @return the first line for the summary report
+     */
     public static String firstLine(
             LocalDate preregistrationStart,
             LocalDate addDeadline,
             LocalDate latestSnapshotDate) {
-<span class="fc" id="L44">        return percentElapsed(preregistrationStart, addDeadline, latestSnapshotDate)</span>
+<span class="fc" id="L57">        return percentElapsed(preregistrationStart, addDeadline, latestSnapshotDate)</span>
                 + &quot;% of enrollment period has elapsed.&quot;;
     }
 
     /**
-     * Adapter to David's existing EnrollmentInput.Semester data model.
-     * Uses the latest selected snapshot rather than today's date.
+     * Format a header using the latest selected snapshot in the current term.
+     *
+     * @param currentSemester current semester metadata and selected snapshots
+     * @return the enrollment-period header line
+     * @throws IllegalArgumentException when the semester has no snapshots
      */
     public static String firstLine(EnrollmentInput.Semester currentSemester) {
-<span class="fc" id="L53">        Objects.requireNonNull(currentSemester, &quot;currentSemester&quot;);</span>
-<span class="fc" id="L54">        List&lt;EnrollmentInput.Snapshot&gt; snapshots = currentSemester.snapshots();</span>
-<span class="pc bpc" id="L55" title="1 of 2 branches missed.">        if (snapshots.isEmpty()) {</span>
-<span class="nc" id="L56">            throw new IllegalArgumentException(&quot;Current semester has no snapshots&quot;);</span>
+<span class="fc" id="L69">        Objects.requireNonNull(currentSemester, &quot;currentSemester&quot;);</span>
+<span class="fc" id="L70">        List&lt;EnrollmentInput.Snapshot&gt; snapshots = currentSemester.snapshots();</span>
+<span class="pc bpc" id="L71" title="1 of 2 branches missed.">        if (snapshots.isEmpty()) {</span>
+<span class="nc" id="L72">            throw new IllegalArgumentException(&quot;Current semester has no snapshots&quot;);</span>
         }
-<span class="fc" id="L58">        LocalDate latest = snapshots.stream()</span>
-<span class="fc" id="L59">                .map(EnrollmentInput.Snapshot::date)</span>
-<span class="fc" id="L60">                .max(LocalDate::compareTo)</span>
-<span class="fc" id="L61">                .orElseThrow();</span>
-<span class="fc" id="L62">        return firstLine(currentSemester.registrationStart(),</span>
-<span class="fc" id="L63">                currentSemester.addDeadline(), latest);</span>
+<span class="fc" id="L74">        LocalDate latest = snapshots.stream()</span>
+<span class="fc" id="L75">                .map(EnrollmentInput.Snapshot::date)</span>
+<span class="fc" id="L76">                .max(LocalDate::compareTo)</span>
+<span class="fc" id="L77">                .orElseThrow();</span>
+<span class="fc" id="L78">        return firstLine(currentSemester.registrationStart(),</span>
+<span class="fc" id="L79">                currentSemester.addDeadline(), latest);</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

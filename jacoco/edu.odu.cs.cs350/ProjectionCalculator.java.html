@@ -1,8 +1,13 @@
-<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ProjectionCalculator.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">project</a> &gt; <a href="index.source.html" class="el_package">edu.odu.cs.cs350</a> &gt; <span class="el_source">ProjectionCalculator.java</span></div><h1>ProjectionCalculator.java</h1><pre class="source lang-java linenums">package edu.odu.cs.cs350;
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ProjectionCalculator.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">project</a> &gt; <a href="index.source.html" class="el_package">edu.odu.cs.cs350</a> &gt; <span class="el_source">ProjectionCalculator.java</span></div><h1>ProjectionCalculator.java</h1><pre class="source lang-java linenums">
+package edu.odu.cs.cs350;
 
+import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
+import java.util.TreeMap;
 
 /**
  * Rami Daamash - Team 1 - Stories 10 and 11.
@@ -29,14 +34,14 @@ public final class ProjectionCalculator {
             String semesterCode,
             double enrollmentAtCurrentDate,
             double enrollmentAtDeadline) {
-<span class="fc" id="L32">        public HistoricalSemester {</span>
-<span class="fc" id="L33">            Objects.requireNonNull(semesterCode, &quot;semesterCode&quot;);</span>
-<span class="pc bpc" id="L34" title="1 of 2 branches missed.">            if (!semesterCode.matches(&quot;\\d{4}(10|20|30)&quot;)) {</span>
-<span class="nc" id="L35">                throw new IllegalArgumentException(&quot;Invalid semester code: &quot; + semesterCode);</span>
+<span class="fc" id="L37">        public HistoricalSemester {</span>
+<span class="fc" id="L38">            Objects.requireNonNull(semesterCode, &quot;semesterCode&quot;);</span>
+<span class="pc bpc" id="L39" title="1 of 2 branches missed.">            if (!semesterCode.matches(&quot;\\d{4}(10|20|30)&quot;)) {</span>
+<span class="nc" id="L40">                throw new IllegalArgumentException(&quot;Invalid semester code: &quot; + semesterCode);</span>
             }
-<span class="fc" id="L37">            checkEnrollment(enrollmentAtCurrentDate, &quot;historical h(d')&quot;);</span>
-<span class="fc" id="L38">            checkEnrollment(enrollmentAtDeadline, &quot;historical h(1)&quot;);</span>
-<span class="fc" id="L39">        }</span>
+<span class="fc" id="L42">            checkEnrollment(enrollmentAtCurrentDate, &quot;historical h(d')&quot;);</span>
+<span class="fc" id="L43">            checkEnrollment(enrollmentAtDeadline, &quot;historical h(1)&quot;);</span>
+<span class="fc" id="L44">        }</span>
     }
 
     /**
@@ -54,10 +59,10 @@ public final class ProjectionCalculator {
             double currentEnrollment,
             double historicalAtCurrent,
             double historicalAtDeadline) {
-<span class="fc" id="L57">        checkEnrollment(currentEnrollment, &quot;currentEnrollment&quot;);</span>
-<span class="fc" id="L58">        checkPositive(historicalAtCurrent, &quot;historicalAtCurrent&quot;);</span>
-<span class="fc" id="L59">        checkEnrollment(historicalAtDeadline, &quot;historicalAtDeadline&quot;);</span>
-<span class="fc" id="L60">        return checkedProjection(currentEnrollment</span>
+<span class="fc" id="L62">        checkEnrollment(currentEnrollment, &quot;currentEnrollment&quot;);</span>
+<span class="fc" id="L63">        checkPositive(historicalAtCurrent, &quot;historicalAtCurrent&quot;);</span>
+<span class="fc" id="L64">        checkEnrollment(historicalAtDeadline, &quot;historicalAtDeadline&quot;);</span>
+<span class="fc" id="L65">        return checkedProjection(currentEnrollment</span>
                 * (historicalAtDeadline / historicalAtCurrent));
     }
 
@@ -77,21 +82,21 @@ public final class ProjectionCalculator {
     public static double projectSmoothed(
             double currentEnrollment,
             List&lt;HistoricalSemester&gt; histories) {
-<span class="fc" id="L80">        checkEnrollment(currentEnrollment, &quot;currentEnrollment&quot;);</span>
-<span class="fc" id="L81">        List&lt;HistoricalSemester&gt; recent = latestFour(histories);</span>
+<span class="fc" id="L85">        checkEnrollment(currentEnrollment, &quot;currentEnrollment&quot;);</span>
+<span class="fc" id="L86">        List&lt;HistoricalSemester&gt; recent = latestFour(histories);</span>
 
-<span class="fc" id="L83">        double sumRatios = 0.0;</span>
-<span class="fc" id="L84">        double sumFinal = 0.0;</span>
-<span class="fc bfc" id="L85" title="All 2 branches covered.">        for (HistoricalSemester history : recent) {</span>
+<span class="fc" id="L88">        double sumRatios = 0.0;</span>
+<span class="fc" id="L89">        double sumFinal = 0.0;</span>
+<span class="fc bfc" id="L90" title="All 2 branches covered.">        for (HistoricalSemester history : recent) {</span>
             // h(d')=0 gives an undefined ratio: never divide by zero silently.
-<span class="fc" id="L87">            checkPositive(history.enrollmentAtCurrentDate(),</span>
-<span class="fc" id="L88">                    &quot;historical h(d') in &quot; + history.semesterCode());</span>
-<span class="fc" id="L89">            sumRatios += currentEnrollment / history.enrollmentAtCurrentDate();</span>
-<span class="fc" id="L90">            sumFinal += history.enrollmentAtDeadline();</span>
-<span class="fc" id="L91">        }</span>
-<span class="fc" id="L92">        double meanRatio = sumRatios / recent.size();</span>
-<span class="fc" id="L93">        double meanFinal = sumFinal / recent.size();</span>
-<span class="fc" id="L94">        return checkedProjection(meanRatio * meanFinal);</span>
+<span class="fc" id="L92">            checkPositive(history.enrollmentAtCurrentDate(),</span>
+<span class="fc" id="L93">                    &quot;historical h(d') in &quot; + history.semesterCode());</span>
+<span class="fc" id="L94">            sumRatios += currentEnrollment / history.enrollmentAtCurrentDate();</span>
+<span class="fc" id="L95">            sumFinal += history.enrollmentAtDeadline();</span>
+<span class="fc" id="L96">        }</span>
+<span class="fc" id="L97">        double meanRatio = sumRatios / recent.size();</span>
+<span class="fc" id="L98">        double meanFinal = sumFinal / recent.size();</span>
+<span class="fc" id="L99">        return checkedProjection(meanRatio * meanFinal);</span>
     }
 
     /**
@@ -101,13 +106,13 @@ public final class ProjectionCalculator {
     public static double project(
             double currentEnrollment,
             List&lt;HistoricalSemester&gt; histories) {
-<span class="fc" id="L104">        List&lt;HistoricalSemester&gt; recent = latestFour(histories);</span>
-<span class="pc bpc" id="L105" title="1 of 2 branches missed.">        if (recent.size() == 1) {</span>
-<span class="nc" id="L106">            HistoricalSemester one = recent.get(0);</span>
-<span class="nc" id="L107">            return projectSingle(currentEnrollment,</span>
-<span class="nc" id="L108">                    one.enrollmentAtCurrentDate(), one.enrollmentAtDeadline());</span>
+<span class="fc" id="L109">        List&lt;HistoricalSemester&gt; recent = latestFour(histories);</span>
+<span class="pc bpc" id="L110" title="1 of 2 branches missed.">        if (recent.size() == 1) {</span>
+<span class="nc" id="L111">            HistoricalSemester one = recent.get(0);</span>
+<span class="nc" id="L112">            return projectSingle(currentEnrollment,</span>
+<span class="nc" id="L113">                    one.enrollmentAtCurrentDate(), one.enrollmentAtDeadline());</span>
         }
-<span class="fc" id="L110">        return projectSmoothed(currentEnrollment, recent);</span>
+<span class="fc" id="L115">        return projectSmoothed(currentEnrollment, recent);</span>
     }
 
     /**
@@ -117,19 +122,19 @@ public final class ProjectionCalculator {
     public static int updateCourseProjection(
             CourseSummary course,
             List&lt;HistoricalSemester&gt; histories) {
-<span class="fc" id="L120">        Objects.requireNonNull(course, &quot;course&quot;);</span>
-<span class="fc" id="L121">        int rounded = roundForReport(project(course.getCurrentEnrollment(), histories));</span>
-<span class="fc" id="L122">        course.setProjectedEnrollment(rounded);</span>
-<span class="fc" id="L123">        return rounded;</span>
+<span class="fc" id="L125">        Objects.requireNonNull(course, &quot;course&quot;);</span>
+<span class="fc" id="L126">        int rounded = roundForReport(project(course.getCurrentEnrollment(), histories));</span>
+<span class="fc" id="L127">        course.setProjectedEnrollment(rounded);</span>
+<span class="fc" id="L128">        return rounded;</span>
     }
 
     /** Report counts are whole students; round only after projection. */
     public static int roundForReport(double projectedEnrollment) {
-<span class="fc" id="L128">        checkEnrollment(projectedEnrollment, &quot;projectedEnrollment&quot;);</span>
-<span class="pc bpc" id="L129" title="1 of 2 branches missed.">        if (projectedEnrollment &gt; Integer.MAX_VALUE - 0.5) {</span>
-<span class="nc" id="L130">            throw new IllegalArgumentException(&quot;Projected enrollment exceeds int range&quot;);</span>
+<span class="fc" id="L133">        checkEnrollment(projectedEnrollment, &quot;projectedEnrollment&quot;);</span>
+<span class="pc bpc" id="L134" title="1 of 2 branches missed.">        if (projectedEnrollment &gt; Integer.MAX_VALUE - 0.5) {</span>
+<span class="nc" id="L135">            throw new IllegalArgumentException(&quot;Projected enrollment exceeds int range&quot;);</span>
         }
-<span class="fc" id="L132">        return (int) Math.round(projectedEnrollment);</span>
+<span class="fc" id="L137">        return (int) Math.round(projectedEnrollment);</span>
     }
 
     /**
@@ -138,40 +143,215 @@ public final class ProjectionCalculator {
      */
     private static List&lt;HistoricalSemester&gt; latestFour(
             List&lt;HistoricalSemester&gt; histories) {
-<span class="fc" id="L141">        Objects.requireNonNull(histories, &quot;histories&quot;);</span>
-<span class="pc bpc" id="L142" title="1 of 2 branches missed.">        if (histories.isEmpty()) {</span>
-<span class="nc" id="L143">            throw new IllegalArgumentException(&quot;At least one historical semester required&quot;);</span>
+<span class="fc" id="L146">        Objects.requireNonNull(histories, &quot;histories&quot;);</span>
+<span class="pc bpc" id="L147" title="1 of 2 branches missed.">        if (histories.isEmpty()) {</span>
+<span class="nc" id="L148">            throw new IllegalArgumentException(&quot;At least one historical semester required&quot;);</span>
         }
-<span class="pc bpc" id="L145" title="1 of 2 branches missed.">        if (histories.stream().anyMatch(Objects::isNull)) {</span>
-<span class="nc" id="L146">            throw new IllegalArgumentException(&quot;Historical semester cannot be null&quot;);</span>
+<span class="pc bpc" id="L150" title="1 of 2 branches missed.">        if (histories.stream().anyMatch(Objects::isNull)) {</span>
+<span class="nc" id="L151">            throw new IllegalArgumentException(&quot;Historical semester cannot be null&quot;);</span>
         }
-<span class="fc" id="L148">        List&lt;HistoricalSemester&gt; recent = histories.stream()</span>
-<span class="fc" id="L149">                .sorted(Comparator.comparing(HistoricalSemester::semesterCode).reversed())</span>
-<span class="fc" id="L150">                .limit(SMOOTHING_SEMESTERS)</span>
-<span class="fc" id="L151">                .toList();</span>
-<span class="fc" id="L152">        long distinct = recent.stream().map(HistoricalSemester::semesterCode).distinct().count();</span>
-<span class="pc bpc" id="L153" title="1 of 2 branches missed.">        if (distinct != recent.size()) {</span>
-<span class="nc" id="L154">            throw new IllegalArgumentException(&quot;Duplicate historical semester codes&quot;);</span>
+<span class="fc" id="L153">        List&lt;HistoricalSemester&gt; recent = histories.stream()</span>
+<span class="fc" id="L154">                .sorted(Comparator.comparing(HistoricalSemester::semesterCode).reversed())</span>
+<span class="fc" id="L155">                .limit(SMOOTHING_SEMESTERS)</span>
+<span class="fc" id="L156">                .toList();</span>
+<span class="fc" id="L157">        long distinct = recent.stream().map(HistoricalSemester::semesterCode).distinct().count();</span>
+<span class="pc bpc" id="L158" title="1 of 2 branches missed.">        if (distinct != recent.size()) {</span>
+<span class="nc" id="L159">            throw new IllegalArgumentException(&quot;Duplicate historical semester codes&quot;);</span>
         }
-<span class="fc" id="L156">        return recent;</span>
+<span class="fc" id="L161">        return recent;</span>
     }
 
     private static double checkedProjection(double value) {
-<span class="fc" id="L160">        checkEnrollment(value, &quot;calculated projection&quot;);</span>
-<span class="fc" id="L161">        return value;</span>
+<span class="fc" id="L165">        checkEnrollment(value, &quot;calculated projection&quot;);</span>
+<span class="fc" id="L166">        return value;</span>
     }
 
     private static void checkPositive(double value, String label) {
-<span class="fc" id="L165">        checkEnrollment(value, label);</span>
-<span class="pc bpc" id="L166" title="1 of 2 branches missed.">        if (value == 0.0) {</span>
-<span class="nc" id="L167">            throw new IllegalArgumentException(label + &quot; must be greater than zero&quot;);</span>
+<span class="fc" id="L170">        checkEnrollment(value, label);</span>
+<span class="fc bfc" id="L171" title="All 2 branches covered.">        if (value == 0.0) {</span>
+<span class="fc" id="L172">            throw new IllegalArgumentException(label + &quot; must be greater than zero&quot;);</span>
         }
-<span class="fc" id="L169">    }</span>
+<span class="fc" id="L174">    }</span>
 
     private static void checkEnrollment(double value, String label) {
-<span class="pc bpc" id="L172" title="2 of 4 branches missed.">        if (!Double.isFinite(value) || value &lt; 0.0) {</span>
-<span class="nc" id="L173">            throw new IllegalArgumentException(label + &quot; must be finite and nonnegative&quot;);</span>
+<span class="pc bpc" id="L177" title="2 of 4 branches missed.">        if (!Double.isFinite(value) || value &lt; 0.0) {</span>
+<span class="nc" id="L178">            throw new IllegalArgumentException(label + &quot; must be finite and nonnegative&quot;);</span>
         }
-<span class="fc" id="L175">    }</span>
+<span class="fc" id="L180">    }</span>
+
+    /**
+     * Populate course projections from actual enrollment CSV snapshots.
+     * Lab and recitation rows have already been removed by the CSV parser.
+     * Enrollment and capacity are counted once per distinct offering.
+     *
+     * @param data historical and current snapshots produced by EnrollmentPipeline
+     * @param smoothing whether to average ratios from up to four historical terms
+     * @return the course summary ready for printing
+     */
+    public static SummaryReport buildReport(EnrollmentPipeline data, boolean smoothing) {
+<span class="fc" id="L192">        Objects.requireNonNull(data, &quot;data&quot;);</span>
+<span class="fc" id="L193">        EnrollmentPipeline.ParsedSemester current = Objects.requireNonNull(data.current());</span>
+<span class="fc" id="L194">        EnrollmentPipeline.ParsedSnapshot latest = current.snapshots().stream()</span>
+<span class="fc" id="L195">                .max(Comparator.comparing(s -&gt; s.snapshot().date()))</span>
+<span class="pc" id="L196">                .orElseThrow(() -&gt; new IllegalArgumentException(</span>
+                        &quot;Current semester has no snapshots&quot;));
+
+<span class="fc" id="L199">        DateNormalizer normalizer = new DateNormalizer();</span>
+<span class="fc" id="L200">        double dPrime = normalizer.normalize(</span>
+<span class="fc" id="L201">                current.semester().registrationStart(),</span>
+<span class="fc" id="L202">                current.semester().addDeadline(),</span>
+<span class="fc" id="L203">                latest.snapshot().date());</span>
+        // Snapshots may include the first day after the add deadline.
+<span class="fc" id="L205">        dPrime = Math.max(0.0, Math.min(1.0, dPrime));</span>
+
+        // Keep the most recent four historical terms and pre-aggregate each
+        // historical snapshot once; avoid repeating CSV aggregation per course.
+<span class="fc" id="L209">        List&lt;HistoricalCurve&gt; recent = data.historical().stream()</span>
+<span class="fc" id="L210">                .sorted(Comparator.comparing(</span>
+<span class="nc" id="L211">                        (EnrollmentPipeline.ParsedSemester term) -&gt; term.semester().code())</span>
+<span class="fc" id="L212">                        .reversed())</span>
+<span class="fc" id="L213">                .limit(SMOOTHING_SEMESTERS)</span>
+<span class="fc" id="L214">                .map(ProjectionCalculator::toCurve)</span>
+<span class="fc" id="L215">                .toList();</span>
+
+<span class="fc" id="L217">        Map&lt;String, Map&lt;String, OfferingTotals&gt;&gt; currentOfferings =</span>
+<span class="fc" id="L218">                groupOfferings(latest.result().sections());</span>
+<span class="fc" id="L219">        SummaryReport report = new SummaryReport();</span>
+
+        for (Map.Entry&lt;String, Map&lt;String, OfferingTotals&gt;&gt; entry
+<span class="fc bfc" id="L222" title="All 2 branches covered.">                : currentOfferings.entrySet()) {</span>
+<span class="fc" id="L223">            String courseName = entry.getKey();</span>
+<span class="fc" id="L224">            CourseSummary course = report.getCourse(courseName);</span>
+<span class="fc bfc" id="L225" title="All 2 branches covered.">            for (OfferingTotals offering : entry.getValue().values()) {</span>
+<span class="fc" id="L226">                course.addOffering(offering.enrollment(), offering.capacity());</span>
+<span class="fc" id="L227">            }</span>
+
+<span class="fc" id="L229">            List&lt;HistoricalSemester&gt; available = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L230" title="All 2 branches covered.">            for (HistoricalCurve past : recent) {</span>
+<span class="fc" id="L231">                double historicalNow = past.enrollmentAt(courseName, dPrime);</span>
+<span class="pc bpc" id="L232" title="1 of 2 branches missed.">                if (historicalNow &lt;= 0.0) {</span>
+                    // No meaningful c(d')/h(d') ratio for this semester.
+<span class="nc" id="L234">                    continue;</span>
+                }
+<span class="fc" id="L236">                available.add(new HistoricalSemester(past.code(),</span>
+<span class="fc" id="L237">                        historicalNow, past.enrollmentAt(courseName, 1.0)));</span>
+<span class="fc" id="L238">            }</span>
+
+<span class="fc" id="L240">            double estimate = course.getCurrentEnrollment();</span>
+<span class="pc bpc" id="L241" title="1 of 2 branches missed.">            if (!available.isEmpty()) {</span>
+<span class="pc bpc" id="L242" title="2 of 4 branches missed.">                if (smoothing &amp;&amp; available.size() &gt; 1) {</span>
+<span class="nc" id="L243">                    estimate = projectSmoothed(course.getCurrentEnrollment(), available);</span>
+                } else {
+<span class="fc" id="L245">                    HistoricalSemester newest = available.get(0);</span>
+<span class="fc" id="L246">                    estimate = projectSingle(course.getCurrentEnrollment(),</span>
+<span class="fc" id="L247">                            newest.enrollmentAtCurrentDate(),</span>
+<span class="fc" id="L248">                            newest.enrollmentAtDeadline());</span>
+                }
+            }
+            // If no history is usable, retain current enrollment rather than
+            // silently dividing by zero or inventing a growth factor.
+<span class="fc" id="L253">            course.setProjectedEnrollment(roundForReport(estimate));</span>
+<span class="fc" id="L254">        }</span>
+<span class="fc" id="L255">        return report;</span>
+    }
+
+    /** A point on a historical course-enrollment curve. */
+<span class="fc" id="L259">    private record Observation(double day, Map&lt;String, Integer&gt; courseEnrollment) { }</span>
+
+    /** A historical semester with its already-aggregated observations. */
+<span class="fc" id="L262">    private record HistoricalCurve(String code, List&lt;Observation&gt; observations) {</span>
+        double enrollmentAt(String courseName, double targetDay) {
+<span class="pc bpc" id="L264" title="1 of 2 branches missed.">            if (observations.isEmpty()) {</span>
+<span class="nc" id="L265">                throw new IllegalArgumentException(&quot;No snapshots in &quot; + code);</span>
+            }
+<span class="fc" id="L267">            Observation first = observations.get(0);</span>
+<span class="pc bpc" id="L268" title="1 of 2 branches missed.">            if (targetDay &lt;= first.day()) {</span>
+<span class="nc" id="L269">                return first.courseEnrollment().getOrDefault(courseName, 0);</span>
+            }
+<span class="pc bpc" id="L271" title="1 of 2 branches missed.">            for (int i = 1; i &lt; observations.size(); i++) {</span>
+<span class="fc" id="L272">                Observation after = observations.get(i);</span>
+<span class="fc bfc" id="L273" title="All 2 branches covered.">                if (targetDay &lt;= after.day()) {</span>
+<span class="fc" id="L274">                    Observation before = observations.get(i - 1);</span>
+<span class="fc" id="L275">                    return EnrollmentInterpolator.interpolate(targetDay,</span>
+<span class="fc" id="L276">                            before.day(),</span>
+<span class="fc" id="L277">                            before.courseEnrollment().getOrDefault(courseName, 0),</span>
+<span class="fc" id="L278">                            after.day(),</span>
+<span class="fc" id="L279">                            after.courseEnrollment().getOrDefault(courseName, 0));</span>
+                }
+            }
+            // Never extrapolate beyond the first/last observed snapshot.
+<span class="nc" id="L283">            return observations.get(observations.size() - 1)</span>
+<span class="nc" id="L284">                    .courseEnrollment().getOrDefault(courseName, 0);</span>
+        }
+    }
+
+    private static HistoricalCurve toCurve(EnrollmentPipeline.ParsedSemester past) {
+<span class="fc" id="L289">        DateNormalizer normalizer = new DateNormalizer();</span>
+<span class="fc" id="L290">        List&lt;Observation&gt; observations = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L291" title="All 2 branches covered.">        for (EnrollmentPipeline.ParsedSnapshot snapshot : past.snapshots()) {</span>
+<span class="fc" id="L292">            double day = normalizer.normalize(past.semester().registrationStart(),</span>
+<span class="fc" id="L293">                    past.semester().addDeadline(), snapshot.snapshot().date());</span>
+<span class="fc" id="L294">            Map&lt;String, Integer&gt; totals = new TreeMap&lt;&gt;();</span>
+            for (Map.Entry&lt;String, Map&lt;String, OfferingTotals&gt;&gt; course
+<span class="fc bfc" id="L296" title="All 2 branches covered.">                    : groupOfferings(snapshot.result().sections()).entrySet()) {</span>
+<span class="fc" id="L297">                int enrollment = 0;</span>
+<span class="fc bfc" id="L298" title="All 2 branches covered.">                for (OfferingTotals offering : course.getValue().values()) {</span>
+<span class="fc" id="L299">                    enrollment = Math.addExact(enrollment, offering.enrollment());</span>
+<span class="fc" id="L300">                }</span>
+<span class="fc" id="L301">                totals.put(course.getKey(), enrollment);</span>
+<span class="fc" id="L302">            }</span>
+<span class="fc" id="L303">            observations.add(new Observation(day, Map.copyOf(totals)));</span>
+<span class="fc" id="L304">        }</span>
+<span class="fc" id="L305">        observations.sort(Comparator.comparingDouble(Observation::day));</span>
+<span class="fc" id="L306">        return new HistoricalCurve(past.semester().code(), List.copyOf(observations));</span>
+    }
+
+    /**
+     * The CSV parser filters labs and recitations. Cross-listed sections
+     * sharing the same course and XLST GROUP count as one offering.
+     * Blank groups represent independent sections, identified by CRN.
+     */
+    private static Map&lt;String, Map&lt;String, OfferingTotals&gt;&gt; groupOfferings(
+            List&lt;EnrollmentCsvParser.EligibleSection&gt; sections) {
+<span class="fc" id="L316">        Map&lt;String, Map&lt;String, OfferingTotals&gt;&gt; courses = new TreeMap&lt;&gt;();</span>
+<span class="fc bfc" id="L317" title="All 2 branches covered.">        for (EnrollmentCsvParser.EligibleSection section : sections) {</span>
+<span class="fc" id="L318">            String group = section.crossListGroup();</span>
+<span class="fc bfc" id="L319" title="All 2 branches covered.">            String key = group.isBlank()</span>
+<span class="fc" id="L320">                    ? &quot;CRN:&quot; + section.courseReferenceNumber()</span>
+<span class="fc" id="L321">                    : &quot;GROUP:&quot; + group;</span>
+<span class="fc" id="L322">            courses.computeIfAbsent(section.courseName(), unused -&gt; new LinkedHashMap&lt;&gt;())</span>
+<span class="fc" id="L323">                    .computeIfAbsent(key, unused -&gt; new OfferingTotals())</span>
+<span class="fc" id="L324">                    .add(section);</span>
+<span class="fc" id="L325">        }</span>
+<span class="fc" id="L326">        return courses;</span>
+    }
+
+<span class="fc" id="L329">    private static final class OfferingTotals {</span>
+        private int sumSectionEnrollment;
+        private int maxOfferingEnrollment;
+<span class="fc" id="L332">        private int overallCapacity = -1;</span>
+        private int sumSectionCapacity;
+
+        void add(EnrollmentCsvParser.EligibleSection section) {
+<span class="fc" id="L336">            sumSectionEnrollment = Math.addExact(sumSectionEnrollment,</span>
+<span class="fc" id="L337">                    section.sectionEnrollment());</span>
+<span class="fc" id="L338">            maxOfferingEnrollment = Math.max(maxOfferingEnrollment,</span>
+<span class="fc" id="L339">                    section.offeringEnrollment());</span>
+<span class="fc" id="L340">            sumSectionCapacity = Math.addExact(sumSectionCapacity,</span>
+<span class="fc" id="L341">                    section.sectionCapacity());</span>
+<span class="pc bpc" id="L342" title="1 of 2 branches missed.">            if (section.offeringCapacity().isPresent()) {</span>
+<span class="fc" id="L343">                overallCapacity = Math.max(overallCapacity,</span>
+<span class="fc" id="L344">                        section.offeringCapacity().getAsInt());</span>
+            }
+<span class="fc" id="L346">        }</span>
+
+        int enrollment() {
+<span class="fc" id="L349">            return Math.max(sumSectionEnrollment, maxOfferingEnrollment);</span>
+        }
+
+        int capacity() {
+<span class="pc bpc" id="L353" title="1 of 2 branches missed.">            return overallCapacity &gt;= 0 ? overallCapacity : sumSectionCapacity;</span>
+        }
+    }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

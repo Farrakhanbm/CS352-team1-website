@@ -96,21 +96,22 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#firstLine(edu.odu.cs.cs350.EnrollmentInput.Semester)" class="member-name-link">firstLine</a><wbr>(<a href="EnrollmentInput.Semester.html" title="class in edu.odu.cs.cs350">EnrollmentInput.Semester</a>&nbsp;currentSemester)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Adapter to David's existing EnrollmentInput.Semester data model.</div>
+<div class="block">Format a header using the latest selected snapshot in the current term.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#firstLine(java.time.LocalDate,java.time.LocalDate,java.time.LocalDate)" class="member-name-link">firstLine</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/LocalDate.html" title="class or interface in java.time" class="external-link">LocalDate</a>&nbsp;preregistrationStart,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/LocalDate.html" title="class or interface in java.time" class="external-link">LocalDate</a>&nbsp;addDeadline,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/LocalDate.html" title="class or interface in java.time" class="external-link">LocalDate</a>&nbsp;latestSnapshotDate)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">e.g.</div>
+<div class="block">Format a summary header such as "76% of enrollment period has elapsed."</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static int</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#percentElapsed(java.time.LocalDate,java.time.LocalDate,java.time.LocalDate)" class="member-name-link">percentElapsed</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/LocalDate.html" title="class or interface in java.time" class="external-link">LocalDate</a>&nbsp;preregistrationStart,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/LocalDate.html" title="class or interface in java.time" class="external-link">LocalDate</a>&nbsp;addDeadline,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/LocalDate.html" title="class or interface in java.time" class="external-link">LocalDate</a>&nbsp;latestSnapshotDate)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Calculate an integer percentage of the registration period elapsed.</div>
+<div class="block">Calculate the fraction of the registration period elapsed, expressed
+ as a whole percentage.</div>
 </div>
 </div>
 </div>
@@ -135,8 +136,18 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">percentElapsed</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/LocalDate.html" title="class or interface in java.time" class="external-link">LocalDate</a>&nbsp;preregistrationStart,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/LocalDate.html" title="class or interface in java.time" class="external-link">LocalDate</a>&nbsp;addDeadline,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/LocalDate.html" title="class or interface in java.time" class="external-link">LocalDate</a>&nbsp;latestSnapshotDate)</span></div>
-<div class="block">Calculate an integer percentage of the registration period elapsed.
- Values below 0% become 0%; values above 100% become 100%.</div>
+<div class="block">Calculate the fraction of the registration period elapsed, expressed
+ as a whole percentage. Values are clamped to the range 0 to 100.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>preregistrationStart</code> - first day of preregistration</dd>
+<dd><code>addDeadline</code> - final add date</dd>
+<dd><code>latestSnapshotDate</code> - latest selected current snapshot date</dd>
+<dt>Returns:</dt>
+<dd>rounded integer percentage from 0 to 100</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if the registration interval is invalid</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -145,15 +156,30 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">firstLine</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/LocalDate.html" title="class or interface in java.time" class="external-link">LocalDate</a>&nbsp;preregistrationStart,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/LocalDate.html" title="class or interface in java.time" class="external-link">LocalDate</a>&nbsp;addDeadline,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/LocalDate.html" title="class or interface in java.time" class="external-link">LocalDate</a>&nbsp;latestSnapshotDate)</span></div>
-<div class="block">e.g. "76% of enrollment period has elapsed."</div>
+<div class="block">Format a summary header such as "76% of enrollment period has elapsed."</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>preregistrationStart</code> - first registration date</dd>
+<dd><code>addDeadline</code> - final add date</dd>
+<dd><code>latestSnapshotDate</code> - latest selected current snapshot date</dd>
+<dt>Returns:</dt>
+<dd>the first line for the summary report</dd>
+</dl>
 </section>
 </li>
 <li>
 <section class="detail" id="firstLine(edu.odu.cs.cs350.EnrollmentInput.Semester)">
 <h3>firstLine</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">firstLine</span><wbr><span class="parameters">(<a href="EnrollmentInput.Semester.html" title="class in edu.odu.cs.cs350">EnrollmentInput.Semester</a>&nbsp;currentSemester)</span></div>
-<div class="block">Adapter to David's existing EnrollmentInput.Semester data model.
- Uses the latest selected snapshot rather than today's date.</div>
+<div class="block">Format a header using the latest selected snapshot in the current term.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>currentSemester</code> - current semester metadata and selected snapshots</dd>
+<dt>Returns:</dt>
+<dd>the enrollment-period header line</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - when the semester has no snapshots</dd>
+</dl>
 </section>
 </li>
 </ul>
