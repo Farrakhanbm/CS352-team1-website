@@ -18,8 +18,8 @@ public final class EnrollmentProjection {
     public static void main(String[] args) {
 <span class="fc bfc" id="L19" title="All 2 branches covered.">        if (args.length &gt; 0) {</span>
             try {
-<span class="fc" id="L21">                EnrollmentInput.PreparedInput input =</span>
-<span class="fc" id="L22">                        EnrollmentInput.load(args);</span>
+<span class="fc" id="L21">                EnrollmentPipeline input =</span>
+<span class="fc" id="L22">                        EnrollmentPipeline.parse(EnrollmentInput.load(args));</span>
 
 <span class="fc" id="L24">                System.out.println(&quot;Validated &quot;</span>
 <span class="fc" id="L25">                        + input.historical().size()</span>
@@ -28,7 +28,7 @@ public final class EnrollmentProjection {
                         + &quot; current snapshot(s).&quot;);
 
 <span class="fc" id="L30">                System.out.println(&quot;Current semester: &quot;</span>
-<span class="fc" id="L31">                        + input.current().code());</span>
+<span class="fc" id="L31">                        + input.current().semester().code());</span>
 
 <span class="fc" id="L33">                System.out.println(</span>
                         &quot;Sample report (projection pipeline not yet integrated):&quot;);
@@ -36,7 +36,7 @@ public final class EnrollmentProjection {
                 // Story 13: Enrollment period percentage header.
                 // Uses the latest current semester snapshot.
 <span class="fc" id="L38">                System.out.println(</span>
-<span class="fc" id="L39">                        ReportHeader.firstLine(input.current()));</span>
+<span class="fc" id="L39">                        ReportHeader.firstLine(input.current().semester()));</span>
 
 <span class="nc" id="L41">            } catch (IOException e) {</span>
 <span class="nc" id="L42">                throw new UncheckedIOException(</span>
