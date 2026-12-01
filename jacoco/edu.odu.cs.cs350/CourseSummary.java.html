@@ -10,9 +10,16 @@
  */
 public class CourseSummary {
 
+    /** The course identifier, e.g., &quot;CS350&quot;. */
     private final String courseName;
+
+    /** Current enrollment summed across all sections. */
     private int currentEnrollment;
+
+    /** OVERALL CAP summed across all sections. */
     private int totalCapacity;
+
+    /** Projected enrollment at the add deadline. */
     private int projectedEnrollment;
 
     /**
@@ -20,12 +27,12 @@ public class CourseSummary {
      *
      * @param courseName the course identifier, e.g., {@code &quot;CS350&quot;}
      */
-<span class="fc" id="L23">    public CourseSummary(String courseName) {</span>
-<span class="fc" id="L24">        this.courseName = courseName;</span>
-<span class="fc" id="L25">        this.currentEnrollment = 0;</span>
-<span class="fc" id="L26">        this.totalCapacity = 0;</span>
-<span class="fc" id="L27">        this.projectedEnrollment = 0;</span>
-<span class="fc" id="L28">    }</span>
+<span class="fc" id="L30">    public CourseSummary(String courseName) {</span>
+<span class="fc" id="L31">        this.courseName = courseName;</span>
+<span class="fc" id="L32">        this.currentEnrollment = 0;</span>
+<span class="fc" id="L33">        this.totalCapacity = 0;</span>
+<span class="fc" id="L34">        this.projectedEnrollment = 0;</span>
+<span class="fc" id="L35">    }</span>
 
     /**
      * Accumulate one section's enrollment and capacity into this summary.
@@ -34,9 +41,9 @@ public class CourseSummary {
      * @param overallCap the section's OVERALL CAP value from the registrar
      */
     public void addOffering(int enrollment, int overallCap) {
-<span class="fc" id="L37">        currentEnrollment += enrollment;</span>
-<span class="fc" id="L38">        totalCapacity += overallCap;</span>
-<span class="fc" id="L39">    }</span>
+<span class="fc" id="L44">        currentEnrollment += enrollment;</span>
+<span class="fc" id="L45">        totalCapacity += overallCap;</span>
+<span class="fc" id="L46">    }</span>
 
     /**
      * Record the projected enrollment at the add deadline.
@@ -44,42 +51,52 @@ public class CourseSummary {
      * @param projected the projected enrollment count
      */
     public void setProjectedEnrollment(int projected) {
-<span class="fc" id="L47">        this.projectedEnrollment = projected;</span>
-<span class="fc" id="L48">    }</span>
+<span class="fc" id="L54">        this.projectedEnrollment = projected;</span>
+<span class="fc" id="L55">    }</span>
 
     /**
+     * Return the course identifier, e.g., {@code &quot;CS350&quot;}.
+     *
      * @return the course identifier, e.g., {@code &quot;CS350&quot;}
      */
     public String getCourseName() {
-<span class="fc" id="L54">        return courseName;</span>
+<span class="fc" id="L63">        return courseName;</span>
     }
 
     /**
+     * Return current enrollment summed across all sections.
+     *
      * @return current enrollment summed across all sections
      */
     public int getCurrentEnrollment() {
-<span class="fc" id="L61">        return currentEnrollment;</span>
+<span class="fc" id="L72">        return currentEnrollment;</span>
     }
 
     /**
+     * Return OVERALL CAP summed across all sections.
+     *
      * @return OVERALL CAP summed across all sections
      */
     public int getTotalCapacity() {
-<span class="fc" id="L68">        return totalCapacity;</span>
+<span class="fc" id="L81">        return totalCapacity;</span>
     }
 
     /**
+     * Return projected enrollment at the add deadline.
+     *
      * @return projected enrollment at the add deadline
      */
     public int getProjectedEnrollment() {
-<span class="fc" id="L75">        return projectedEnrollment;</span>
+<span class="fc" id="L90">        return projectedEnrollment;</span>
     }
 
     /**
+     * Return {@code true} if projected enrollment exceeds total capacity.
+     *
      * @return {@code true} if projected enrollment exceeds total capacity
      */
     public boolean isOverCapacity() {
-<span class="fc bfc" id="L82" title="All 2 branches covered.">        return projectedEnrollment &gt; totalCapacity;</span>
+<span class="fc bfc" id="L99" title="All 2 branches covered.">        return projectedEnrollment &gt; totalCapacity;</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

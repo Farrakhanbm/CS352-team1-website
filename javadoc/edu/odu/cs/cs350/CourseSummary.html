@@ -119,19 +119,29 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCourseName()" class="member-name-link">getCourseName</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Return the course identifier, e.g., <code>"CS350"</code>.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCurrentEnrollment()" class="member-name-link">getCurrentEnrollment</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Return current enrollment summed across all sections.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getProjectedEnrollment()" class="member-name-link">getProjectedEnrollment</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Return projected enrollment at the add deadline.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTotalCapacity()" class="member-name-link">getTotalCapacity</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Return OVERALL CAP summed across all sections.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isOverCapacity()" class="member-name-link">isOverCapacity</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Return <code>true</code> if projected enrollment exceeds total capacity.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setProjectedEnrollment(int)" class="member-name-link">setProjectedEnrollment</a><wbr>(int&nbsp;projected)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
@@ -201,6 +211,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="getCourseName()">
 <h3>getCourseName</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">getCourseName</span>()</div>
+<div class="block">Return the course identifier, e.g., <code>"CS350"</code>.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the course identifier, e.g., <code>"CS350"</code></dd>
@@ -211,6 +222,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="getCurrentEnrollment()">
 <h3>getCurrentEnrollment</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getCurrentEnrollment</span>()</div>
+<div class="block">Return current enrollment summed across all sections.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>current enrollment summed across all sections</dd>
@@ -221,6 +233,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="getTotalCapacity()">
 <h3>getTotalCapacity</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getTotalCapacity</span>()</div>
+<div class="block">Return OVERALL CAP summed across all sections.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>OVERALL CAP summed across all sections</dd>
@@ -231,6 +244,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="getProjectedEnrollment()">
 <h3>getProjectedEnrollment</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getProjectedEnrollment</span>()</div>
+<div class="block">Return projected enrollment at the add deadline.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>projected enrollment at the add deadline</dd>
@@ -241,6 +255,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="isOverCapacity()">
 <h3>isOverCapacity</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isOverCapacity</span>()</div>
+<div class="block">Return <code>true</code> if projected enrollment exceeds total capacity.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd><code>true</code> if projected enrollment exceeds total capacity</dd>
