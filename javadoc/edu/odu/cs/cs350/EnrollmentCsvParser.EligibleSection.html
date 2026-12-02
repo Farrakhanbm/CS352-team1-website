@@ -91,6 +91,17 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <dl class="notes">
+<dt>Record Components:</dt>
+<dd><code><span id="param-courseReferenceNumber">courseReferenceNumber</span></code> - the course reference number (CRN)</dd>
+<dd><code><span id="param-subject">subject</span></code> - the subject code</dd>
+<dd><code><span id="param-courseNumber">courseNumber</span></code> - the course number</dd>
+<dd><code><span id="param-crossListGroup">crossListGroup</span></code> - the cross-list group identifier</dd>
+<dd><code><span id="param-sectionCapacity">sectionCapacity</span></code> - the capacity of the individual section</dd>
+<dd><code><span id="param-sectionEnrollment">sectionEnrollment</span></code> - the enrollment of the individual section</dd>
+<dd><code><span id="param-offeringCapacity">offeringCapacity</span></code> - the overall offering capacity, if present</dd>
+<dd><code><span id="param-offeringEnrollment">offeringEnrollment</span></code> - the overall offering enrollment</dd>
+</dl>
+<dl class="notes">
 <dt>Enclosing class:</dt>
 <dd><code><a href="EnrollmentCsvParser.html" title="class in edu.odu.cs.cs350">EnrollmentCsvParser</a></code></dd>
 </dl>
@@ -139,21 +150,23 @@ and capacity information.</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#courseName()" class="member-name-link">courseName</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Combines the subject and course number into a course identifier.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#courseNumber()" class="member-name-link">courseNumber</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>courseNumber</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-courseNumber"><code>courseNumber</code></a> record component.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#courseReferenceNumber()" class="member-name-link">courseReferenceNumber</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>courseReferenceNumber</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-courseReferenceNumber"><code>courseReferenceNumber</code></a> record component.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#crossListGroup()" class="member-name-link">crossListGroup</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>crossListGroup</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-crossListGroup"><code>crossListGroup</code></a> record component.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#equals(java.lang.Object)" class="member-name-link">equals</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</code></div>
@@ -168,27 +181,27 @@ and capacity information.</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/OptionalInt.html" title="class or interface in java.util" class="external-link">OptionalInt</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#offeringCapacity()" class="member-name-link">offeringCapacity</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>offeringCapacity</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-offeringCapacity"><code>offeringCapacity</code></a> record component.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#offeringEnrollment()" class="member-name-link">offeringEnrollment</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>offeringEnrollment</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-offeringEnrollment"><code>offeringEnrollment</code></a> record component.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sectionCapacity()" class="member-name-link">sectionCapacity</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>sectionCapacity</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-sectionCapacity"><code>sectionCapacity</code></a> record component.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sectionEnrollment()" class="member-name-link">sectionEnrollment</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>sectionEnrollment</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-sectionEnrollment"><code>sectionEnrollment</code></a> record component.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#subject()" class="member-name-link">subject</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>subject</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-subject"><code>subject</code></a> record component.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
@@ -227,14 +240,14 @@ and capacity information.</div>
 <div class="block">Creates an instance of a <code>EligibleSection</code> record class.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>courseReferenceNumber</code> - the value for the <code>courseReferenceNumber</code> record component</dd>
-<dd><code>subject</code> - the value for the <code>subject</code> record component</dd>
-<dd><code>courseNumber</code> - the value for the <code>courseNumber</code> record component</dd>
-<dd><code>crossListGroup</code> - the value for the <code>crossListGroup</code> record component</dd>
-<dd><code>sectionCapacity</code> - the value for the <code>sectionCapacity</code> record component</dd>
-<dd><code>sectionEnrollment</code> - the value for the <code>sectionEnrollment</code> record component</dd>
-<dd><code>offeringCapacity</code> - the value for the <code>offeringCapacity</code> record component</dd>
-<dd><code>offeringEnrollment</code> - the value for the <code>offeringEnrollment</code> record component</dd>
+<dd><code>courseReferenceNumber</code> - the value for the <a href="#param-courseReferenceNumber"><code>courseReferenceNumber</code></a> record component</dd>
+<dd><code>subject</code> - the value for the <a href="#param-subject"><code>subject</code></a> record component</dd>
+<dd><code>courseNumber</code> - the value for the <a href="#param-courseNumber"><code>courseNumber</code></a> record component</dd>
+<dd><code>crossListGroup</code> - the value for the <a href="#param-crossListGroup"><code>crossListGroup</code></a> record component</dd>
+<dd><code>sectionCapacity</code> - the value for the <a href="#param-sectionCapacity"><code>sectionCapacity</code></a> record component</dd>
+<dd><code>sectionEnrollment</code> - the value for the <a href="#param-sectionEnrollment"><code>sectionEnrollment</code></a> record component</dd>
+<dd><code>offeringCapacity</code> - the value for the <a href="#param-offeringCapacity"><code>offeringCapacity</code></a> record component</dd>
+<dd><code>offeringEnrollment</code> - the value for the <a href="#param-offeringEnrollment"><code>offeringEnrollment</code></a> record component</dd>
 </dl>
 </div>
 </section>
@@ -252,6 +265,11 @@ and capacity information.</div>
 <h3>courseName</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">courseName</span>()</div>
+<div class="block">Combines the subject and course number into a course identifier.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the concatenated subject code and course number</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -307,10 +325,10 @@ and capacity information.</div>
 <h3>courseReferenceNumber</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">courseReferenceNumber</span>()</div>
-<div class="block">Returns the value of the <code>courseReferenceNumber</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-courseReferenceNumber"><code>courseReferenceNumber</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>courseReferenceNumber</code> record component</dd>
+<dd>the value of the <a href="#param-courseReferenceNumber"><code>courseReferenceNumber</code></a> record component</dd>
 </dl>
 </div>
 </section>
@@ -320,10 +338,10 @@ and capacity information.</div>
 <h3>subject</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">subject</span>()</div>
-<div class="block">Returns the value of the <code>subject</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-subject"><code>subject</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>subject</code> record component</dd>
+<dd>the value of the <a href="#param-subject"><code>subject</code></a> record component</dd>
 </dl>
 </div>
 </section>
@@ -333,10 +351,10 @@ and capacity information.</div>
 <h3>courseNumber</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">courseNumber</span>()</div>
-<div class="block">Returns the value of the <code>courseNumber</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-courseNumber"><code>courseNumber</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>courseNumber</code> record component</dd>
+<dd>the value of the <a href="#param-courseNumber"><code>courseNumber</code></a> record component</dd>
 </dl>
 </div>
 </section>
@@ -346,10 +364,10 @@ and capacity information.</div>
 <h3>crossListGroup</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">crossListGroup</span>()</div>
-<div class="block">Returns the value of the <code>crossListGroup</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-crossListGroup"><code>crossListGroup</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>crossListGroup</code> record component</dd>
+<dd>the value of the <a href="#param-crossListGroup"><code>crossListGroup</code></a> record component</dd>
 </dl>
 </div>
 </section>
@@ -359,10 +377,10 @@ and capacity information.</div>
 <h3>sectionCapacity</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">sectionCapacity</span>()</div>
-<div class="block">Returns the value of the <code>sectionCapacity</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-sectionCapacity"><code>sectionCapacity</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>sectionCapacity</code> record component</dd>
+<dd>the value of the <a href="#param-sectionCapacity"><code>sectionCapacity</code></a> record component</dd>
 </dl>
 </div>
 </section>
@@ -372,10 +390,10 @@ and capacity information.</div>
 <h3>sectionEnrollment</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">sectionEnrollment</span>()</div>
-<div class="block">Returns the value of the <code>sectionEnrollment</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-sectionEnrollment"><code>sectionEnrollment</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>sectionEnrollment</code> record component</dd>
+<dd>the value of the <a href="#param-sectionEnrollment"><code>sectionEnrollment</code></a> record component</dd>
 </dl>
 </div>
 </section>
@@ -385,10 +403,10 @@ and capacity information.</div>
 <h3>offeringCapacity</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/OptionalInt.html" title="class or interface in java.util" class="external-link">OptionalInt</a></span>&nbsp;<span class="element-name">offeringCapacity</span>()</div>
-<div class="block">Returns the value of the <code>offeringCapacity</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-offeringCapacity"><code>offeringCapacity</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>offeringCapacity</code> record component</dd>
+<dd>the value of the <a href="#param-offeringCapacity"><code>offeringCapacity</code></a> record component</dd>
 </dl>
 </div>
 </section>
@@ -398,10 +416,10 @@ and capacity information.</div>
 <h3>offeringEnrollment</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">offeringEnrollment</span>()</div>
-<div class="block">Returns the value of the <code>offeringEnrollment</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-offeringEnrollment"><code>offeringEnrollment</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>offeringEnrollment</code> record component</dd>
+<dd>the value of the <a href="#param-offeringEnrollment"><code>offeringEnrollment</code></a> record component</dd>
 </dl>
 </div>
 </section>

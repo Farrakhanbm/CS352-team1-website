@@ -84,11 +84,16 @@ loadScripts(document, 'script');</script>
 </div>
 </div>
 <section class="class-description" id="class-description">
+<dl class="notes">
+<dt>Record Components:</dt>
+<dd><code><span id="param-historical">historical</span></code> - the parsed historical semesters</dd>
+<dd><code><span id="param-current">current</span></code> - the parsed current semester</dd>
+</dl>
 <hr>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public record </span><span class="element-name type-name-label">EnrollmentPipeline</span>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="EnrollmentPipeline.ParsedSemester.html" title="class in edu.odu.cs.cs350">EnrollmentPipeline.ParsedSemester</a>&gt;&nbsp;historical, <a href="EnrollmentPipeline.ParsedSemester.html" title="class in edu.odu.cs.cs350">EnrollmentPipeline.ParsedSemester</a>&nbsp;current)
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></span></div>
-<div class="block">Reads the selected snapshot files for the projection calculation.</div>
+<div class="block">Holds the parsed snapshots used in the projection calculation.</div>
 </div>
 </section>
 <section class="summary">
@@ -105,12 +110,12 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color"><code>static final record&nbsp;</code></div>
 <div class="col-second even-row-color"><code><a href="EnrollmentPipeline.ParsedSemester.html" class="type-name-link" title="class in edu.odu.cs.cs350">EnrollmentPipeline.ParsedSemester</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">Registration dates and the parsed snapshots belonging to that semester.</div>
+<div class="block">Registration dates and parsed snapshots for one semester.</div>
 </div>
 <div class="col-first odd-row-color"><code>static final record&nbsp;</code></div>
 <div class="col-second odd-row-color"><code><a href="EnrollmentPipeline.ParsedSnapshot.html" class="type-name-link" title="class in edu.odu.cs.cs350">EnrollmentPipeline.ParsedSnapshot</a></code></div>
 <div class="col-last odd-row-color">
-<div class="block">The date and source path of the rows returned by the CSV parser.</div>
+<div class="block">Pairs a snapshot's date and source path with its parsed enrollment rows.</div>
 </div>
 </div>
 </section>
@@ -126,7 +131,7 @@ loadScripts(document, 'script');</script>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.util.List,edu.odu.cs.cs350.EnrollmentPipeline.ParsedSemester)" class="member-name-link">EnrollmentPipeline</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="EnrollmentPipeline.ParsedSemester.html" title="class in edu.odu.cs.cs350">EnrollmentPipeline.ParsedSemester</a>&gt;&nbsp;historical,
  <a href="EnrollmentPipeline.ParsedSemester.html" title="class in edu.odu.cs.cs350">EnrollmentPipeline.ParsedSemester</a>&nbsp;current)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Creates an instance of a <code>EnrollmentPipeline</code> record class.</div>
+<div class="block">Creates a pipeline result with an unmodifiable copy of the historical semester list.</div>
 </div>
 </div>
 </section>
@@ -145,7 +150,7 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="EnrollmentPipeline.ParsedSemester.html" title="class in edu.odu.cs.cs350">EnrollmentPipeline.ParsedSemester</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#current()" class="member-name-link">current</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>current</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-current"><code>current</code></a> record component.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#equals(java.lang.Object)" class="member-name-link">equals</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</code></div>
@@ -160,7 +165,7 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="EnrollmentPipeline.ParsedSemester.html" title="class in edu.odu.cs.cs350">EnrollmentPipeline.ParsedSemester</a>&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#historical()" class="member-name-link">historical</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>historical</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-historical"><code>historical</code></a> record component.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="EnrollmentPipeline.html" title="class in edu.odu.cs.cs350">EnrollmentPipeline</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#parse(edu.odu.cs.cs350.EnrollmentInput.PreparedInput)" class="member-name-link">parse</a><wbr>(<a href="EnrollmentInput.PreparedInput.html" title="class in edu.odu.cs.cs350">EnrollmentInput.PreparedInput</a>&nbsp;input)</code></div>
@@ -195,11 +200,11 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">EnrollmentPipeline</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="EnrollmentPipeline.ParsedSemester.html" title="class in edu.odu.cs.cs350">EnrollmentPipeline.ParsedSemester</a>&gt;&nbsp;historical,
  <a href="EnrollmentPipeline.ParsedSemester.html" title="class in edu.odu.cs.cs350">EnrollmentPipeline.ParsedSemester</a>&nbsp;current)</span></div>
-<div class="block">Creates an instance of a <code>EnrollmentPipeline</code> record class.</div>
+<div class="block">Creates a pipeline result with an unmodifiable copy of the historical semester list.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>historical</code> - the value for the <code>historical</code> record component</dd>
-<dd><code>current</code> - the value for the <code>current</code> record component</dd>
+<dd><code>historical</code> - the parsed historical semesters</dd>
+<dd><code>current</code> - the parsed current semester</dd>
 </dl>
 </div>
 </section>
@@ -220,8 +225,12 @@ loadScripts(document, 'script');</script>
                                 throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
 <div class="block">Reads historical and current files in the order selected by EnrollmentInput.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>input</code> - the semesters and snapshot files selected for processing</dd>
+<dt>Returns:</dt>
+<dd>the parsed historical and current semester data</dd>
 <dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code></dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code> - if a selected snapshot cannot be opened, read, or parsed</dd>
 </dl>
 </div>
 </section>
@@ -278,10 +287,10 @@ loadScripts(document, 'script');</script>
 <h3>historical</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="EnrollmentPipeline.ParsedSemester.html" title="class in edu.odu.cs.cs350">EnrollmentPipeline.ParsedSemester</a>&gt;</span>&nbsp;<span class="element-name">historical</span>()</div>
-<div class="block">Returns the value of the <code>historical</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-historical"><code>historical</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>historical</code> record component</dd>
+<dd>the value of the <a href="#param-historical"><code>historical</code></a> record component</dd>
 </dl>
 </div>
 </section>
@@ -291,10 +300,10 @@ loadScripts(document, 'script');</script>
 <h3>current</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="EnrollmentPipeline.ParsedSemester.html" title="class in edu.odu.cs.cs350">EnrollmentPipeline.ParsedSemester</a></span>&nbsp;<span class="element-name">current</span>()</div>
-<div class="block">Returns the value of the <code>current</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-current"><code>current</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>current</code> record component</dd>
+<dd>the value of the <a href="#param-current"><code>current</code></a> record component</dd>
 </dl>
 </div>
 </section>

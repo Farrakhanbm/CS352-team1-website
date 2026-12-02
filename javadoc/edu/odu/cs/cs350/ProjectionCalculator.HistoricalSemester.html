@@ -85,6 +85,12 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <dl class="notes">
+<dt>Record Components:</dt>
+<dd><code><span id="param-semesterCode">semesterCode</span></code> - the six-digit semester code</dd>
+<dd><code><span id="param-enrollmentAtCurrentDate">enrollmentAtCurrentDate</span></code> - historical enrollment at the equivalent registration date</dd>
+<dd><code><span id="param-enrollmentAtDeadline">enrollmentAtDeadline</span></code> - historical enrollment at the add deadline</dd>
+</dl>
+<dl class="notes">
 <dt>Enclosing class:</dt>
 <dd><code><a href="ProjectionCalculator.html" title="class in edu.odu.cs.cs350">ProjectionCalculator</a></code></dd>
 </dl>
@@ -111,7 +117,7 @@ Semester codes are six digits, for example 202510 (Fall 2025).</div>
  double&nbsp;enrollmentAtCurrentDate,
  double&nbsp;enrollmentAtDeadline)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Creates an instance of a <code>HistoricalSemester</code> record class.</div>
+<div class="block">Creates historical enrollment data after validating the semester code and counts.</div>
 </div>
 </div>
 </section>
@@ -130,12 +136,12 @@ Semester codes are six digits, for example 202510 (Fall 2025).</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#enrollmentAtCurrentDate()" class="member-name-link">enrollmentAtCurrentDate</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>enrollmentAtCurrentDate</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-enrollmentAtCurrentDate"><code>enrollmentAtCurrentDate</code></a> record component.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#enrollmentAtDeadline()" class="member-name-link">enrollmentAtDeadline</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>enrollmentAtDeadline</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-enrollmentAtDeadline"><code>enrollmentAtDeadline</code></a> record component.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#equals(java.lang.Object)" class="member-name-link">equals</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</code></div>
@@ -150,7 +156,7 @@ Semester codes are six digits, for example 202510 (Fall 2025).</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#semesterCode()" class="member-name-link">semesterCode</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>semesterCode</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-semesterCode"><code>semesterCode</code></a> record component.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
@@ -181,12 +187,12 @@ Semester codes are six digits, for example 202510 (Fall 2025).</div>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">HistoricalSemester</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;semesterCode,
  double&nbsp;enrollmentAtCurrentDate,
  double&nbsp;enrollmentAtDeadline)</span></div>
-<div class="block">Creates an instance of a <code>HistoricalSemester</code> record class.</div>
+<div class="block">Creates historical enrollment data after validating the semester code and counts.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>semesterCode</code> - the value for the <code>semesterCode</code> record component</dd>
-<dd><code>enrollmentAtCurrentDate</code> - the value for the <code>enrollmentAtCurrentDate</code> record component</dd>
-<dd><code>enrollmentAtDeadline</code> - the value for the <code>enrollmentAtDeadline</code> record component</dd>
+<dd><code>semesterCode</code> - the six-digit semester code</dd>
+<dd><code>enrollmentAtCurrentDate</code> - historical enrollment at the equivalent registration date</dd>
+<dd><code>enrollmentAtDeadline</code> - historical enrollment at the add deadline</dd>
 </dl>
 </div>
 </section>
@@ -251,10 +257,10 @@ Semester codes are six digits, for example 202510 (Fall 2025).</div>
 <h3>semesterCode</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">semesterCode</span>()</div>
-<div class="block">Returns the value of the <code>semesterCode</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-semesterCode"><code>semesterCode</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>semesterCode</code> record component</dd>
+<dd>the value of the <a href="#param-semesterCode"><code>semesterCode</code></a> record component</dd>
 </dl>
 </div>
 </section>
@@ -264,10 +270,10 @@ Semester codes are six digits, for example 202510 (Fall 2025).</div>
 <h3>enrollmentAtCurrentDate</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">enrollmentAtCurrentDate</span>()</div>
-<div class="block">Returns the value of the <code>enrollmentAtCurrentDate</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-enrollmentAtCurrentDate"><code>enrollmentAtCurrentDate</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>enrollmentAtCurrentDate</code> record component</dd>
+<dd>the value of the <a href="#param-enrollmentAtCurrentDate"><code>enrollmentAtCurrentDate</code></a> record component</dd>
 </dl>
 </div>
 </section>
@@ -277,10 +283,10 @@ Semester codes are six digits, for example 202510 (Fall 2025).</div>
 <h3>enrollmentAtDeadline</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">enrollmentAtDeadline</span>()</div>
-<div class="block">Returns the value of the <code>enrollmentAtDeadline</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-enrollmentAtDeadline"><code>enrollmentAtDeadline</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>enrollmentAtDeadline</code> record component</dd>
+<dd>the value of the <a href="#param-enrollmentAtDeadline"><code>enrollmentAtDeadline</code></a> record component</dd>
 </dl>
 </div>
 </section>

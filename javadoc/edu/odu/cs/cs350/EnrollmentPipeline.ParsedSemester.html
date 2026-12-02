@@ -84,6 +84,11 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <dl class="notes">
+<dt>Record Components:</dt>
+<dd><code><span id="param-semester">semester</span></code> - the selected semester and its registration dates</dd>
+<dd><code><span id="param-snapshots">snapshots</span></code> - the parsed snapshots for that semester</dd>
+</dl>
+<dl class="notes">
 <dt>Enclosing class:</dt>
 <dd><code><a href="EnrollmentPipeline.html" title="class in edu.odu.cs.cs350">EnrollmentPipeline</a></code></dd>
 </dl>
@@ -91,7 +96,7 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public static record </span><span class="element-name type-name-label">EnrollmentPipeline.ParsedSemester</span>(<a href="EnrollmentInput.Semester.html" title="class in edu.odu.cs.cs350">EnrollmentInput.Semester</a>&nbsp;semester, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="EnrollmentPipeline.ParsedSnapshot.html" title="class in edu.odu.cs.cs350">EnrollmentPipeline.ParsedSnapshot</a>&gt;&nbsp;snapshots)
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></span></div>
-<div class="block">Registration dates and the parsed snapshots belonging to that semester.</div>
+<div class="block">Registration dates and parsed snapshots for one semester.</div>
 </div>
 </section>
 <section class="summary">
@@ -107,7 +112,7 @@ loadScripts(document, 'script');</script>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(edu.odu.cs.cs350.EnrollmentInput.Semester,java.util.List)" class="member-name-link">ParsedSemester</a><wbr>(<a href="EnrollmentInput.Semester.html" title="class in edu.odu.cs.cs350">EnrollmentInput.Semester</a>&nbsp;semester,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="EnrollmentPipeline.ParsedSnapshot.html" title="class in edu.odu.cs.cs350">EnrollmentPipeline.ParsedSnapshot</a>&gt;&nbsp;snapshots)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Creates an instance of a <code>ParsedSemester</code> record class.</div>
+<div class="block">Creates a parsed semester with an unmodifiable copy of its snapshots.</div>
 </div>
 </div>
 </section>
@@ -136,12 +141,12 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="EnrollmentInput.Semester.html" title="class in edu.odu.cs.cs350">EnrollmentInput.Semester</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#semester()" class="member-name-link">semester</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>semester</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-semester"><code>semester</code></a> record component.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="EnrollmentPipeline.ParsedSnapshot.html" title="class in edu.odu.cs.cs350">EnrollmentPipeline.ParsedSnapshot</a>&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#snapshots()" class="member-name-link">snapshots</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>snapshots</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-snapshots"><code>snapshots</code></a> record component.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
@@ -171,11 +176,11 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">ParsedSemester</span><wbr><span class="parameters">(<a href="EnrollmentInput.Semester.html" title="class in edu.odu.cs.cs350">EnrollmentInput.Semester</a>&nbsp;semester,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="EnrollmentPipeline.ParsedSnapshot.html" title="class in edu.odu.cs.cs350">EnrollmentPipeline.ParsedSnapshot</a>&gt;&nbsp;snapshots)</span></div>
-<div class="block">Creates an instance of a <code>ParsedSemester</code> record class.</div>
+<div class="block">Creates a parsed semester with an unmodifiable copy of its snapshots.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>semester</code> - the value for the <code>semester</code> record component</dd>
-<dd><code>snapshots</code> - the value for the <code>snapshots</code> record component</dd>
+<dd><code>semester</code> - the selected semester and its registration dates</dd>
+<dd><code>snapshots</code> - the parsed snapshots for that semester</dd>
 </dl>
 </div>
 </section>
@@ -240,10 +245,10 @@ loadScripts(document, 'script');</script>
 <h3>semester</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="EnrollmentInput.Semester.html" title="class in edu.odu.cs.cs350">EnrollmentInput.Semester</a></span>&nbsp;<span class="element-name">semester</span>()</div>
-<div class="block">Returns the value of the <code>semester</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-semester"><code>semester</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>semester</code> record component</dd>
+<dd>the value of the <a href="#param-semester"><code>semester</code></a> record component</dd>
 </dl>
 </div>
 </section>
@@ -253,10 +258,10 @@ loadScripts(document, 'script');</script>
 <h3>snapshots</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="EnrollmentPipeline.ParsedSnapshot.html" title="class in edu.odu.cs.cs350">EnrollmentPipeline.ParsedSnapshot</a>&gt;</span>&nbsp;<span class="element-name">snapshots</span>()</div>
-<div class="block">Returns the value of the <code>snapshots</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-snapshots"><code>snapshots</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>snapshots</code> record component</dd>
+<dd>the value of the <a href="#param-snapshots"><code>snapshots</code></a> record component</dd>
 </dl>
 </div>
 </section>

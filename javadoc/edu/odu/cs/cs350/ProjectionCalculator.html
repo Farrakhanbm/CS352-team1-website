@@ -150,7 +150,7 @@ when at least two historical semesters have been supplied.</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static int</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#roundForReport(double)" class="member-name-link">roundForReport</a><wbr>(double&nbsp;projectedEnrollment)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Report counts are whole students; round only after projection.</div>
+<div class="block">Rounds the final projected enrollment for use in a report.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#updateCourseProjection(edu.odu.cs.cs350.CourseSummary,java.util.List)" class="member-name-link">updateCourseProjection</a><wbr>(<a href="CourseSummary.html" title="class in edu.odu.cs.cs350">CourseSummary</a>&nbsp;course,
@@ -228,6 +228,13 @@ This matches the averaged historical enrollment curve used by the chart.</div>
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="ProjectionCalculator.HistoricalSemester.html" title="class in edu.odu.cs.cs350">ProjectionCalculator.HistoricalSemester</a>&gt;&nbsp;histories)</span></div>
 <div class="block">Project from one historical semester or apply four-semester smoothing
 when at least two historical semesters have been supplied.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>currentEnrollment</code> - enrollment in the latest current-semester snapshot</dd>
+<dd><code>histories</code> - historical enrollment data for the course, in any order</dd>
+<dt>Returns:</dt>
+<dd>projected enrollment before rounding</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -239,6 +246,13 @@ when at least two historical semesters have been supplied.</div>
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="ProjectionCalculator.HistoricalSemester.html" title="class in edu.odu.cs.cs350">ProjectionCalculator.HistoricalSemester</a>&gt;&nbsp;histories)</span></div>
 <div class="block">Integrate with the team's existing CourseSummary model.
 Stores an integer projected enrollment for Kyle's summary report.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>course</code> - the summary to update using its current enrollment</dd>
+<dd><code>histories</code> - historical enrollment data for the course</dd>
+<dt>Returns:</dt>
+<dd>the rounded projected enrollment stored in the summary</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -247,7 +261,13 @@ Stores an integer projected enrollment for Kyle's summary report.</div>
 <h3>roundForReport</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">roundForReport</span><wbr><span class="parameters">(double&nbsp;projectedEnrollment)</span></div>
-<div class="block">Report counts are whole students; round only after projection.</div>
+<div class="block">Rounds the final projected enrollment for use in a report.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>projectedEnrollment</code> - the unrounded projected enrollment</dd>
+<dt>Returns:</dt>
+<dd>the projected enrollment rounded to a whole student</dd>
+</dl>
 </div>
 </section>
 </li>

@@ -10,24 +10,31 @@ public class Course {
 
     /**
      * Create a new course with the given subject and number.
+     *
+     * @param subject the subject code
+     * @param courseNumber the course number within the subject
      */
-<span class="fc" id="L14">    public Course(String subject, String courseNumber) {</span>
-<span class="fc" id="L15">        this.subject = subject;</span>
-<span class="fc" id="L16">        this.courseNumber = courseNumber;</span>
-<span class="fc" id="L17">    }</span>
+<span class="fc" id="L17">    public Course(String subject, String courseNumber) {</span>
+<span class="fc" id="L18">        this.subject = subject;</span>
+<span class="fc" id="L19">        this.courseNumber = courseNumber;</span>
+<span class="fc" id="L20">    }</span>
 
     /**
      * Get the course subject.
+     *
+     * @return the subject code
      */
     public String getSubject() {
-<span class="fc" id="L23">        return subject;</span>
+<span class="fc" id="L28">        return subject;</span>
     }
 
     /**
      * Get the course number.
+     *
+     * @return the course number
      */
     public String getCourseNumber() {
-<span class="fc" id="L30">        return courseNumber;</span>
+<span class="fc" id="L37">        return courseNumber;</span>
     }
 
     /**
@@ -35,7 +42,7 @@ public class Course {
      */
     @Override
     public String toString() {
-<span class="fc" id="L38">        return subject + courseNumber;</span>
+<span class="fc" id="L45">        return subject + courseNumber;</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

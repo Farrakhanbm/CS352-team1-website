@@ -6,21 +6,30 @@ import java.time.temporal.ChronoUnit;
 /**
  * Maps dates to a 0.0-1.0 scale.
  */
-<span class="fc" id="L9">public class DateNormalizer {</span>
+public class DateNormalizer {
+
+    /** Creates a date normalizer. */
+<span class="fc" id="L12">    public DateNormalizer() {</span>
+<span class="fc" id="L13">    }</span>
 
     /**
-     * Returns the normalized date percentage.
+     * Returns the elapsed fraction of the interval for the target date.
+     *
+     * @param start the start of the interval
+     * @param end the end of the interval
+     * @param target the date to normalize
+     * @return elapsed days divided by interval days, or zero for a zero-length interval
      */
     public double normalize(LocalDate start, LocalDate end, LocalDate target) {
-<span class="fc" id="L15">        double totalDays = ChronoUnit.DAYS.between(start, end);</span>
-<span class="fc" id="L16">        double daysPassed = ChronoUnit.DAYS.between(start, target);</span>
+<span class="fc" id="L24">        double totalDays = ChronoUnit.DAYS.between(start, end);</span>
+<span class="fc" id="L25">        double daysPassed = ChronoUnit.DAYS.between(start, target);</span>
         
         // Prevent division by zero
-<span class="pc bpc" id="L19" title="1 of 2 branches missed.">        if (totalDays == 0) {</span>
-<span class="nc" id="L20">            return 0.0;</span>
+<span class="pc bpc" id="L28" title="1 of 2 branches missed.">        if (totalDays == 0) {</span>
+<span class="nc" id="L29">            return 0.0;</span>
         }
         
-<span class="fc" id="L23">        return daysPassed / totalDays;</span>
+<span class="fc" id="L32">        return daysPassed / totalDays;</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

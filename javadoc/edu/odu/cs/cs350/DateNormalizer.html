@@ -94,7 +94,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">DateNormalizer</a>()</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Creates a date normalizer.</div>
+</div>
 </div>
 </section>
 </li>
@@ -114,7 +116,7 @@ loadScripts(document, 'script');</script>
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/LocalDate.html" title="class or interface in java.time" class="external-link">LocalDate</a>&nbsp;end,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/LocalDate.html" title="class or interface in java.time" class="external-link">LocalDate</a>&nbsp;target)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the normalized date percentage.</div>
+<div class="block">Returns the elapsed fraction of the interval for the target date.</div>
 </div>
 </div>
 </div>
@@ -138,6 +140,7 @@ loadScripts(document, 'script');</script>
 <h3>DateNormalizer</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">DateNormalizer</span>()</div>
+<div class="block">Creates a date normalizer.</div>
 </div>
 </section>
 </li>
@@ -156,7 +159,15 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">normalize</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/LocalDate.html" title="class or interface in java.time" class="external-link">LocalDate</a>&nbsp;start,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/LocalDate.html" title="class or interface in java.time" class="external-link">LocalDate</a>&nbsp;end,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/LocalDate.html" title="class or interface in java.time" class="external-link">LocalDate</a>&nbsp;target)</span></div>
-<div class="block">Returns the normalized date percentage.</div>
+<div class="block">Returns the elapsed fraction of the interval for the target date.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>start</code> - the start of the interval</dd>
+<dd><code>end</code> - the end of the interval</dd>
+<dd><code>target</code> - the date to normalize</dd>
+<dt>Returns:</dt>
+<dd>elapsed days divided by interval days, or zero for a zero-length interval</dd>
+</dl>
 </div>
 </section>
 </li>

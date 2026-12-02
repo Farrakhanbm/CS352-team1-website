@@ -87,6 +87,14 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <dl class="notes">
+<dt>Record Components:</dt>
+<dd><code><span id="param-sections">sections</span></code> - the eligible sections</dd>
+<dd><code><span id="param-rowsRead">rowsRead</span></code> - the number of data rows processed</dd>
+<dd><code><span id="param-labsExcluded">labsExcluded</span></code> - the number of lab rows excluded</dd>
+<dd><code><span id="param-recitationsExcluded">recitationsExcluded</span></code> - the number of recitation rows excluded</dd>
+<dd><code><span id="param-blankLinksRetained">blankLinksRetained</span></code> - the number of retained rows with a blank link code</dd>
+</dl>
+<dl class="notes">
 <dt>Enclosing class:</dt>
 <dd><code><a href="EnrollmentCsvParser.html" title="class in edu.odu.cs.cs350">EnrollmentCsvParser</a></code></dd>
 </dl>
@@ -114,7 +122,7 @@ the number of included and excluded records.</div>
  long&nbsp;recitationsExcluded,
  long&nbsp;blankLinksRetained)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Creates an instance of a <code>ParseResult</code> record class.</div>
+<div class="block">Creates a result with an unmodifiable copy of the eligible sections.</div>
 </div>
 </div>
 </section>
@@ -133,7 +141,7 @@ the number of included and excluded records.</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#blankLinksRetained()" class="member-name-link">blankLinksRetained</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>blankLinksRetained</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-blankLinksRetained"><code>blankLinksRetained</code></a> record component.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#equals(java.lang.Object)" class="member-name-link">equals</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</code></div>
@@ -148,22 +156,22 @@ the number of included and excluded records.</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#labsExcluded()" class="member-name-link">labsExcluded</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>labsExcluded</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-labsExcluded"><code>labsExcluded</code></a> record component.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#recitationsExcluded()" class="member-name-link">recitationsExcluded</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>recitationsExcluded</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-recitationsExcluded"><code>recitationsExcluded</code></a> record component.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#rowsRead()" class="member-name-link">rowsRead</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>rowsRead</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-rowsRead"><code>rowsRead</code></a> record component.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="EnrollmentCsvParser.EligibleSection.html" title="class in edu.odu.cs.cs350">EnrollmentCsvParser.EligibleSection</a>&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sections()" class="member-name-link">sections</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>sections</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-sections"><code>sections</code></a> record component.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
@@ -196,14 +204,14 @@ the number of included and excluded records.</div>
  long&nbsp;labsExcluded,
  long&nbsp;recitationsExcluded,
  long&nbsp;blankLinksRetained)</span></div>
-<div class="block">Creates an instance of a <code>ParseResult</code> record class.</div>
+<div class="block">Creates a result with an unmodifiable copy of the eligible sections.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>sections</code> - the value for the <code>sections</code> record component</dd>
-<dd><code>rowsRead</code> - the value for the <code>rowsRead</code> record component</dd>
-<dd><code>labsExcluded</code> - the value for the <code>labsExcluded</code> record component</dd>
-<dd><code>recitationsExcluded</code> - the value for the <code>recitationsExcluded</code> record component</dd>
-<dd><code>blankLinksRetained</code> - the value for the <code>blankLinksRetained</code> record component</dd>
+<dd><code>sections</code> - the eligible sections</dd>
+<dd><code>rowsRead</code> - the number of data rows processed</dd>
+<dd><code>labsExcluded</code> - the number of lab rows excluded</dd>
+<dd><code>recitationsExcluded</code> - the number of recitation rows excluded</dd>
+<dd><code>blankLinksRetained</code> - the number of retained rows with a blank link code</dd>
 </dl>
 </div>
 </section>
@@ -268,10 +276,10 @@ the number of included and excluded records.</div>
 <h3>sections</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="EnrollmentCsvParser.EligibleSection.html" title="class in edu.odu.cs.cs350">EnrollmentCsvParser.EligibleSection</a>&gt;</span>&nbsp;<span class="element-name">sections</span>()</div>
-<div class="block">Returns the value of the <code>sections</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-sections"><code>sections</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>sections</code> record component</dd>
+<dd>the value of the <a href="#param-sections"><code>sections</code></a> record component</dd>
 </dl>
 </div>
 </section>
@@ -281,10 +289,10 @@ the number of included and excluded records.</div>
 <h3>rowsRead</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name">rowsRead</span>()</div>
-<div class="block">Returns the value of the <code>rowsRead</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-rowsRead"><code>rowsRead</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>rowsRead</code> record component</dd>
+<dd>the value of the <a href="#param-rowsRead"><code>rowsRead</code></a> record component</dd>
 </dl>
 </div>
 </section>
@@ -294,10 +302,10 @@ the number of included and excluded records.</div>
 <h3>labsExcluded</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name">labsExcluded</span>()</div>
-<div class="block">Returns the value of the <code>labsExcluded</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-labsExcluded"><code>labsExcluded</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>labsExcluded</code> record component</dd>
+<dd>the value of the <a href="#param-labsExcluded"><code>labsExcluded</code></a> record component</dd>
 </dl>
 </div>
 </section>
@@ -307,10 +315,10 @@ the number of included and excluded records.</div>
 <h3>recitationsExcluded</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name">recitationsExcluded</span>()</div>
-<div class="block">Returns the value of the <code>recitationsExcluded</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-recitationsExcluded"><code>recitationsExcluded</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>recitationsExcluded</code> record component</dd>
+<dd>the value of the <a href="#param-recitationsExcluded"><code>recitationsExcluded</code></a> record component</dd>
 </dl>
 </div>
 </section>
@@ -320,10 +328,10 @@ the number of included and excluded records.</div>
 <h3>blankLinksRetained</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name">blankLinksRetained</span>()</div>
-<div class="block">Returns the value of the <code>blankLinksRetained</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-blankLinksRetained"><code>blankLinksRetained</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>blankLinksRetained</code> record component</dd>
+<dd>the value of the <a href="#param-blankLinksRetained"><code>blankLinksRetained</code></a> record component</dd>
 </dl>
 </div>
 </section>
