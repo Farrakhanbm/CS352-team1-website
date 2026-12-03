@@ -81,12 +81,10 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">ProjectionCalculator</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Rami Daamash - Team 1 - Stories 10 and 11.
-
 Calculates a course's expected LECTURE enrollment at the add deadline.
 All values must already be totals for the course's lecture offerings.
 Jennifer's date normalization/interpolation supplies h(d') and h(1);
 Brandon's CSV parser supplies the current course totals.
-
 Calculations retain decimals until the final report value is rounded.</div>
 </div>
 </section>
@@ -183,7 +181,6 @@ when at least two historical semesters have been supplied.</div>
  double&nbsp;historicalAtCurrent,
  double&nbsp;historicalAtDeadline)</span></div>
 <div class="block">Story 10, SRS 3.2.2.3.9-11 and 3.2.2.3.14.
-
 c(1) / h(1) = c(d') / h(d')
 c(1) = c(d') * h(1) / h(d')</div>
 <dl class="notes">
@@ -204,7 +201,6 @@ c(1) = c(d') * h(1) / h(d')</div>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">projectSmoothed</span><wbr><span class="parameters">(double&nbsp;currentEnrollment,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="ProjectionCalculator.HistoricalSemester.html" title="class in edu.odu.cs.cs350">ProjectionCalculator.HistoricalSemester</a>&gt;&nbsp;histories)</span></div>
 <div class="block">Story 11, SRS 3.2.2.3.15-18.
-
 For up to FOUR most recent historical semesters, compute
 r = average(c(d') / h_i(d')).
 The historical deadline baseline h(1) is the average historical

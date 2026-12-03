@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>EnrollmentCsvParser.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">project</a> &gt; <a href="index.source.html" class="el_package">edu.odu.cs.cs350</a> &gt; <span class="el_source">EnrollmentCsvParser.java</span></div><h1>EnrollmentCsvParser.java</h1><pre class="source lang-java linenums">package edu.odu.cs.cs350;
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>EnrollmentCsvParser.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">project</a> &gt; <a href="index.source.html" class="el_package">edu.odu.cs.cs350</a> &gt; <span class="el_source">EnrollmentCsvParser.java</span></div><h1>EnrollmentCsvParser.java</h1><pre class="source lang-java linenums">
+package edu.odu.cs.cs350;
 
 import java.io.IOException;
 import java.io.OutputStreamWriter;
@@ -24,10 +25,11 @@ import org.apache.commons.csv.DuplicateHeaderMode;
 public final class EnrollmentCsvParser {
 
         /** Creates a parser for enrollment snapshots. */
-<span class="fc" id="L27">        public EnrollmentCsvParser() {</span>
-<span class="fc" id="L28">        }</span>
+<span class="fc" id="L28">        public EnrollmentCsvParser() {</span>
+<span class="fc" id="L29">        }</span>
 
-<span class="fc" id="L30">        private static final List&lt;String&gt; REQUIRED_HEADERS = List.of(</span>
+        /** Required field names in an enrollment CSV header row. */
+<span class="fc" id="L32">        private static final List&lt;String&gt; REQUIRED_HEADERS = List.of(</span>
                         &quot;CRN&quot;,
                         &quot;SUBJ&quot;,
                         &quot;CRSE&quot;,
@@ -38,17 +40,17 @@ public final class EnrollmentCsvParser {
                         &quot;OVERALL ENR&quot;,
                         &quot;LINK&quot;);
 
-<span class="fc" id="L41">        private static final CSVFormat INPUT_FORMAT = CSVFormat.RFC4180.builder()</span>
-<span class="fc" id="L42">                        .setHeader()</span>
-<span class="fc" id="L43">                        .setSkipHeaderRecord(true)</span>
-<span class="fc" id="L44">                        .setAllowMissingColumnNames(true)</span>
-<span class="fc" id="L45">                        .setDuplicateHeaderMode(DuplicateHeaderMode.ALLOW_ALL)</span>
-<span class="fc" id="L46">                        .get();</span>
+        /** CSV reader configuration for enrollment snapshots. */
+<span class="fc" id="L44">        private static final CSVFormat INPUT_FORMAT = CSVFormat.RFC4180.builder()</span>
+<span class="fc" id="L45">                        .setHeader()</span>
+<span class="fc" id="L46">                        .setSkipHeaderRecord(true)</span>
+<span class="fc" id="L47">                        .setAllowMissingColumnNames(true)</span>
+<span class="fc" id="L48">                        .setDuplicateHeaderMode(DuplicateHeaderMode.ALLOW_ALL)</span>
+<span class="fc" id="L49">                        .get();</span>
 
         /**
          * Represents an eligible course section with enrollment
          * and capacity information.
-         *
          * @param courseReferenceNumber the course reference number (CRN)
          * @param subject the subject code
          * @param courseNumber the course number
@@ -58,7 +60,7 @@ public final class EnrollmentCsvParser {
          * @param offeringCapacity the overall offering capacity, if present
          * @param offeringEnrollment the overall offering enrollment
          */
-<span class="fc" id="L61">        public record EligibleSection(</span>
+<span class="fc" id="L63">        public record EligibleSection(</span>
                         String courseReferenceNumber,
                         String subject,
                         String courseNumber,
@@ -69,18 +71,16 @@ public final class EnrollmentCsvParser {
                         int offeringEnrollment) {
                 /**
                  * Combines the subject and course number into a course identifier.
-                 *
                  * @return the concatenated subject code and course number
                  */
                 public String courseName() {
-<span class="fc" id="L76">                        return subject + courseNumber;</span>
+<span class="fc" id="L77">                        return subject + courseNumber;</span>
                 }
         }
 
         /**
          * Stores the parsed course sections and tracks
          * the number of included and excluded records.
-         *
          * @param sections the eligible sections
          * @param rowsRead the number of data rows processed
          * @param labsExcluded the number of lab rows excluded
@@ -95,35 +95,27 @@ public final class EnrollmentCsvParser {
                         long blankLinksRetained) {
                 /**
                  * Creates a result with an unmodifiable copy of the eligible sections.
-                 *
-                 * @param sections the eligible sections
-                 * @param rowsRead the number of data rows processed
-                 * @param labsExcluded the number of lab rows excluded
-                 * @param recitationsExcluded the number of recitation rows excluded
-                 * @param blankLinksRetained the number of retained rows with a blank link code
                  */
-<span class="fc" id="L105">                public ParseResult {</span>
-<span class="fc" id="L106">                        sections = List.copyOf(sections);</span>
-<span class="fc" id="L107">                }</span>
+<span class="fc" id="L99">                public ParseResult {</span>
+<span class="fc" id="L100">                        sections = List.copyOf(sections);</span>
+<span class="fc" id="L101">                }</span>
         }
 
         /**
          * Read one UTF-8 snapshot and close the file.
-         *
          * @param path the snapshot CSV file
          * @return the eligible sections and row counts
          * @throws IOException if the snapshot cannot be opened, read, or parsed
          */
         public ParseResult parse(Path path) throws IOException {
-<span class="fc" id="L118">                return parse(</span>
-<span class="fc" id="L119">                                Files.newBufferedReader(path, StandardCharsets.UTF_8),</span>
-<span class="fc" id="L120">                                path.toString());</span>
+<span class="fc" id="L111">                return parse(</span>
+<span class="fc" id="L112">                                Files.newBufferedReader(path, StandardCharsets.UTF_8),</span>
+<span class="fc" id="L113">                                path.toString());</span>
         }
 
         /**
          * Parses enrollment records and filters eligible sections.
-         *
-         * @param reader     the input reader
+         * @param reader the input reader
          * @param sourceName the name of the data source
          * @return the parsed enrollment results
          * @throws IOException if an input error occurs
@@ -132,72 +124,76 @@ public final class EnrollmentCsvParser {
                         Reader reader,
                         String sourceName) throws IOException {
 
-<span class="fc" id="L135">                try (PushbackReader input = new PushbackReader(reader, 1)) {</span>
-<span class="fc" id="L136">                        skipByteOrderMark(input);</span>
+<span class="fc" id="L127">                try (PushbackReader input = new PushbackReader(reader, 1)) {</span>
+<span class="fc" id="L128">                        skipByteOrderMark(input);</span>
 
-<span class="fc" id="L138">                        try (CSVParser parser = INPUT_FORMAT.parse(input)) {</span>
-<span class="fc" id="L139">                                validateHeaders(parser.getHeaderNames(), sourceName);</span>
+<span class="fc" id="L130">                        try (CSVParser parser = INPUT_FORMAT.parse(input)) {</span>
+<span class="fc" id="L131">                                validateHeaders(parser.getHeaderNames(), sourceName);</span>
 
-<span class="fc" id="L141">                                return parseRecords(parser, sourceName);</span>
+<span class="fc" id="L133">                                return parseRecords(parser, sourceName);</span>
                         }
 
-<span class="nc" id="L144">                } catch (UncheckedIOException ex) {</span>
-<span class="nc" id="L145">                        throw new IOException(</span>
+<span class="nc" id="L136">                } catch (UncheckedIOException ex) {</span>
+<span class="nc" id="L137">                        throw new IOException(</span>
                                         sourceName + &quot;: failed while reading CSV: &quot;
-<span class="nc" id="L147">                                                        + ex.getCause().getMessage(),</span>
-<span class="nc" id="L148">                                        ex.getCause());</span>
+<span class="nc" id="L139">                                                        + ex.getCause().getMessage(),</span>
+<span class="nc" id="L140">                                        ex.getCause());</span>
 
-<span class="nc" id="L150">                } catch (IllegalArgumentException ex) {</span>
-<span class="nc" id="L151">                        throw new IOException(</span>
+<span class="nc" id="L142">                } catch (IllegalArgumentException ex) {</span>
+<span class="nc" id="L143">                        throw new IOException(</span>
                                         sourceName + &quot;: invalid CSV structure: &quot;
-<span class="nc" id="L153">                                                        + ex.getMessage(),</span>
+<span class="nc" id="L145">                                                        + ex.getMessage(),</span>
                                         ex);
                 }
         }
 
         /**
          * Processes enrollment records and tracks excluded sections.
+         * @param records parsed CSV records to examine
+         * @param sourceName name of the input used in error messages
+         * @return the eligible sections and exclusion counts
+         * @throws IOException if an enrollment record is invalid
          */
         private ParseResult parseRecords(
                         CSVParser records,
                         String sourceName) throws IOException {
 
-<span class="fc" id="L165">                List&lt;EligibleSection&gt; sections = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L161">                List&lt;EligibleSection&gt; sections = new ArrayList&lt;&gt;();</span>
 
-<span class="fc" id="L167">                long rowsRead = 0;</span>
-<span class="fc" id="L168">                long labsExcluded = 0;</span>
-<span class="fc" id="L169">                long recitationsExcluded = 0;</span>
-<span class="fc" id="L170">                long blankLinksRetained = 0;</span>
+<span class="fc" id="L163">                long rowsRead = 0;</span>
+<span class="fc" id="L164">                long labsExcluded = 0;</span>
+<span class="fc" id="L165">                long recitationsExcluded = 0;</span>
+<span class="fc" id="L166">                long blankLinksRetained = 0;</span>
 
-<span class="fc bfc" id="L172" title="All 2 branches covered.">                for (CSVRecord row : records) {</span>
-<span class="fc" id="L173">                        rowsRead++;</span>
+<span class="fc bfc" id="L168" title="All 2 branches covered.">                for (CSVRecord row : records) {</span>
+<span class="fc" id="L169">                        rowsRead++;</span>
 
-<span class="fc" id="L175">                        String link = readLink(row, sourceName);</span>
+<span class="fc" id="L171">                        String link = readLink(row, sourceName);</span>
 
-<span class="fc bfc" id="L177" title="All 2 branches covered.">                        if (!link.isEmpty()) {</span>
-<span class="fc" id="L178">                                char sectionType = link.charAt(1);</span>
+<span class="fc bfc" id="L173" title="All 2 branches covered.">                        if (!link.isEmpty()) {</span>
+<span class="fc" id="L174">                                char sectionType = link.charAt(1);</span>
 
-<span class="fc bfc" id="L180" title="All 2 branches covered.">                                if (sectionType == '2') {</span>
-<span class="fc" id="L181">                                        recitationsExcluded++;</span>
-<span class="fc" id="L182">                                        continue;</span>
+<span class="fc bfc" id="L176" title="All 2 branches covered.">                                if (sectionType == '2') {</span>
+<span class="fc" id="L177">                                        recitationsExcluded++;</span>
+<span class="fc" id="L178">                                        continue;</span>
                                 }
 
-<span class="fc bfc" id="L185" title="All 2 branches covered.">                                if (sectionType == '3') {</span>
-<span class="fc" id="L186">                                        labsExcluded++;</span>
-<span class="fc" id="L187">                                        continue;</span>
+<span class="fc bfc" id="L181" title="All 2 branches covered.">                                if (sectionType == '3') {</span>
+<span class="fc" id="L182">                                        labsExcluded++;</span>
+<span class="fc" id="L183">                                        continue;</span>
                                 }
                         }
 
-<span class="fc" id="L191">                        validateRequiredCells(row, sourceName);</span>
+<span class="fc" id="L187">                        validateRequiredCells(row, sourceName);</span>
 
-<span class="fc" id="L193">                        sections.add(parseSection(row, sourceName));</span>
+<span class="fc" id="L189">                        sections.add(parseSection(row, sourceName));</span>
 
-<span class="fc bfc" id="L195" title="All 2 branches covered.">                        if (link.isEmpty()) {</span>
-<span class="fc" id="L196">                                blankLinksRetained++;</span>
+<span class="fc bfc" id="L191" title="All 2 branches covered.">                        if (link.isEmpty()) {</span>
+<span class="fc" id="L192">                                blankLinksRetained++;</span>
                         }
-<span class="fc" id="L198">                }</span>
+<span class="fc" id="L194">                }</span>
 
-<span class="fc" id="L200">                return new ParseResult(</span>
+<span class="fc" id="L196">                return new ParseResult(</span>
                                 sections,
                                 rowsRead,
                                 labsExcluded,
@@ -208,58 +204,61 @@ public final class EnrollmentCsvParser {
         private static void skipByteOrderMark(
                         PushbackReader reader) throws IOException {
 
-<span class="fc" id="L211">                int first = reader.read();</span>
+<span class="fc" id="L207">                int first = reader.read();</span>
 
-<span class="fc bfc" id="L213" title="All 4 branches covered.">                if (first != -1 &amp;&amp; first != '\uFEFF') {</span>
-<span class="fc" id="L214">                        reader.unread(first);</span>
+<span class="fc bfc" id="L209" title="All 4 branches covered.">                if (first != -1 &amp;&amp; first != '\uFEFF') {</span>
+<span class="fc" id="L210">                        reader.unread(first);</span>
                 }
-<span class="fc" id="L216">        }</span>
+<span class="fc" id="L212">        }</span>
 
         /**
-         * Required names only appear once.
-         * Duplicate or blank unused headings permitted.
+         * Verifies that required headers appear exactly once.
+         * Duplicate or blank unused headings are permitted.
+         * @param headers the CSV column headings
+         * @param sourceName name of the input used in error messages
+         * @throws IOException if a required header is missing or duplicated
          */
         private static void validateHeaders(
                         List&lt;String&gt; headers,
                         String sourceName) throws IOException {
 
-<span class="fc bfc" id="L226" title="All 2 branches covered.">                for (String required : REQUIRED_HEADERS) {</span>
-<span class="fc" id="L227">                        long occurrences = headers.stream()</span>
-<span class="fc" id="L228">                                        .filter(required::equals)</span>
-<span class="fc" id="L229">                                        .count();</span>
+<span class="fc bfc" id="L225" title="All 2 branches covered.">                for (String required : REQUIRED_HEADERS) {</span>
+<span class="fc" id="L226">                        long occurrences = headers.stream()</span>
+<span class="fc" id="L227">                                        .filter(required::equals)</span>
+<span class="fc" id="L228">                                        .count();</span>
 
-<span class="fc bfc" id="L231" title="All 2 branches covered.">                        if (occurrences == 0) {</span>
-<span class="fc" id="L232">                                throw new IOException(</span>
+<span class="fc bfc" id="L230" title="All 2 branches covered.">                        if (occurrences == 0) {</span>
+<span class="fc" id="L231">                                throw new IOException(</span>
                                                 sourceName + &quot;: missing required header '&quot;
                                                                 + required + &quot;'&quot;);
                         }
 
-<span class="fc bfc" id="L237" title="All 2 branches covered.">                        if (occurrences &gt; 1) {</span>
-<span class="fc" id="L238">                                throw new IOException(</span>
+<span class="fc bfc" id="L236" title="All 2 branches covered.">                        if (occurrences &gt; 1) {</span>
+<span class="fc" id="L237">                                throw new IOException(</span>
                                                 sourceName + &quot;: duplicate required header '&quot;
                                                                 + required + &quot;'&quot;);
                         }
-<span class="fc" id="L242">                }</span>
-<span class="fc" id="L243">        }</span>
+<span class="fc" id="L241">                }</span>
+<span class="fc" id="L242">        }</span>
 
         private static String readLink(
                         CSVRecord row,
                         String sourceName) throws IOException {
 
-<span class="pc bpc" id="L249" title="1 of 2 branches missed.">                if (!row.isSet(&quot;LINK&quot;)) {</span>
-<span class="nc" id="L250">                        throw invalid(</span>
+<span class="pc bpc" id="L248" title="1 of 2 branches missed.">                if (!row.isSet(&quot;LINK&quot;)) {</span>
+<span class="nc" id="L249">                        throw invalid(</span>
                                         sourceName,
                                         row,
                                         &quot;Missing cell for 'LINK'&quot;);
                 }
 
-<span class="fc" id="L256">                String link = text(row, &quot;LINK&quot;);</span>
+<span class="fc" id="L255">                String link = text(row, &quot;LINK&quot;);</span>
 
-<span class="fc bfc" id="L258" title="All 2 branches covered.">                if (!link.isEmpty()) {</span>
-<span class="fc" id="L259">                        boolean valid = link.matches(&quot;[A-Z][123]&quot;);</span>
+<span class="fc bfc" id="L257" title="All 2 branches covered.">                if (!link.isEmpty()) {</span>
+<span class="fc" id="L258">                        boolean valid = link.matches(&quot;[A-Z][123]&quot;);</span>
 
-<span class="fc bfc" id="L261" title="All 2 branches covered.">                        if (!valid) {</span>
-<span class="fc" id="L262">                                throw invalid(</span>
+<span class="fc bfc" id="L260" title="All 2 branches covered.">                        if (!valid) {</span>
+<span class="fc" id="L261">                                throw invalid(</span>
                                                 sourceName,
                                                 row,
                                                 &quot;Invalid LINK '&quot; + link
@@ -267,49 +266,52 @@ public final class EnrollmentCsvParser {
                         }
                 }
 
-<span class="fc" id="L270">                return link;</span>
+<span class="fc" id="L269">                return link;</span>
         }
 
         /**
-         * Check required positions.
-         * Empty values handled separately for each field.
+         * Checks that all required columns exist in the record.
+         * Empty values are handled separately for each field.
+         * @param row the CSV record to inspect
+         * @param sourceName name of the input used in error messages
+         * @throws IOException if a required column is absent
          */
         private static void validateRequiredCells(
                         CSVRecord row,
                         String sourceName) throws IOException {
 
-<span class="fc bfc" id="L281" title="All 2 branches covered.">                for (String header : REQUIRED_HEADERS) {</span>
-<span class="fc bfc" id="L282" title="All 2 branches covered.">                        if (!row.isSet(header)) {</span>
-<span class="fc" id="L283">                                throw invalid(</span>
+<span class="fc bfc" id="L283" title="All 2 branches covered.">                for (String header : REQUIRED_HEADERS) {</span>
+<span class="fc bfc" id="L284" title="All 2 branches covered.">                        if (!row.isSet(header)) {</span>
+<span class="fc" id="L285">                                throw invalid(</span>
                                                 sourceName,
                                                 row,
                                                 &quot;Missing cell for '&quot; + header + &quot;'&quot;);
                         }
-<span class="fc" id="L288">                }</span>
-<span class="fc" id="L289">        }</span>
+<span class="fc" id="L290">                }</span>
+<span class="fc" id="L291">        }</span>
 
         private static EligibleSection parseSection(
                         CSVRecord row,
                         String sourceName) throws IOException {
 
-<span class="fc" id="L295">                return new EligibleSection(</span>
-<span class="fc" id="L296">                                requiredText(row, &quot;CRN&quot;, sourceName),</span>
-<span class="fc" id="L297">                                requiredText(row, &quot;SUBJ&quot;, sourceName),</span>
-<span class="fc" id="L298">                                requiredText(row, &quot;CRSE&quot;, sourceName),</span>
-<span class="fc" id="L299">                                text(row, &quot;XLST GROUP&quot;),</span>
-<span class="fc" id="L300">                                nonNegativeInt(row, &quot;XLST CAP&quot;, sourceName),</span>
-<span class="fc" id="L301">                                nonNegativeInt(row, &quot;ENR&quot;, sourceName),</span>
-<span class="fc" id="L302">                                optionalNonNegativeInt(</span>
+<span class="fc" id="L297">                return new EligibleSection(</span>
+<span class="fc" id="L298">                                requiredText(row, &quot;CRN&quot;, sourceName),</span>
+<span class="fc" id="L299">                                requiredText(row, &quot;SUBJ&quot;, sourceName),</span>
+<span class="fc" id="L300">                                requiredText(row, &quot;CRSE&quot;, sourceName),</span>
+<span class="fc" id="L301">                                text(row, &quot;XLST GROUP&quot;),</span>
+<span class="fc" id="L302">                                nonNegativeInt(row, &quot;XLST CAP&quot;, sourceName),</span>
+<span class="fc" id="L303">                                nonNegativeInt(row, &quot;ENR&quot;, sourceName),</span>
+<span class="fc" id="L304">                                optionalNonNegativeInt(</span>
                                                 row,
                                                 &quot;OVERALL CAP&quot;,
                                                 sourceName),
-<span class="fc" id="L306">                                nonNegativeInt(row, &quot;OVERALL ENR&quot;, sourceName));</span>
+<span class="fc" id="L308">                                nonNegativeInt(row, &quot;OVERALL ENR&quot;, sourceName));</span>
         }
 
         private static String text(
                         CSVRecord row,
                         String header) {
-<span class="fc" id="L312">                return row.get(header).strip();</span>
+<span class="fc" id="L314">                return row.get(header).strip();</span>
         }
 
         private static String requiredText(
@@ -317,16 +319,16 @@ public final class EnrollmentCsvParser {
                         String header,
                         String sourceName) throws IOException {
 
-<span class="fc" id="L320">                String value = text(row, header);</span>
+<span class="fc" id="L322">                String value = text(row, header);</span>
 
-<span class="fc bfc" id="L322" title="All 2 branches covered.">                if (value.isEmpty()) {</span>
-<span class="fc" id="L323">                        throw invalid(</span>
+<span class="fc bfc" id="L324" title="All 2 branches covered.">                if (value.isEmpty()) {</span>
+<span class="fc" id="L325">                        throw invalid(</span>
                                         sourceName,
                                         row,
                                         &quot;Empty value for '&quot; + header + &quot;'&quot;);
                 }
 
-<span class="fc" id="L329">                return value;</span>
+<span class="fc" id="L331">                return value;</span>
         }
 
         private static int nonNegativeInt(
@@ -334,9 +336,9 @@ public final class EnrollmentCsvParser {
                         String header,
                         String sourceName) throws IOException {
 
-<span class="fc" id="L337">                String value = requiredText(row, header, sourceName);</span>
+<span class="fc" id="L339">                String value = requiredText(row, header, sourceName);</span>
 
-<span class="fc" id="L339">                return parseNonNegativeInt(</span>
+<span class="fc" id="L341">                return parseNonNegativeInt(</span>
                                 value,
                                 header,
                                 row,
@@ -348,14 +350,14 @@ public final class EnrollmentCsvParser {
                         String header,
                         String sourceName) throws IOException {
 
-<span class="fc" id="L351">                String value = text(row, header);</span>
+<span class="fc" id="L353">                String value = text(row, header);</span>
 
-<span class="fc bfc" id="L353" title="All 2 branches covered.">                if (value.isEmpty()) {</span>
-<span class="fc" id="L354">                        return OptionalInt.empty();</span>
+<span class="fc bfc" id="L355" title="All 2 branches covered.">                if (value.isEmpty()) {</span>
+<span class="fc" id="L356">                        return OptionalInt.empty();</span>
                 }
 
-<span class="fc" id="L357">                return OptionalInt.of(</span>
-<span class="fc" id="L358">                                parseNonNegativeInt(</span>
+<span class="fc" id="L359">                return OptionalInt.of(</span>
+<span class="fc" id="L360">                                parseNonNegativeInt(</span>
                                                 value,
                                                 header,
                                                 row,
@@ -371,48 +373,48 @@ public final class EnrollmentCsvParser {
                 final int number;
 
                 try {
-<span class="fc" id="L374">                        number = Integer.parseInt(value);</span>
+<span class="fc" id="L376">                        number = Integer.parseInt(value);</span>
 
-<span class="fc" id="L376">                } catch (NumberFormatException ex) {</span>
-<span class="fc" id="L377">                        throw new IOException(</span>
+<span class="fc" id="L378">                } catch (NumberFormatException ex) {</span>
+<span class="fc" id="L379">                        throw new IOException(</span>
                                         sourceName + &quot;: record &quot;
-<span class="fc" id="L379">                                                        + row.getRecordNumber()</span>
+<span class="fc" id="L381">                                                        + row.getRecordNumber()</span>
                                                         + &quot;: invalid integer for '&quot; + header
                                                         + &quot;': '&quot; + value + &quot;'&quot;,
                                         ex);
-<span class="fc" id="L383">                }</span>
+<span class="fc" id="L385">                }</span>
 
-<span class="fc bfc" id="L385" title="All 2 branches covered.">                if (number &lt; 0) {</span>
-<span class="fc" id="L386">                        throw invalid(</span>
+<span class="fc bfc" id="L387" title="All 2 branches covered.">                if (number &lt; 0) {</span>
+<span class="fc" id="L388">                        throw invalid(</span>
                                         sourceName,
                                         row,
                                         &quot;Negative value for '&quot; + header
                                                         + &quot;': &quot; + value);
                 }
 
-<span class="fc" id="L393">                return number;</span>
+<span class="fc" id="L395">                return number;</span>
         }
 
         private static IOException invalid(
                         String sourceName,
                         CSVRecord row,
                         String message) {
-<span class="fc" id="L400">                return new IOException(</span>
+<span class="fc" id="L402">                return new IOException(</span>
                                 sourceName + &quot;: record &quot;
-<span class="fc" id="L402">                                                + row.getRecordNumber()</span>
+<span class="fc" id="L404">                                                + row.getRecordNumber()</span>
                                                 + &quot;: &quot; + message);
         }
 
         private static void writeFilteredRecords(
                         List&lt;EligibleSection&gt; sections) throws IOException {
 
-<span class="nc" id="L409">                CSVPrinter printer = new CSVPrinter(</span>
+<span class="nc" id="L411">                CSVPrinter printer = new CSVPrinter(</span>
                                 new OutputStreamWriter(
                                                 System.out,
                                                 StandardCharsets.UTF_8),
                                 CSVFormat.RFC4180);
 
-<span class="nc" id="L415">                printer.printRecord(</span>
+<span class="nc" id="L417">                printer.printRecord(</span>
                                 &quot;CRN&quot;,
                                 &quot;SUBJ&quot;,
                                 &quot;CRSE&quot;,
@@ -422,62 +424,61 @@ public final class EnrollmentCsvParser {
                                 &quot;OVERALL CAP&quot;,
                                 &quot;OVERALL ENR&quot;);
 
-<span class="nc bnc" id="L425" title="All 2 branches missed.">                for (EligibleSection section : sections) {</span>
-<span class="nc bnc" id="L426" title="All 2 branches missed.">                        String offeringCapacity = section.offeringCapacity().isPresent()</span>
-<span class="nc" id="L427">                                        ? Integer.toString(</span>
-<span class="nc" id="L428">                                                        section.offeringCapacity().getAsInt())</span>
-<span class="nc" id="L429">                                        : &quot;&quot;;</span>
+<span class="nc bnc" id="L427" title="All 2 branches missed.">                for (EligibleSection section : sections) {</span>
+<span class="nc bnc" id="L428" title="All 2 branches missed.">                        String offeringCapacity = section.offeringCapacity().isPresent()</span>
+<span class="nc" id="L429">                                        ? Integer.toString(</span>
+<span class="nc" id="L430">                                                        section.offeringCapacity().getAsInt())</span>
+<span class="nc" id="L431">                                        : &quot;&quot;;</span>
 
-<span class="nc" id="L431">                        printer.printRecord(</span>
-<span class="nc" id="L432">                                        section.courseReferenceNumber(),</span>
-<span class="nc" id="L433">                                        section.subject(),</span>
-<span class="nc" id="L434">                                        section.courseNumber(),</span>
-<span class="nc" id="L435">                                        section.crossListGroup(),</span>
-<span class="nc" id="L436">                                        section.sectionCapacity(),</span>
-<span class="nc" id="L437">                                        section.sectionEnrollment(),</span>
+<span class="nc" id="L433">                        printer.printRecord(</span>
+<span class="nc" id="L434">                                        section.courseReferenceNumber(),</span>
+<span class="nc" id="L435">                                        section.subject(),</span>
+<span class="nc" id="L436">                                        section.courseNumber(),</span>
+<span class="nc" id="L437">                                        section.crossListGroup(),</span>
+<span class="nc" id="L438">                                        section.sectionCapacity(),</span>
+<span class="nc" id="L439">                                        section.sectionEnrollment(),</span>
                                         offeringCapacity,
-<span class="nc" id="L439">                                        section.offeringEnrollment());</span>
-<span class="nc" id="L440">                }</span>
+<span class="nc" id="L441">                                        section.offeringEnrollment());</span>
+<span class="nc" id="L442">                }</span>
 
-<span class="nc" id="L442">                printer.flush();</span>
-<span class="nc" id="L443">        }</span>
+<span class="nc" id="L444">                printer.flush();</span>
+<span class="nc" id="L445">        }</span>
 
         /**
          * Runs the CSV parser and outputs the filtered enrollment data.
-         *
          * @param arguments the path to the enrollment CSV file
          */
         public static void main(String[] arguments) {
-<span class="nc bnc" id="L451" title="All 2 branches missed.">                if (arguments.length != 1) {</span>
-<span class="nc" id="L452">                        System.err.println(</span>
+<span class="nc bnc" id="L452" title="All 2 branches missed.">                if (arguments.length != 1) {</span>
+<span class="nc" id="L453">                        System.err.println(</span>
                                         &quot;Usage: EnrollmentCsvParser &lt;snapshot.csv&gt;&quot;);
-<span class="nc" id="L454">                        System.exit(2);</span>
-<span class="nc" id="L455">                        return;</span>
+<span class="nc" id="L455">                        System.exit(2);</span>
+<span class="nc" id="L456">                        return;</span>
                 }
 
                 try {
-<span class="nc" id="L459">                        EnrollmentCsvParser parser = new EnrollmentCsvParser();</span>
+<span class="nc" id="L460">                        EnrollmentCsvParser parser = new EnrollmentCsvParser();</span>
 
-<span class="nc" id="L461">                        ParseResult result = parser.parse(Path.of(arguments[0]));</span>
+<span class="nc" id="L462">                        ParseResult result = parser.parse(Path.of(arguments[0]));</span>
 
-<span class="nc" id="L463">                       writeFilteredRecords(result.sections());</span>
+<span class="nc" id="L464">                        writeFilteredRecords(result.sections());</span>
 
-<span class="nc" id="L465">                        System.err.printf(</span>
+<span class="nc" id="L466">                        System.err.printf(</span>
                                         &quot;Rows read: %d%n&quot;
                                                         + &quot;Labs excluded: %d%n&quot;
                                                         + &quot;Recitations excluded: %d%n&quot;
                                                         + &quot;Blank links retained: %d%n&quot;
                                                         + &quot;Sections retained: %d%n&quot;,
-<span class="nc" id="L471">                                        result.rowsRead(),</span>
-<span class="nc" id="L472">                                        result.labsExcluded(),</span>
-<span class="nc" id="L473">                                        result.recitationsExcluded(),</span>
-<span class="nc" id="L474">                                        result.blankLinksRetained(),</span>
-<span class="nc" id="L475">                                        result.sections().size());</span>
+<span class="nc" id="L472">                                        result.rowsRead(),</span>
+<span class="nc" id="L473">                                        result.labsExcluded(),</span>
+<span class="nc" id="L474">                                        result.recitationsExcluded(),</span>
+<span class="nc" id="L475">                                        result.blankLinksRetained(),</span>
+<span class="nc" id="L476">                                        result.sections().size());</span>
 
-<span class="nc" id="L477">                } catch (IOException | IllegalArgumentException ex) {</span>
-<span class="nc" id="L478">                        System.err.println(&quot;ERROR: &quot; + ex.getMessage());</span>
-<span class="nc" id="L479">                        System.exit(1);</span>
-<span class="nc" id="L480">                }</span>
-<span class="nc" id="L481">        }</span>
+<span class="nc" id="L478">                } catch (IOException | IllegalArgumentException ex) {</span>
+<span class="nc" id="L479">                        System.err.println(&quot;ERROR: &quot; + ex.getMessage());</span>
+<span class="nc" id="L480">                        System.exit(1);</span>
+<span class="nc" id="L481">                }</span>
+<span class="nc" id="L482">        }</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
