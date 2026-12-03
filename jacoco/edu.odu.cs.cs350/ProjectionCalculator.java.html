@@ -208,8 +208,8 @@ public final class ProjectionCalculator {
 <span class="pc" id="L208">                .orElseThrow(() -&gt; new IllegalArgumentException(</span>
                         &quot;Current semester has no snapshots&quot;));
 
-<span class="fc" id="L211">        DateNormalizer normalizer = new DateNormalizer();</span>
-<span class="fc" id="L212">        double dPrime = normalizer.normalize(</span>
+<span class="fc" id="L211">        DateNormalizer dateConverter = new DateNormalizer();</span>
+<span class="fc" id="L212">        double dPrime = dateConverter.normalize(</span>
 <span class="fc" id="L213">                current.semester().registrationStart(),</span>
 <span class="fc" id="L214">                current.semester().addDeadline(),</span>
 <span class="fc" id="L215">                latest.snapshot().date());</span>
@@ -306,10 +306,10 @@ public final class ProjectionCalculator {
     }
 
     private static HistoricalCurve toCurve(EnrollmentPipeline.ParsedSemester past) {
-<span class="fc" id="L309">        DateNormalizer normalizer = new DateNormalizer();</span>
+<span class="fc" id="L309">        DateNormalizer dateConverter = new DateNormalizer();</span>
 <span class="fc" id="L310">        List&lt;Observation&gt; observations = new ArrayList&lt;&gt;();</span>
 <span class="fc bfc" id="L311" title="All 2 branches covered.">        for (EnrollmentPipeline.ParsedSnapshot snapshot : past.snapshots()) {</span>
-<span class="fc" id="L312">            double day = normalizer.normalize(past.semester().registrationStart(),</span>
+<span class="fc" id="L312">            double day = dateConverter.normalize(past.semester().registrationStart(),</span>
 <span class="fc" id="L313">                    past.semester().addDeadline(), snapshot.snapshot().date());</span>
 <span class="fc" id="L314">            Map&lt;String, Integer&gt; totals = new TreeMap&lt;&gt;();</span>
             for (Map.Entry&lt;String, Map&lt;String, OfferingTotals&gt;&gt; course

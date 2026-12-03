@@ -26,12 +26,12 @@ public final class EnrollmentProjection {
      * Run the enrollment projection: print the summary report and, when
      * enrollment folders are given, save the Excel workbook.
      *
-     * @param args command-line arguments: historical folders, current
+     * @param arguments command-line arguments: historical folders, current
      *     folder, report path, and optional cutoff date
      */
-    public static void main(String[] args) {
+    public static void main(String[] arguments) {
         // Keep the no-argument sample for the team's existing Sprint 1 tests.
-<span class="fc bfc" id="L34" title="All 2 branches covered.">        if (args.length == 0) {</span>
+<span class="fc bfc" id="L34" title="All 2 branches covered.">        if (arguments.length == 0) {</span>
 <span class="fc" id="L35">            buildStubReport().write(System.out);</span>
 <span class="fc" id="L36">            return;</span>
         }
@@ -40,11 +40,11 @@ public final class EnrollmentProjection {
         // are present. --no-smoothing selects the single-semester formula.
 <span class="fc" id="L41">        boolean smoothing = true;</span>
 <span class="fc" id="L42">        List&lt;String&gt; inputArguments = new java.util.ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L43" title="All 2 branches covered.">        for (String arg : args) {</span>
-<span class="pc bpc" id="L44" title="1 of 2 branches missed.">            if (&quot;--no-smoothing&quot;.equals(arg)) {</span>
+<span class="fc bfc" id="L43" title="All 2 branches covered.">        for (String argument : arguments) {</span>
+<span class="pc bpc" id="L44" title="1 of 2 branches missed.">            if (&quot;--no-smoothing&quot;.equals(argument)) {</span>
 <span class="nc" id="L45">                smoothing = false;</span>
             } else {
-<span class="fc" id="L47">                inputArguments.add(arg);</span>
+<span class="fc" id="L47">                inputArguments.add(argument);</span>
             }
         }
 

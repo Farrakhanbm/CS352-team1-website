@@ -131,13 +131,13 @@ public final class EnrollmentInput {
 
     /**
      * Loads historical and current semester input from command-line arguments.
-     * @param args command-line arguments
+     * @param arguments command-line arguments
      * @return prepared semester data and report options
      * @throws IOException if semester files cannot be read or validated
      * @throws IllegalArgumentException if arguments or semester codes are invalid
      */
-    public static PreparedInput load(String[] args) throws IOException {
-<span class="fc" id="L140">        Options options = parseArguments(args);</span>
+    public static PreparedInput load(String[] arguments) throws IOException {
+<span class="fc" id="L140">        Options options = parseArguments(arguments);</span>
 <span class="fc" id="L141">        List&lt;Semester&gt; history = new ArrayList&lt;&gt;();</span>
 <span class="fc bfc" id="L142" title="All 2 branches covered.">        for (Path dir : options.historicalDirectories()) {</span>
             // Cutoff applies ONLY to the current semester.
@@ -150,25 +150,25 @@ public final class EnrollmentInput {
     /**
      * Parses command-line options. Each --historical flag adds one directory.
      * Other flags occur at most once.
-     * @param args command-line arguments
+     * @param arguments command-line arguments
      * @return parsed command-line options
      * @throws IllegalArgumentException if arguments are missing or invalid
-     * @throws NullPointerException if args is null
+     * @throws NullPointerException if arguments is null
      */
-    public static Options parseArguments(String[] args) {
-<span class="fc" id="L159">        Objects.requireNonNull(args, &quot;args&quot;);</span>
+    public static Options parseArguments(String[] arguments) {
+<span class="fc" id="L159">        Objects.requireNonNull(arguments, &quot;args&quot;);</span>
 <span class="fc" id="L160">        List&lt;Path&gt; history = new ArrayList&lt;&gt;();</span>
 <span class="fc" id="L161">        Path current = null;</span>
 <span class="fc" id="L162">        Path output = null;</span>
 <span class="fc" id="L163">        LocalDate cutoff = null;</span>
 <span class="fc" id="L164">        boolean hasCutoff = false;</span>
 
-<span class="fc bfc" id="L166" title="All 2 branches covered.">        for (int i = 0; i &lt; args.length; i++) {</span>
-<span class="fc" id="L167">            String flag = args[i];</span>
-<span class="pc bpc" id="L168" title="2 of 4 branches missed.">            if (i + 1 &gt;= args.length || args[i + 1].startsWith(&quot;--&quot;)) {</span>
+<span class="fc bfc" id="L166" title="All 2 branches covered.">        for (int i = 0; i &lt; arguments.length; i++) {</span>
+<span class="fc" id="L167">            String flag = arguments[i];</span>
+<span class="pc bpc" id="L168" title="2 of 4 branches missed.">            if (i + 1 &gt;= arguments.length || arguments[i + 1].startsWith(&quot;--&quot;)) {</span>
 <span class="nc" id="L169">                throw new IllegalArgumentException(&quot;Missing value for &quot; + flag + &quot;\n&quot; + usage());</span>
             }
-<span class="fc" id="L171">            String value = args[++i];</span>
+<span class="fc" id="L171">            String value = arguments[++i];</span>
 <span class="fc bfc" id="L172" title="All 5 branches covered.">            switch (flag) {</span>
 <span class="fc" id="L173">                case &quot;--historical&quot; -&gt; history.add(Path.of(value));</span>
                 case &quot;--current&quot; -&gt; {
@@ -223,16 +223,16 @@ public final class EnrollmentInput {
 <span class="nc" id="L223">            throw new IllegalArgumentException(&quot;Cannot determine semester code: &quot; + directory);</span>
         }
 <span class="fc" id="L225">        String code = fileName.toString();</span>
-<span class="fc" id="L226">        Matcher semesterMatcher = SEMESTER_CODE.matcher(code);</span>
-<span class="pc bpc" id="L227" title="1 of 2 branches missed.">        if (!semesterMatcher.matches()) {</span>
+<span class="fc" id="L226">        Matcher semesterCodeMatch = SEMESTER_CODE.matcher(code);</span>
+<span class="pc bpc" id="L227" title="1 of 2 branches missed.">        if (!semesterCodeMatch.matches()) {</span>
 <span class="nc" id="L228">            throw new IllegalArgumentException(&quot;Invalid six-digit semester code: &quot; + code);</span>
         }
-<span class="fc" id="L230">        int year = Integer.parseInt(semesterMatcher.group(1));</span>
-<span class="pc bpc" id="L231" title="1 of 4 branches missed.">        Term term = switch (semesterMatcher.group(2)) {</span>
+<span class="fc" id="L230">        int year = Integer.parseInt(semesterCodeMatch.group(1));</span>
+<span class="pc bpc" id="L231" title="1 of 4 branches missed.">        Term term = switch (semesterCodeMatch.group(2)) {</span>
 <span class="fc" id="L232">            case &quot;10&quot; -&gt; Term.FALL;</span>
 <span class="fc" id="L233">            case &quot;20&quot; -&gt; Term.SPRING;</span>
 <span class="fc" id="L234">            case &quot;30&quot; -&gt; Term.SUMMER;</span>
-<span class="nc" id="L235">            default -&gt; throw new IllegalStateException(&quot;Unexpected semester suffix&quot;);</span>
+<span class="pc" id="L235">            default -&gt; throw new IllegalStateException(&quot;Unexpected semester suffix&quot;);</span>
         };
 
 <span class="fc" id="L238">        Path datesFile = directory.resolve(&quot;dates.txt&quot;);</span>
@@ -260,11 +260,11 @@ public final class EnrollmentInput {
 <span class="fc" id="L260">        try (Stream&lt;Path&gt; files = Files.list(directory)) {</span>
             // No CSV file contents are loaded here. Only paths and dates are retained.
 <span class="fc bfc" id="L262" title="All 2 branches covered.">            for (Path file : files.filter(Files::isRegularFile).toList()) {</span>
-<span class="fc" id="L263">                Matcher snapshotMatcher = SNAPSHOT_NAME.matcher(file.getFileName().toString());</span>
-<span class="fc bfc" id="L264" title="All 2 branches covered.">                if (snapshotMatcher.matches()) {</span>
+<span class="fc" id="L263">                Matcher snapshotNameMatch = SNAPSHOT_NAME.matcher(file.getFileName().toString());</span>
+<span class="fc bfc" id="L264" title="All 2 branches covered.">                if (snapshotNameMatch.matches()) {</span>
                     LocalDate date;
                     try {
-<span class="fc" id="L267">                        date = parseDate(snapshotMatcher.group(1), &quot;snapshot filename &quot; + file);</span>
+<span class="fc" id="L267">                        date = parseDate(snapshotNameMatch.group(1), &quot;snapshot filename &quot; + file);</span>
 <span class="nc" id="L268">                    } catch (IllegalArgumentException e) {</span>
 <span class="nc" id="L269">                        throw new IOException(e.getMessage(), e);</span>
 <span class="fc" id="L270">                    }</span>
