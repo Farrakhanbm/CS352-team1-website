@@ -56,9 +56,17 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns the value of the <a href="./edu/odu/cs/cs350/EnrollmentInput.Semester.html#param-academicYear"><code>academicYear</code></a> record component.</div>
 </dd>
+<dt><a href="edu/odu/cs/cs350/CourseSummary.html#addCurrentPoint(edu.odu.cs.cs350.ChartPoint)" class="member-name-link">addCurrentPoint(ChartPoint)</a> - Method in class edu.odu.cs.cs350.<a href="edu/odu/cs/cs350/CourseSummary.html" title="class in edu.odu.cs.cs350">CourseSummary</a></dt>
+<dd>
+<div class="block">Record one current-semester enrollment point for the course's chart.</div>
+</dd>
 <dt><a href="edu/odu/cs/cs350/EnrollmentInput.Semester.html#addDeadline()" class="member-name-link">addDeadline()</a> - Method in record class edu.odu.cs.cs350.<a href="edu/odu/cs/cs350/EnrollmentInput.Semester.html" title="class in edu.odu.cs.cs350">EnrollmentInput.Semester</a></dt>
 <dd>
 <div class="block">Returns the value of the <a href="./edu/odu/cs/cs350/EnrollmentInput.Semester.html#param-addDeadline"><code>addDeadline</code></a> record component.</div>
+</dd>
+<dt><a href="edu/odu/cs/cs350/CourseSummary.html#addHistoricalPoint(edu.odu.cs.cs350.ChartPoint)" class="member-name-link">addHistoricalPoint(ChartPoint)</a> - Method in class edu.odu.cs.cs350.<a href="edu/odu/cs/cs350/CourseSummary.html" title="class in edu.odu.cs.cs350">CourseSummary</a></dt>
+<dd>
+<div class="block">Record one past-semester enrollment point for the course's chart.</div>
 </dd>
 <dt><a href="edu/odu/cs/cs350/CourseSummary.html#addOffering(int,int)" class="member-name-link">addOffering(int, int)</a> - Method in class edu.odu.cs.cs350.<a href="edu/odu/cs/cs350/CourseSummary.html" title="class in edu.odu.cs.cs350">CourseSummary</a></dt>
 <dd>
@@ -384,6 +392,14 @@ and registering a new one if this course has not been seen before.</div>
 <dd>
 <div class="block">Return current enrollment summed across all sections.</div>
 </dd>
+<dt><a href="edu/odu/cs/cs350/CourseSummary.html#getCurrentPoints()" class="member-name-link">getCurrentPoints()</a> - Method in class edu.odu.cs.cs350.<a href="edu/odu/cs/cs350/CourseSummary.html" title="class in edu.odu.cs.cs350">CourseSummary</a></dt>
+<dd>
+<div class="block">Return the current-semester enrollment points for the course's chart.</div>
+</dd>
+<dt><a href="edu/odu/cs/cs350/CourseSummary.html#getHistoricalPoints()" class="member-name-link">getHistoricalPoints()</a> - Method in class edu.odu.cs.cs350.<a href="edu/odu/cs/cs350/CourseSummary.html" title="class in edu.odu.cs.cs350">CourseSummary</a></dt>
+<dd>
+<div class="block">Return the past-semester enrollment points for the course's chart.</div>
+</dd>
 <dt><a href="edu/odu/cs/cs350/CourseSummary.html#getProjectedEnrollment()" class="member-name-link">getProjectedEnrollment()</a> - Method in class edu.odu.cs.cs350.<a href="edu/odu/cs/cs350/CourseSummary.html" title="class in edu.odu.cs.cs350">CourseSummary</a></dt>
 <dd>
 <div class="block">Return projected enrollment at the add deadline.</div>
@@ -399,6 +415,10 @@ and registering a new one if this course has not been seen before.</div>
 </dl>
 <h2 class="title" id="I:H">H</h2>
 <dl class="index">
+<dt><a href="edu/odu/cs/cs350/CourseSummary.html#hasChartData()" class="member-name-link">hasChartData()</a> - Method in class edu.odu.cs.cs350.<a href="edu/odu/cs/cs350/CourseSummary.html" title="class in edu.odu.cs.cs350">CourseSummary</a></dt>
+<dd>
+<div class="block">Return <code>true</code> if any chart points have been recorded.</div>
+</dd>
 <dt><a href="edu/odu/cs/cs350/ChartPoint.html#hashCode()" class="member-name-link">hashCode()</a> - Method in record class edu.odu.cs.cs350.<a href="edu/odu/cs/cs350/ChartPoint.html" title="class in edu.odu.cs.cs350">ChartPoint</a></dt>
 <dd>
 <div class="block">Returns a hash code value for this object.</div>
