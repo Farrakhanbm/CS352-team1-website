@@ -15,13 +15,12 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
  * per course, named after the course and ordered by course name.
  *
  * &lt;p&gt;Each sheet starts with the course's enrollment figures in the
- * top-left corner, followed by the course's projection chart when
- * enrollment points are available.
+ * top-left corner, leaving room for the course's projection chart.
  */
 public final class EnrollmentWorkbook {
 
     /** Column headings written to the first row of every course sheet. */
-<span class="fc" id="L24">    private static final String[] HEADINGS = {&quot;Course&quot;, &quot;Enrollment&quot;, &quot;Projected&quot;, &quot;Cap&quot;};</span>
+<span class="fc" id="L23">    private static final String[] HEADINGS = {&quot;Course&quot;, &quot;Enrollment&quot;, &quot;Projected&quot;, &quot;Cap&quot;};</span>
 
     /** Utility class — do not instantiate. */
     private EnrollmentWorkbook() {
@@ -34,11 +33,11 @@ public final class EnrollmentWorkbook {
      * @return a new workbook whose sheets are in ascending order by course name
      */
     public static XSSFWorkbook build(SummaryReport report) {
-<span class="fc" id="L37">        XSSFWorkbook workbook = new XSSFWorkbook();</span>
-<span class="fc bfc" id="L38" title="All 2 branches covered.">        for (CourseSummary course : report.getCourses()) {</span>
-<span class="fc" id="L39">            addCourseSheet(workbook, course);</span>
-<span class="fc" id="L40">        }</span>
-<span class="fc" id="L41">        return workbook;</span>
+<span class="fc" id="L36">        XSSFWorkbook workbook = new XSSFWorkbook();</span>
+<span class="fc bfc" id="L37" title="All 2 branches covered.">        for (CourseSummary course : report.getCourses()) {</span>
+<span class="fc" id="L38">            addCourseSheet(workbook, course);</span>
+<span class="fc" id="L39">        }</span>
+<span class="fc" id="L40">        return workbook;</span>
     }
 
     /**
@@ -50,15 +49,15 @@ public final class EnrollmentWorkbook {
      * @throws IOException if the file cannot be written
      */
     public static void write(SummaryReport report, Path destination) throws IOException {
-<span class="fc" id="L53">        Path folder = destination.toAbsolutePath().getParent();</span>
-<span class="pc bpc" id="L54" title="1 of 2 branches missed.">        if (folder != null) {</span>
-<span class="fc" id="L55">            Files.createDirectories(folder);</span>
+<span class="fc" id="L52">        Path folder = destination.toAbsolutePath().getParent();</span>
+<span class="pc bpc" id="L53" title="1 of 2 branches missed.">        if (folder != null) {</span>
+<span class="fc" id="L54">            Files.createDirectories(folder);</span>
         }
-<span class="fc" id="L57">        try (XSSFWorkbook workbook = build(report);</span>
-<span class="fc" id="L58">                OutputStream fileStream = Files.newOutputStream(destination)) {</span>
-<span class="fc" id="L59">            workbook.write(fileStream);</span>
+<span class="fc" id="L56">        try (XSSFWorkbook workbook = build(report);</span>
+<span class="fc" id="L57">                OutputStream fileStream = Files.newOutputStream(destination)) {</span>
+<span class="fc" id="L58">            workbook.write(fileStream);</span>
         }
-<span class="fc" id="L61">    }</span>
+<span class="fc" id="L60">    }</span>
 
     /**
      * Add a sheet for one course, with a heading row and the course's values.
@@ -68,27 +67,20 @@ public final class EnrollmentWorkbook {
      * @return the new sheet
      */
     private static XSSFSheet addCourseSheet(XSSFWorkbook workbook, CourseSummary course) {
-<span class="fc" id="L71">        XSSFSheet sheet = workbook.createSheet(</span>
-<span class="fc" id="L72">                WorkbookUtil.createSafeSheetName(course.getCourseName()));</span>
+<span class="fc" id="L70">        XSSFSheet sheet = workbook.createSheet(</span>
+<span class="fc" id="L71">                WorkbookUtil.createSafeSheetName(course.getCourseName()));</span>
 
-<span class="fc" id="L74">        Row headingRow = sheet.createRow(0);</span>
-<span class="fc bfc" id="L75" title="All 2 branches covered.">        for (int column = 0; column &lt; HEADINGS.length; column++) {</span>
-<span class="fc" id="L76">            headingRow.createCell(column).setCellValue(HEADINGS[column]);</span>
+<span class="fc" id="L73">        Row headingRow = sheet.createRow(0);</span>
+<span class="fc bfc" id="L74" title="All 2 branches covered.">        for (int column = 0; column &lt; HEADINGS.length; column++) {</span>
+<span class="fc" id="L75">            headingRow.createCell(column).setCellValue(HEADINGS[column]);</span>
         }
 
-<span class="fc" id="L79">        Row valueRow = sheet.createRow(1);</span>
-<span class="fc" id="L80">        valueRow.createCell(0).setCellValue(course.getCourseName());</span>
-<span class="fc" id="L81">        valueRow.createCell(1).setCellValue(course.getCurrentEnrollment());</span>
-<span class="fc" id="L82">        valueRow.createCell(2).setCellValue(course.getProjectedEnrollment());</span>
-<span class="fc" id="L83">        valueRow.createCell(3).setCellValue(course.getTotalCapacity());</span>
-
-        // Story 20: scatter plot of historical, current, and projected enrollment.
-<span class="fc bfc" id="L86" title="All 2 branches covered.">        if (course.hasChartData()) {</span>
-<span class="fc" id="L87">            EnrollmentChart.addScatterChart(sheet, course.getCourseName(),</span>
-<span class="fc" id="L88">                    course.getHistoricalPoints(), course.getCurrentPoints(),</span>
-<span class="fc" id="L89">                    course.getProjectedEnrollment());</span>
-        }
-<span class="fc" id="L91">        return sheet;</span>
+<span class="fc" id="L78">        Row valueRow = sheet.createRow(1);</span>
+<span class="fc" id="L79">        valueRow.createCell(0).setCellValue(course.getCourseName());</span>
+<span class="fc" id="L80">        valueRow.createCell(1).setCellValue(course.getCurrentEnrollment());</span>
+<span class="fc" id="L81">        valueRow.createCell(2).setCellValue(course.getProjectedEnrollment());</span>
+<span class="fc" id="L82">        valueRow.createCell(3).setCellValue(course.getTotalCapacity());</span>
+<span class="fc" id="L83">        return sheet;</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

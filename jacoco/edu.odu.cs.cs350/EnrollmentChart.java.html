@@ -142,7 +142,7 @@ public final class EnrollmentChart {
     }
 
     /**
-     * Add a series drawn as unconnected markers. An empty list adds nothing.
+     * Add a series drawn as unconnected markers.
      *
      * @param data the chart data to add to
      * @param title the legend label
@@ -150,14 +150,11 @@ public final class EnrollmentChart {
      */
     private static void addPointSeries(XDDFScatterChartData data,
             String title, List&lt;ChartPoint&gt; points) {
-<span class="pc bpc" id="L153" title="1 of 2 branches missed.">        if (points.isEmpty()) {</span>
-<span class="nc" id="L154">            return;</span>
-        }
-<span class="fc" id="L156">        XDDFScatterChartData.Series series = addSeries(data, title, points);</span>
-<span class="fc" id="L157">        series.setMarkerStyle(MarkerStyle.CIRCLE);</span>
-<span class="fc" id="L158">        series.setMarkerSize(MARKER_SIZE);</span>
-<span class="fc" id="L159">        hideLine(series);</span>
-<span class="fc" id="L160">    }</span>
+<span class="fc" id="L153">        XDDFScatterChartData.Series series = addSeries(data, title, points);</span>
+<span class="fc" id="L154">        series.setMarkerStyle(MarkerStyle.CIRCLE);</span>
+<span class="fc" id="L155">        series.setMarkerSize(MARKER_SIZE);</span>
+<span class="fc" id="L156">        hideLine(series);</span>
+<span class="fc" id="L157">    }</span>
 
     /**
      * Add a series drawn as a connected line with no markers.
@@ -168,9 +165,9 @@ public final class EnrollmentChart {
      */
     private static void addLineSeries(XDDFScatterChartData data,
             String title, List&lt;ChartPoint&gt; points) {
-<span class="fc" id="L171">        XDDFScatterChartData.Series series = addSeries(data, title, points);</span>
-<span class="fc" id="L172">        series.setMarkerStyle(MarkerStyle.NONE);</span>
-<span class="fc" id="L173">    }</span>
+<span class="fc" id="L168">        XDDFScatterChartData.Series series = addSeries(data, title, points);</span>
+<span class="fc" id="L169">        series.setMarkerStyle(MarkerStyle.NONE);</span>
+<span class="fc" id="L170">    }</span>
 
     /**
      * Add one titled series of points to the chart data.
@@ -182,18 +179,18 @@ public final class EnrollmentChart {
      */
     private static XDDFScatterChartData.Series addSeries(
             XDDFScatterChartData data, String title, List&lt;ChartPoint&gt; points) {
-<span class="fc" id="L185">        Double[] xCoordinates = points.stream().map(ChartPoint::x).toArray(Double[]::new);</span>
-<span class="fc" id="L186">        Double[] yCoordinates = points.stream().map(ChartPoint::y).toArray(Double[]::new);</span>
-<span class="fc" id="L187">        XDDFNumericalDataSource&lt;Double&gt; xSource =</span>
-<span class="fc" id="L188">                XDDFDataSourcesFactory.fromArray(xCoordinates);</span>
-<span class="fc" id="L189">        XDDFNumericalDataSource&lt;Double&gt; ySource =</span>
-<span class="fc" id="L190">                XDDFDataSourcesFactory.fromArray(yCoordinates);</span>
+<span class="fc" id="L182">        Double[] xCoordinates = points.stream().map(ChartPoint::x).toArray(Double[]::new);</span>
+<span class="fc" id="L183">        Double[] yCoordinates = points.stream().map(ChartPoint::y).toArray(Double[]::new);</span>
+<span class="fc" id="L184">        XDDFNumericalDataSource&lt;Double&gt; xSource =</span>
+<span class="fc" id="L185">                XDDFDataSourcesFactory.fromArray(xCoordinates);</span>
+<span class="fc" id="L186">        XDDFNumericalDataSource&lt;Double&gt; ySource =</span>
+<span class="fc" id="L187">                XDDFDataSourcesFactory.fromArray(yCoordinates);</span>
 
-<span class="fc" id="L192">        XDDFScatterChartData.Series series =</span>
-<span class="fc" id="L193">                (XDDFScatterChartData.Series) data.addSeries(xSource, ySource);</span>
-<span class="fc" id="L194">        series.setTitle(title, null);</span>
-<span class="fc" id="L195">        series.setSmooth(false);</span>
-<span class="fc" id="L196">        return series;</span>
+<span class="fc" id="L189">        XDDFScatterChartData.Series series =</span>
+<span class="fc" id="L190">                (XDDFScatterChartData.Series) data.addSeries(xSource, ySource);</span>
+<span class="fc" id="L191">        series.setTitle(title, null);</span>
+<span class="fc" id="L192">        series.setSmooth(false);</span>
+<span class="fc" id="L193">        return series;</span>
     }
 
     /**
@@ -202,14 +199,14 @@ public final class EnrollmentChart {
      * @param series the series to modify
      */
     private static void hideLine(XDDFScatterChartData.Series series) {
-<span class="fc" id="L205">        XDDFShapeProperties properties = series.getShapeProperties();</span>
-<span class="pc bpc" id="L206" title="1 of 2 branches missed.">        if (properties == null) {</span>
-<span class="fc" id="L207">            properties = new XDDFShapeProperties();</span>
+<span class="fc" id="L202">        XDDFShapeProperties properties = series.getShapeProperties();</span>
+<span class="pc bpc" id="L203" title="1 of 2 branches missed.">        if (properties == null) {</span>
+<span class="fc" id="L204">            properties = new XDDFShapeProperties();</span>
         }
-<span class="fc" id="L209">        XDDFLineProperties line = new XDDFLineProperties();</span>
-<span class="fc" id="L210">        line.setFillProperties(new XDDFNoFillProperties());</span>
-<span class="fc" id="L211">        properties.setLineProperties(line);</span>
-<span class="fc" id="L212">        series.setShapeProperties(properties);</span>
-<span class="fc" id="L213">    }</span>
+<span class="fc" id="L206">        XDDFLineProperties line = new XDDFLineProperties();</span>
+<span class="fc" id="L207">        line.setFillProperties(new XDDFNoFillProperties());</span>
+<span class="fc" id="L208">        properties.setLineProperties(line);</span>
+<span class="fc" id="L209">        series.setShapeProperties(properties);</span>
+<span class="fc" id="L210">    }</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
