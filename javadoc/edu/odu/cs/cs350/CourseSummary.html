@@ -112,6 +112,16 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addCurrentPoint(edu.odu.cs.cs350.ChartPoint)" class="member-name-link">addCurrentPoint</a><wbr>(<a href="ChartPoint.html" title="class in edu.odu.cs.cs350">ChartPoint</a>&nbsp;point)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Record one current-semester enrollment point for the course's chart.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addHistoricalPoint(edu.odu.cs.cs350.ChartPoint)" class="member-name-link">addHistoricalPoint</a><wbr>(<a href="ChartPoint.html" title="class in edu.odu.cs.cs350">ChartPoint</a>&nbsp;point)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Record one past-semester enrollment point for the course's chart.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addOffering(int,int)" class="member-name-link">addOffering</a><wbr>(int&nbsp;enrollment,
  int&nbsp;overallCap)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
@@ -127,6 +137,16 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Return current enrollment summed across all sections.</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="ChartPoint.html" title="class in edu.odu.cs.cs350">ChartPoint</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCurrentPoints()" class="member-name-link">getCurrentPoints</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Return the current-semester enrollment points for the course's chart.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="ChartPoint.html" title="class in edu.odu.cs.cs350">ChartPoint</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getHistoricalPoints()" class="member-name-link">getHistoricalPoints</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Return the past-semester enrollment points for the course's chart.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getProjectedEnrollment()" class="member-name-link">getProjectedEnrollment</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
@@ -138,13 +158,18 @@ loadScripts(document, 'script');</script>
 <div class="block">Return OVERALL CAP summed across all sections.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isOverCapacity()" class="member-name-link">isOverCapacity</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasChartData()" class="member-name-link">hasChartData</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Return <code>true</code> if any chart points have been recorded.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isOverCapacity()" class="member-name-link">isOverCapacity</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Return <code>true</code> if projected enrollment exceeds total capacity.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setProjectedEnrollment(int)" class="member-name-link">setProjectedEnrollment</a><wbr>(int&nbsp;projected)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setProjectedEnrollment(int)" class="member-name-link">setProjectedEnrollment</a><wbr>(int&nbsp;projected)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Record the projected enrollment at the add deadline.</div>
 </div>
 </div>
@@ -259,6 +284,61 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd><code>true</code> if projected enrollment exceeds total capacity</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="addHistoricalPoint(edu.odu.cs.cs350.ChartPoint)">
+<h3>addHistoricalPoint</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">addHistoricalPoint</span><wbr><span class="parameters">(<a href="ChartPoint.html" title="class in edu.odu.cs.cs350">ChartPoint</a>&nbsp;point)</span></div>
+<div class="block">Record one past-semester enrollment point for the course's chart.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>point</code> - normalized date and enrollment from a historical snapshot</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="addCurrentPoint(edu.odu.cs.cs350.ChartPoint)">
+<h3>addCurrentPoint</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">addCurrentPoint</span><wbr><span class="parameters">(<a href="ChartPoint.html" title="class in edu.odu.cs.cs350">ChartPoint</a>&nbsp;point)</span></div>
+<div class="block">Record one current-semester enrollment point for the course's chart.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>point</code> - normalized date and enrollment from a current snapshot</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getHistoricalPoints()">
+<h3>getHistoricalPoints</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="ChartPoint.html" title="class in edu.odu.cs.cs350">ChartPoint</a>&gt;</span>&nbsp;<span class="element-name">getHistoricalPoints</span>()</div>
+<div class="block">Return the past-semester enrollment points for the course's chart.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>an unmodifiable list of historical points, in insertion order</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getCurrentPoints()">
+<h3>getCurrentPoints</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="ChartPoint.html" title="class in edu.odu.cs.cs350">ChartPoint</a>&gt;</span>&nbsp;<span class="element-name">getCurrentPoints</span>()</div>
+<div class="block">Return the current-semester enrollment points for the course's chart.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>an unmodifiable list of current points, in insertion order</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="hasChartData()">
+<h3>hasChartData</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">hasChartData</span>()</div>
+<div class="block">Return <code>true</code> if any chart points have been recorded.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd><code>true</code> if the course has historical or current points</dd>
 </dl>
 </section>
 </li>

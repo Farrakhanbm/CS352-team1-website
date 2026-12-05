@@ -43,7 +43,8 @@ public final class ReportHeader {
     }
 
     /**
-     * Format a summary header such as &quot;76% of enrollment period has elapsed.&quot;
+     * Format the first line of the summary report.
+     * For example: &quot;76% of enrollment period has elapsed.&quot;
      *
      * @param preregistrationStart first registration date
      * @param addDeadline final add date
@@ -54,7 +55,7 @@ public final class ReportHeader {
             LocalDate preregistrationStart,
             LocalDate addDeadline,
             LocalDate latestSnapshotDate) {
-<span class="fc" id="L57">        return percentElapsed(preregistrationStart, addDeadline, latestSnapshotDate)</span>
+<span class="fc" id="L58">        return percentElapsed(preregistrationStart, addDeadline, latestSnapshotDate)</span>
                 + &quot;% of enrollment period has elapsed.&quot;;
     }
 
@@ -66,17 +67,17 @@ public final class ReportHeader {
      * @throws IllegalArgumentException when the semester has no snapshots
      */
     public static String firstLine(EnrollmentInput.Semester currentSemester) {
-<span class="fc" id="L69">        Objects.requireNonNull(currentSemester, &quot;currentSemester&quot;);</span>
-<span class="fc" id="L70">        List&lt;EnrollmentInput.Snapshot&gt; snapshots = currentSemester.snapshots();</span>
-<span class="pc bpc" id="L71" title="1 of 2 branches missed.">        if (snapshots.isEmpty()) {</span>
-<span class="nc" id="L72">            throw new IllegalArgumentException(&quot;Current semester has no snapshots&quot;);</span>
+<span class="fc" id="L70">        Objects.requireNonNull(currentSemester, &quot;currentSemester&quot;);</span>
+<span class="fc" id="L71">        List&lt;EnrollmentInput.Snapshot&gt; snapshots = currentSemester.snapshots();</span>
+<span class="pc bpc" id="L72" title="1 of 2 branches missed.">        if (snapshots.isEmpty()) {</span>
+<span class="nc" id="L73">            throw new IllegalArgumentException(&quot;Current semester has no snapshots&quot;);</span>
         }
-<span class="fc" id="L74">        LocalDate latest = snapshots.stream()</span>
-<span class="fc" id="L75">                .map(EnrollmentInput.Snapshot::date)</span>
-<span class="fc" id="L76">                .max(LocalDate::compareTo)</span>
-<span class="fc" id="L77">                .orElseThrow();</span>
-<span class="fc" id="L78">        return firstLine(currentSemester.registrationStart(),</span>
-<span class="fc" id="L79">                currentSemester.addDeadline(), latest);</span>
+<span class="fc" id="L75">        LocalDate latest = snapshots.stream()</span>
+<span class="fc" id="L76">                .map(EnrollmentInput.Snapshot::date)</span>
+<span class="fc" id="L77">                .max(LocalDate::compareTo)</span>
+<span class="fc" id="L78">                .orElseThrow();</span>
+<span class="fc" id="L79">        return firstLine(currentSemester.registrationStart(),</span>
+<span class="fc" id="L80">                currentSemester.addDeadline(), latest);</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CourseSummary.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">project</a> &gt; <a href="index.source.html" class="el_package">edu.odu.cs.cs350</a> &gt; <span class="el_source">CourseSummary.java</span></div><h1>CourseSummary.java</h1><pre class="source lang-java linenums">package edu.odu.cs.cs350;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * Enrollment totals for one course, combined across all of the
  * course's offerings in the current semester.
@@ -22,17 +25,23 @@ public class CourseSummary {
     /** Projected enrollment at the add deadline. */
     private int projectedEnrollment;
 
+    /** Enrollment points from past semesters, for the course's chart. */
+<span class="fc" id="L29">    private final List&lt;ChartPoint&gt; historicalPoints = new ArrayList&lt;&gt;();</span>
+
+    /** Enrollment points from the current semester, for the course's chart. */
+<span class="fc" id="L32">    private final List&lt;ChartPoint&gt; currentPoints = new ArrayList&lt;&gt;();</span>
+
     /**
      * Create a summary for a course with no offerings accumulated yet.
      *
      * @param courseName the course identifier, e.g., {@code &quot;CS350&quot;}
      */
-<span class="fc" id="L30">    public CourseSummary(String courseName) {</span>
-<span class="fc" id="L31">        this.courseName = courseName;</span>
-<span class="fc" id="L32">        this.currentEnrollment = 0;</span>
-<span class="fc" id="L33">        this.totalCapacity = 0;</span>
-<span class="fc" id="L34">        this.projectedEnrollment = 0;</span>
-<span class="fc" id="L35">    }</span>
+<span class="fc" id="L39">    public CourseSummary(String courseName) {</span>
+<span class="fc" id="L40">        this.courseName = courseName;</span>
+<span class="fc" id="L41">        this.currentEnrollment = 0;</span>
+<span class="fc" id="L42">        this.totalCapacity = 0;</span>
+<span class="fc" id="L43">        this.projectedEnrollment = 0;</span>
+<span class="fc" id="L44">    }</span>
 
     /**
      * Accumulate one section's enrollment and capacity into this summary.
@@ -41,9 +50,9 @@ public class CourseSummary {
      * @param overallCap the section's OVERALL CAP value from the registrar
      */
     public void addOffering(int enrollment, int overallCap) {
-<span class="fc" id="L44">        currentEnrollment += enrollment;</span>
-<span class="fc" id="L45">        totalCapacity += overallCap;</span>
-<span class="fc" id="L46">    }</span>
+<span class="fc" id="L53">        currentEnrollment += enrollment;</span>
+<span class="fc" id="L54">        totalCapacity += overallCap;</span>
+<span class="fc" id="L55">    }</span>
 
     /**
      * Record the projected enrollment at the add deadline.
@@ -51,8 +60,8 @@ public class CourseSummary {
      * @param projected the projected enrollment count
      */
     public void setProjectedEnrollment(int projected) {
-<span class="fc" id="L54">        this.projectedEnrollment = projected;</span>
-<span class="fc" id="L55">    }</span>
+<span class="fc" id="L63">        this.projectedEnrollment = projected;</span>
+<span class="fc" id="L64">    }</span>
 
     /**
      * Return the course identifier, e.g., {@code &quot;CS350&quot;}.
@@ -60,7 +69,7 @@ public class CourseSummary {
      * @return the course identifier, e.g., {@code &quot;CS350&quot;}
      */
     public String getCourseName() {
-<span class="fc" id="L63">        return courseName;</span>
+<span class="fc" id="L72">        return courseName;</span>
     }
 
     /**
@@ -69,7 +78,7 @@ public class CourseSummary {
      * @return current enrollment summed across all sections
      */
     public int getCurrentEnrollment() {
-<span class="fc" id="L72">        return currentEnrollment;</span>
+<span class="fc" id="L81">        return currentEnrollment;</span>
     }
 
     /**
@@ -78,7 +87,7 @@ public class CourseSummary {
      * @return OVERALL CAP summed across all sections
      */
     public int getTotalCapacity() {
-<span class="fc" id="L81">        return totalCapacity;</span>
+<span class="fc" id="L90">        return totalCapacity;</span>
     }
 
     /**
@@ -87,7 +96,7 @@ public class CourseSummary {
      * @return projected enrollment at the add deadline
      */
     public int getProjectedEnrollment() {
-<span class="fc" id="L90">        return projectedEnrollment;</span>
+<span class="fc" id="L99">        return projectedEnrollment;</span>
     }
 
     /**
@@ -96,7 +105,52 @@ public class CourseSummary {
      * @return {@code true} if projected enrollment exceeds total capacity
      */
     public boolean isOverCapacity() {
-<span class="fc bfc" id="L99" title="All 2 branches covered.">        return projectedEnrollment &gt; totalCapacity;</span>
+<span class="fc bfc" id="L108" title="All 2 branches covered.">        return projectedEnrollment &gt; totalCapacity;</span>
+    }
+
+    /**
+     * Record one past-semester enrollment point for the course's chart.
+     *
+     * @param point normalized date and enrollment from a historical snapshot
+     */
+    public void addHistoricalPoint(ChartPoint point) {
+<span class="fc" id="L117">        historicalPoints.add(point);</span>
+<span class="fc" id="L118">    }</span>
+
+    /**
+     * Record one current-semester enrollment point for the course's chart.
+     *
+     * @param point normalized date and enrollment from a current snapshot
+     */
+    public void addCurrentPoint(ChartPoint point) {
+<span class="fc" id="L126">        currentPoints.add(point);</span>
+<span class="fc" id="L127">    }</span>
+
+    /**
+     * Return the past-semester enrollment points for the course's chart.
+     *
+     * @return an unmodifiable list of historical points, in insertion order
+     */
+    public List&lt;ChartPoint&gt; getHistoricalPoints() {
+<span class="fc" id="L135">        return List.copyOf(historicalPoints);</span>
+    }
+
+    /**
+     * Return the current-semester enrollment points for the course's chart.
+     *
+     * @return an unmodifiable list of current points, in insertion order
+     */
+    public List&lt;ChartPoint&gt; getCurrentPoints() {
+<span class="fc" id="L144">        return List.copyOf(currentPoints);</span>
+    }
+
+    /**
+     * Return {@code true} if any chart points have been recorded.
+     *
+     * @return {@code true} if the course has historical or current points
+     */
+    public boolean hasChartData() {
+<span class="pc bpc" id="L153" title="1 of 4 branches missed.">        return !historicalPoints.isEmpty() || !currentPoints.isEmpty();</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
