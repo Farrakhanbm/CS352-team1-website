@@ -282,7 +282,7 @@ public final class ProjectionCalculator {
 <span class="pc bpc" id="L282" title="1 of 2 branches missed.">        if (available.isEmpty()) {</span>
 <span class="nc" id="L283">            return currentEnrollment;</span>
         }
-<span class="pc bpc" id="L285" title="1 of 4 branches missed.">        if (smoothing &amp;&amp; available.size() &gt; 1) {</span>
+<span class="fc bfc" id="L285" title="All 4 branches covered.">        if (smoothing &amp;&amp; available.size() &gt; 1) {</span>
 <span class="fc" id="L286">            return projectSmoothed(currentEnrollment, available);</span>
         }
 <span class="fc" id="L288">        HistoricalSemester newest = available.get(0);</span>
