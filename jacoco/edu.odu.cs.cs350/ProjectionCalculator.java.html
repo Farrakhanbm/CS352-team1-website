@@ -220,7 +220,7 @@ public final class ProjectionCalculator {
         // historical snapshot once; avoid repeating CSV aggregation per course.
 <span class="fc" id="L221">        List&lt;HistoricalCurve&gt; recent = data.historical().stream()</span>
 <span class="fc" id="L222">                .sorted(Comparator.comparing(</span>
-<span class="nc" id="L223">                        (EnrollmentPipeline.ParsedSemester term) -&gt; term.semester().code())</span>
+<span class="fc" id="L223">                        (EnrollmentPipeline.ParsedSemester term) -&gt; term.semester().code())</span>
 <span class="fc" id="L224">                        .reversed())</span>
 <span class="fc" id="L225">                .limit(SMOOTHING_SEMESTERS)</span>
 <span class="fc" id="L226">                .map(ProjectionCalculator::toCurve)</span>
@@ -282,8 +282,8 @@ public final class ProjectionCalculator {
 <span class="pc bpc" id="L282" title="1 of 2 branches missed.">        if (available.isEmpty()) {</span>
 <span class="nc" id="L283">            return currentEnrollment;</span>
         }
-<span class="pc bpc" id="L285" title="2 of 4 branches missed.">        if (smoothing &amp;&amp; available.size() &gt; 1) {</span>
-<span class="nc" id="L286">            return projectSmoothed(currentEnrollment, available);</span>
+<span class="pc bpc" id="L285" title="1 of 4 branches missed.">        if (smoothing &amp;&amp; available.size() &gt; 1) {</span>
+<span class="fc" id="L286">            return projectSmoothed(currentEnrollment, available);</span>
         }
 <span class="fc" id="L288">        HistoricalSemester newest = available.get(0);</span>
 <span class="fc" id="L289">        return projectSingle(currentEnrollment,</span>
