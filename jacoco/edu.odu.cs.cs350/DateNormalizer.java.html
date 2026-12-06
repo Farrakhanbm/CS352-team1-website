@@ -25,8 +25,8 @@ public class DateNormalizer {
 <span class="fc" id="L25">        double daysPassed = ChronoUnit.DAYS.between(start, target);</span>
         
         // Prevent division by zero
-<span class="pc bpc" id="L28" title="1 of 2 branches missed.">        if (totalDays == 0) {</span>
-<span class="nc" id="L29">            return 0.0;</span>
+<span class="fc bfc" id="L28" title="All 2 branches covered.">        if (totalDays == 0) {</span>
+<span class="fc" id="L29">            return 0.0;</span>
         }
         
 <span class="fc" id="L32">        return daysPassed / totalDays;</span>
