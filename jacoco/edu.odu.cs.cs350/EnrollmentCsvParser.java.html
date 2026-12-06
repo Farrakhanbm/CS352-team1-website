@@ -414,13 +414,13 @@ public final class EnrollmentCsvParser {
         private static void writeFilteredRecords(
                         List&lt;EligibleSection&gt; sections) throws IOException {
 
-<span class="nc" id="L417">                CSVPrinter printer = new CSVPrinter(</span>
+<span class="fc" id="L417">                CSVPrinter printer = new CSVPrinter(</span>
                                 new OutputStreamWriter(
                                                 System.out,
                                                 StandardCharsets.UTF_8),
                                 CSVFormat.RFC4180);
 
-<span class="nc" id="L423">                printer.printRecord(</span>
+<span class="fc" id="L423">                printer.printRecord(</span>
                                 &quot;CRN&quot;,
                                 &quot;SUBJ&quot;,
                                 &quot;CRSE&quot;,
@@ -430,32 +430,32 @@ public final class EnrollmentCsvParser {
                                 &quot;OVERALL CAP&quot;,
                                 &quot;OVERALL ENR&quot;);
 
-<span class="nc bnc" id="L433" title="All 2 branches missed.">                for (EligibleSection section : sections) {</span>
-<span class="nc bnc" id="L434" title="All 2 branches missed.">                        String offeringCapacity = section.offeringCapacity().isPresent()</span>
-<span class="nc" id="L435">                                        ? Integer.toString(</span>
-<span class="nc" id="L436">                                                        section.offeringCapacity().getAsInt())</span>
-<span class="nc" id="L437">                                        : &quot;&quot;;</span>
+<span class="fc bfc" id="L433" title="All 2 branches covered.">                for (EligibleSection section : sections) {</span>
+<span class="fc bfc" id="L434" title="All 2 branches covered.">                        String offeringCapacity = section.offeringCapacity().isPresent()</span>
+<span class="fc" id="L435">                                        ? Integer.toString(</span>
+<span class="fc" id="L436">                                                        section.offeringCapacity().getAsInt())</span>
+<span class="fc" id="L437">                                        : &quot;&quot;;</span>
 
-<span class="nc" id="L439">                        printer.printRecord(</span>
-<span class="nc" id="L440">                                        section.courseReferenceNumber(),</span>
-<span class="nc" id="L441">                                        section.subject(),</span>
-<span class="nc" id="L442">                                        section.courseNumber(),</span>
-<span class="nc" id="L443">                                        section.crossListGroup(),</span>
-<span class="nc" id="L444">                                        section.sectionCapacity(),</span>
-<span class="nc" id="L445">                                        section.sectionEnrollment(),</span>
+<span class="fc" id="L439">                        printer.printRecord(</span>
+<span class="fc" id="L440">                                        section.courseReferenceNumber(),</span>
+<span class="fc" id="L441">                                        section.subject(),</span>
+<span class="fc" id="L442">                                        section.courseNumber(),</span>
+<span class="fc" id="L443">                                        section.crossListGroup(),</span>
+<span class="fc" id="L444">                                        section.sectionCapacity(),</span>
+<span class="fc" id="L445">                                        section.sectionEnrollment(),</span>
                                         offeringCapacity,
-<span class="nc" id="L447">                                        section.offeringEnrollment());</span>
-<span class="nc" id="L448">                }</span>
+<span class="fc" id="L447">                                        section.offeringEnrollment());</span>
+<span class="fc" id="L448">                }</span>
 
-<span class="nc" id="L450">                printer.flush();</span>
-<span class="nc" id="L451">        }</span>
+<span class="fc" id="L450">                printer.flush();</span>
+<span class="fc" id="L451">        }</span>
 
         /**
          * Runs the CSV parser and outputs the filtered enrollment data.
          * @param arguments the path to the enrollment CSV file
          */
         public static void main(String[] arguments) {
-<span class="nc bnc" id="L458" title="All 2 branches missed.">                if (arguments.length != 1) {</span>
+<span class="pc bpc" id="L458" title="1 of 2 branches missed.">                if (arguments.length != 1) {</span>
 <span class="nc" id="L459">                        LOGGER.severe(</span>
                                         &quot;Usage: EnrollmentCsvParser &lt;snapshot.csv&gt;&quot;);
 <span class="nc" id="L461">                        System.exit(2);</span>
@@ -463,29 +463,29 @@ public final class EnrollmentCsvParser {
                 }
 
                 try {
-<span class="nc" id="L466">                        EnrollmentCsvParser parser = new EnrollmentCsvParser();</span>
+<span class="fc" id="L466">                        EnrollmentCsvParser parser = new EnrollmentCsvParser();</span>
 
-<span class="nc" id="L468">                        ParseResult result = parser.parse(Path.of(arguments[0]));</span>
+<span class="fc" id="L468">                        ParseResult result = parser.parse(Path.of(arguments[0]));</span>
 
-<span class="nc" id="L470">                        writeFilteredRecords(result.sections());</span>
+<span class="fc" id="L470">                        writeFilteredRecords(result.sections());</span>
 
-<span class="nc" id="L472">                        LOGGER.info(String.format(</span>
+<span class="fc" id="L472">                        LOGGER.info(String.format(</span>
                                         &quot;Rows read: %d%n&quot;
                                                         + &quot;Labs excluded: %d%n&quot;
                                                         + &quot;Recitations excluded: %d%n&quot;
                                                         + &quot;Blank links retained: %d%n&quot;
                                                         + &quot;Sections retained: %d&quot;,
-<span class="nc" id="L478">                                        result.rowsRead(),</span>
-<span class="nc" id="L479">                                        result.labsExcluded(),</span>
-<span class="nc" id="L480">                                        result.recitationsExcluded(),</span>
-<span class="nc" id="L481">                                        result.blankLinksRetained(),</span>
-<span class="nc" id="L482">                                        result.sections().size()));</span>
+<span class="fc" id="L478">                                        result.rowsRead(),</span>
+<span class="fc" id="L479">                                        result.labsExcluded(),</span>
+<span class="fc" id="L480">                                        result.recitationsExcluded(),</span>
+<span class="fc" id="L481">                                        result.blankLinksRetained(),</span>
+<span class="fc" id="L482">                                        result.sections().size()));</span>
 
 <span class="nc" id="L484">                } catch (IOException | IllegalArgumentException ex) {</span>
 <span class="nc" id="L485">                        LOGGER.log(Level.SEVERE, &quot;Could not parse enrollment snapshot: &quot;</span>
 <span class="nc" id="L486">                                        + ex.getMessage(), ex);</span>
 <span class="nc" id="L487">                        System.exit(1);</span>
-<span class="nc" id="L488">                }</span>
-<span class="nc" id="L489">        }</span>
+<span class="fc" id="L488">                }</span>
+<span class="fc" id="L489">        }</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
