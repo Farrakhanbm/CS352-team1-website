@@ -41,8 +41,8 @@ public final class ProjectionCalculator {
          */
 <span class="fc" id="L42">        public HistoricalSemester {</span>
 <span class="fc" id="L43">            Objects.requireNonNull(semesterCode, &quot;semesterCode&quot;);</span>
-<span class="pc bpc" id="L44" title="1 of 2 branches missed.">            if (!semesterCode.matches(&quot;\\d{4}(10|20|30)&quot;)) {</span>
-<span class="nc" id="L45">                throw new IllegalArgumentException(&quot;Invalid semester code: &quot; + semesterCode);</span>
+<span class="fc bfc" id="L44" title="All 2 branches covered.">            if (!semesterCode.matches(&quot;\\d{4}(10|20|30)&quot;)) {</span>
+<span class="fc" id="L45">                throw new IllegalArgumentException(&quot;Invalid semester code: &quot; + semesterCode);</span>
             }
 <span class="fc" id="L47">            checkEnrollment(enrollmentAtCurrentDate, &quot;historical h(d')&quot;);</span>
 <span class="fc" id="L48">            checkEnrollment(enrollmentAtDeadline, &quot;historical h(1)&quot;);</span>
@@ -142,8 +142,8 @@ public final class ProjectionCalculator {
      */
     public static int roundForReport(double projectedEnrollment) {
 <span class="fc" id="L144">        checkEnrollment(projectedEnrollment, &quot;projectedEnrollment&quot;);</span>
-<span class="pc bpc" id="L145" title="1 of 2 branches missed.">        if (projectedEnrollment &gt; Integer.MAX_VALUE - 0.5) {</span>
-<span class="nc" id="L146">            throw new IllegalArgumentException(&quot;Projected enrollment exceeds int range&quot;);</span>
+<span class="fc bfc" id="L145" title="All 2 branches covered.">        if (projectedEnrollment &gt; Integer.MAX_VALUE - 0.5) {</span>
+<span class="fc" id="L146">            throw new IllegalArgumentException(&quot;Projected enrollment exceeds int range&quot;);</span>
         }
 <span class="fc" id="L148">        return (int) Math.round(projectedEnrollment);</span>
     }
@@ -157,19 +157,19 @@ public final class ProjectionCalculator {
     private static List&lt;HistoricalSemester&gt; latestFour(
             List&lt;HistoricalSemester&gt; histories) {
 <span class="fc" id="L159">        Objects.requireNonNull(histories, &quot;histories&quot;);</span>
-<span class="pc bpc" id="L160" title="1 of 2 branches missed.">        if (histories.isEmpty()) {</span>
-<span class="nc" id="L161">            throw new IllegalArgumentException(&quot;At least one historical semester required&quot;);</span>
+<span class="fc bfc" id="L160" title="All 2 branches covered.">        if (histories.isEmpty()) {</span>
+<span class="fc" id="L161">            throw new IllegalArgumentException(&quot;At least one historical semester required&quot;);</span>
         }
-<span class="pc bpc" id="L163" title="1 of 2 branches missed.">        if (histories.stream().anyMatch(Objects::isNull)) {</span>
-<span class="nc" id="L164">            throw new IllegalArgumentException(&quot;Historical semester cannot be null&quot;);</span>
+<span class="fc bfc" id="L163" title="All 2 branches covered.">        if (histories.stream().anyMatch(Objects::isNull)) {</span>
+<span class="fc" id="L164">            throw new IllegalArgumentException(&quot;Historical semester cannot be null&quot;);</span>
         }
 <span class="fc" id="L166">        List&lt;HistoricalSemester&gt; recent = histories.stream()</span>
 <span class="fc" id="L167">                .sorted(Comparator.comparing(HistoricalSemester::semesterCode).reversed())</span>
 <span class="fc" id="L168">                .limit(SMOOTHING_SEMESTERS)</span>
 <span class="fc" id="L169">                .toList();</span>
 <span class="fc" id="L170">        long distinct = recent.stream().map(HistoricalSemester::semesterCode).distinct().count();</span>
-<span class="pc bpc" id="L171" title="1 of 2 branches missed.">        if (distinct != recent.size()) {</span>
-<span class="nc" id="L172">            throw new IllegalArgumentException(&quot;Duplicate historical semester codes&quot;);</span>
+<span class="fc bfc" id="L171" title="All 2 branches covered.">        if (distinct != recent.size()) {</span>
+<span class="fc" id="L172">            throw new IllegalArgumentException(&quot;Duplicate historical semester codes&quot;);</span>
         }
 <span class="fc" id="L174">        return recent;</span>
     }
@@ -187,8 +187,8 @@ public final class ProjectionCalculator {
 <span class="fc" id="L187">    }</span>
 
     private static void checkEnrollment(double value, String label) {
-<span class="pc bpc" id="L190" title="2 of 4 branches missed.">        if (!Double.isFinite(value) || value &lt; 0.0) {</span>
-<span class="nc" id="L191">            throw new IllegalArgumentException(label + &quot; must be finite and nonnegative&quot;);</span>
+<span class="fc bfc" id="L190" title="All 4 branches covered.">        if (!Double.isFinite(value) || value &lt; 0.0) {</span>
+<span class="fc" id="L191">            throw new IllegalArgumentException(label + &quot; must be finite and nonnegative&quot;);</span>
         }
 <span class="fc" id="L193">    }</span>
 

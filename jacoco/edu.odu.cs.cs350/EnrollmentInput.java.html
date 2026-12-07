@@ -67,8 +67,8 @@ public final class EnrollmentInput {
 <span class="fc" id="L67">            historicalDirectories = List.copyOf(historicalDirectories);</span>
 <span class="fc" id="L68">            Objects.requireNonNull(currentDirectory, &quot;currentDirectory&quot;);</span>
 <span class="fc" id="L69">            Objects.requireNonNull(reportPath, &quot;reportPath&quot;);</span>
-<span class="pc bpc" id="L70" title="1 of 2 branches missed.">            if (historicalDirectories.isEmpty()) {</span>
-<span class="nc" id="L71">                throw new IllegalArgumentException(&quot;At least one historical semester directory is required&quot;);</span>
+<span class="fc bfc" id="L70" title="All 2 branches covered.">            if (historicalDirectories.isEmpty()) {</span>
+<span class="fc" id="L71">                throw new IllegalArgumentException(&quot;At least one historical semester directory is required&quot;);</span>
             }
 <span class="fc" id="L73">        }</span>
     }
@@ -186,20 +186,20 @@ public final class EnrollmentInput {
     }
 
     private static String argumentValue(String[] arguments, int index) {
-<span class="pc bpc" id="L189" title="2 of 4 branches missed.">        if (index + 1 &gt;= arguments.length || arguments[index + 1].startsWith(&quot;--&quot;)) {</span>
-<span class="nc" id="L190">            throw new IllegalArgumentException(&quot;Missing value for &quot; + arguments[index] + &quot;\n&quot; + usage());</span>
+<span class="fc bfc" id="L189" title="All 4 branches covered.">        if (index + 1 &gt;= arguments.length || arguments[index + 1].startsWith(&quot;--&quot;)) {</span>
+<span class="fc" id="L190">            throw new IllegalArgumentException(&quot;Missing value for &quot; + arguments[index] + &quot;\n&quot; + usage());</span>
         }
 <span class="fc" id="L192">        return arguments[index + 1];</span>
     }
 
     private static void requireUnusedOption(Object existingValue, String flag) {
-<span class="pc bpc" id="L196" title="1 of 2 branches missed.">        if (existingValue != null) {</span>
-<span class="nc" id="L197">            throw new IllegalArgumentException(flag + &quot; specified more than once&quot;);</span>
+<span class="fc bfc" id="L196" title="All 2 branches covered.">        if (existingValue != null) {</span>
+<span class="fc" id="L197">            throw new IllegalArgumentException(flag + &quot; specified more than once&quot;);</span>
         }
 <span class="fc" id="L199">    }</span>
 
     private static void validateRequiredArguments(List&lt;Path&gt; history, Path current, Path output) {
-<span class="pc bpc" id="L202" title="2 of 6 branches missed.">        if (history.isEmpty() || current == null || output == null) {</span>
+<span class="fc bfc" id="L202" title="All 6 branches covered.">        if (history.isEmpty() || current == null || output == null) {</span>
 <span class="fc" id="L203">            throw new IllegalArgumentException(&quot;Missing required arguments\n&quot; + usage());</span>
         }
 <span class="fc" id="L205">    }</span>
@@ -226,8 +226,8 @@ public final class EnrollmentInput {
      */
     public static Semester readSemester(Path directory, LocalDate cutoffDate) throws IOException {
 <span class="fc" id="L228">        Objects.requireNonNull(directory, &quot;directory&quot;);</span>
-<span class="pc bpc" id="L229" title="1 of 2 branches missed.">        if (!Files.isDirectory(directory)) {</span>
-<span class="nc" id="L230">            throw new IOException(&quot;Not a semester directory: &quot; + directory);</span>
+<span class="fc bfc" id="L229" title="All 2 branches covered.">        if (!Files.isDirectory(directory)) {</span>
+<span class="fc" id="L230">            throw new IOException(&quot;Not a semester directory: &quot; + directory);</span>
         }
 <span class="fc" id="L232">        Path fileName = directory.normalize().getFileName();</span>
 <span class="pc bpc" id="L233" title="1 of 2 branches missed.">        if (fileName == null) {</span>
@@ -235,8 +235,8 @@ public final class EnrollmentInput {
         }
 <span class="fc" id="L236">        String code = fileName.toString();</span>
 <span class="fc" id="L237">        Matcher semesterCodeMatch = SEMESTER_CODE.matcher(code);</span>
-<span class="pc bpc" id="L238" title="1 of 2 branches missed.">        if (!semesterCodeMatch.matches()) {</span>
-<span class="nc" id="L239">            throw new IllegalArgumentException(&quot;Invalid six-digit semester code: &quot; + code);</span>
+<span class="fc bfc" id="L238" title="All 2 branches covered.">        if (!semesterCodeMatch.matches()) {</span>
+<span class="fc" id="L239">            throw new IllegalArgumentException(&quot;Invalid six-digit semester code: &quot; + code);</span>
         }
 <span class="fc" id="L241">        int year = Integer.parseInt(semesterCodeMatch.group(1));</span>
 <span class="fc" id="L242">        Term term = termFromSuffix(semesterCodeMatch.group(2));</span>
@@ -270,19 +270,19 @@ public final class EnrollmentInput {
 <span class="fc" id="L270">            throw new IOException(&quot;Missing dates.txt in &quot; + code);</span>
         }
 <span class="fc" id="L272">        List&lt;String&gt; lines = Files.readAllLines(datesFile, StandardCharsets.UTF_8);</span>
-<span class="pc bpc" id="L273" title="1 of 2 branches missed.">        if (lines.size() &lt; 2) {</span>
-<span class="nc" id="L274">            throw new IOException(&quot;dates.txt must contain registration start and add deadline: &quot; + datesFile);</span>
+<span class="fc bfc" id="L273" title="All 2 branches covered.">        if (lines.size() &lt; 2) {</span>
+<span class="fc" id="L274">            throw new IOException(&quot;dates.txt must contain registration start and add deadline: &quot; + datesFile);</span>
         }
         LocalDate registrationStart;
         LocalDate addDeadline;
         try {
 <span class="fc" id="L279">            registrationStart = parseDate(lines.get(0).trim(), &quot;registration start in &quot; + datesFile);</span>
 <span class="fc" id="L280">            addDeadline = parseDate(lines.get(1).trim(), &quot;add deadline in &quot; + datesFile);</span>
-<span class="nc" id="L281">        } catch (IllegalArgumentException e) {</span>
-<span class="nc" id="L282">            throw new IOException(e.getMessage(), e);</span>
+<span class="fc" id="L281">        } catch (IllegalArgumentException e) {</span>
+<span class="fc" id="L282">            throw new IOException(e.getMessage(), e);</span>
 <span class="fc" id="L283">        }</span>
-<span class="pc bpc" id="L284" title="1 of 2 branches missed.">        if (!registrationStart.isBefore(addDeadline)) {</span>
-<span class="nc" id="L285">            throw new IOException(&quot;Registration start must precede add deadline: &quot; + datesFile);</span>
+<span class="fc bfc" id="L284" title="All 2 branches covered.">        if (!registrationStart.isBefore(addDeadline)) {</span>
+<span class="fc" id="L285">            throw new IOException(&quot;Registration start must precede add deadline: &quot; + datesFile);</span>
         }
 
 <span class="fc" id="L288">        return new SemesterDates(registrationStart, addDeadline);</span>
@@ -336,8 +336,8 @@ public final class EnrollmentInput {
         }
         try {
 <span class="fc" id="L338">            return LocalDate.parse(value);  // strict ISO-8601 calendar validation</span>
-<span class="nc" id="L339">        } catch (DateTimeParseException e) {</span>
-<span class="nc" id="L340">            throw new IllegalArgumentException(&quot;Invalid date for &quot; + context + &quot;: &quot; + value, e);</span>
+<span class="fc" id="L339">        } catch (DateTimeParseException e) {</span>
+<span class="fc" id="L340">            throw new IllegalArgumentException(&quot;Invalid date for &quot; + context + &quot;: &quot; + value, e);</span>
         }
     }
 }
